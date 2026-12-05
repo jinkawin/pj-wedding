@@ -1,14 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-vibes: 'Great Vibes', cursive;
-  --font-lato: 'Lato', sans-serif;
-}
 
 @layer base {
   html,
