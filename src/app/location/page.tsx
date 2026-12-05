@@ -40,11 +40,21 @@ export default function LocationPage() {
             src={mapsEmbedUrl}
             width="100%"
             height="100%"
+            className="pointer-events-none"
             style={{ border: 0 }}
-            allowFullScreen={true}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            tabIndex={-1}
+            aria-hidden="true"
           />
+          <a
+            href={directMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute inset-0 rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#C4714A]/50"
+          >
+            <span className="sr-only">{t('location.openMaps')}</span>
+          </a>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 px-2">

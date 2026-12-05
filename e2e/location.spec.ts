@@ -28,10 +28,27 @@ test.describe('location', () => {
     await expect(frame).toHaveAttribute('src', mapsEmbedUrl)
   })
 
-  test('open in maps link is external and safe', async ({ page }) => {
-    const link = page.getByRole('link', { name: en.location.openMaps })
-    await expect(link).toHaveAttribute('href', directMapsUrl)
-    await expect(link).toHaveAttribute('target', '_blank')
-    await expect(link).toHaveAttribute('rel', /noopener/)
+  test('the map and the button both open Google Maps in a new tab, safely', async ({ page }) => {
+    const links = page.getByRole('link', { name: en.location.openMaps })
+    await expect(links).toHaveCount(2)
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', directMapsUrl)
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', /noopener/)
+    }
+  })
+
+  test('tapping the middle of the map opens Google Maps', async ({ page, context }) => {
+    await context.route(
+      (url) => url.href === directMapsUrl,
+      (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>maps</body></html>' }),
+    )
+    const box = await page.getByTitle('Wedding Venue Location Map').boundingBox()
+    if (!box) throw new Error('The map has no size')
+    const [popup] = await Promise.all([
+      context.waitForEvent('page'),
+      page.mouse.click(box.x + box.width / 2, box.y + box.height / 2),
+    ])
+    await expect(popup).toHaveURL(directMapsUrl)
   })
 })
