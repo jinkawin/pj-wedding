@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
 import { AGENDA_EVENTS } from '../src/data/agendaData'
+import { weddingConfig } from '../src/configs/app'
+import { formatWeddingDateText } from '../src/libs/weddingDateText'
 
 const byPeriod = (p: 'morning' | 'evening') => AGENDA_EVENTS.filter((e) => e.period === p)
 
@@ -13,7 +15,7 @@ test.describe('agenda', () => {
 
   test('shows the date banner and the event times', async ({ page }) => {
     await page.goto('/agenda')
-    await expect(page.getByText('27 February 2027').first()).toBeVisible()
+    await expect(page.getByText(formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en').dateText).first()).toBeVisible()
     for (const e of AGENDA_EVENTS) {
       await expect(page.getByText(e.time, { exact: true })).toBeVisible()
     }

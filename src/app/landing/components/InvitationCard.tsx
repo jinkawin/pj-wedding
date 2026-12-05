@@ -5,6 +5,7 @@ import { WreathTopSVG, CardDividerSVG } from '@/assets/svg'
 import { weddingConfig } from '@/configs/app'
 import LanguageSwitcher from '@/components/navigation/LanguageSwitcher'
 import { useTranslation } from '@/locale/I18nContext'
+import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 
 type TimeLeft = {
   days: number
@@ -56,6 +57,7 @@ type InvitationCardProps = {
 
 export default function InvitationCard({ isVisible, onEnterWebsite }: InvitationCardProps) {
   const { t } = useTranslation()
+  const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
   useEffect(() => {
@@ -154,7 +156,8 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
             className="font-cormorant font-semibold"
             style={{ color: '#5C4033', fontSize: '0.96rem' }}
           >
-            {weddingConfig.location.dateTimeText}
+            <span className="block">{dateText}</span>
+            <span className="block">{timeText}</span>
           </p>
         </div>
 

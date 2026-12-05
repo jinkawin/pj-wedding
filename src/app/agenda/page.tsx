@@ -5,10 +5,11 @@ import { AGENDA_EVENTS, AgendaEvent } from '@/data/agendaData'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import AddToCalendar from '@/components/AddToCalendar'
 import { useTranslation } from '@/locale/I18nContext'
-import { weddingConfig } from '@/configs/app'
+import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 
 export default function AgendaPage() {
   const { t } = useTranslation()
+  const { dateText, timeText } = useWeddingDateText()
   const [filterPeriod, setFilterPeriod] = useState<'all' | 'morning' | 'evening'>('all')
 
   const filteredEvents = AGENDA_EVENTS.filter((event) => {
@@ -42,8 +43,12 @@ return event.period === filterPeriod
 
           {/* Date & Location Pill Banner */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#E0D8C8] text-xs font-lato text-[#5C4033] shadow-xs">
-              📅 {weddingConfig.location.dateTimeText}
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-white/80 border border-[#E0D8C8] text-xs font-lato text-[#5C4033] shadow-xs">
+              <span aria-hidden="true">📅</span>
+              <span className="text-left">
+                <span className="block">{dateText}</span>
+                <span className="block">{timeText}</span>
+              </span>
             </span>
             <AddToCalendar />
           </div>

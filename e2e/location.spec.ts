@@ -1,8 +1,10 @@
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
 import { weddingConfig } from '../src/configs/app'
+import { formatWeddingDateText } from '../src/libs/weddingDateText'
 
-const { venueName, dateTimeText, mapsEmbedUrl, directMapsUrl } = weddingConfig.location
+const { venueName, mapsEmbedUrl, directMapsUrl } = weddingConfig.location
+const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en')
 
 test.describe('location', () => {
   test.beforeEach(async ({ page }) => {
@@ -15,7 +17,8 @@ test.describe('location', () => {
   test('shows the venue name, date and city', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: en.location.title })).toBeVisible()
     await expect(page.getByRole('heading', { level: 3, name: venueName })).toBeVisible()
-    await expect(page.getByText(dateTimeText)).toBeVisible()
+    await expect(page.getByText(dateText, { exact: true })).toBeVisible()
+    await expect(page.getByText(timeText, { exact: true })).toBeVisible()
     await expect(page.getByText(en.location.city)).toBeVisible()
   })
 

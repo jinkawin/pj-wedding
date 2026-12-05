@@ -4,6 +4,8 @@ import en from '../src/locale/en/translations.json'
 import th from '../src/locale/th/translations.json'
 import cn from '../src/locale/cn/translations.json'
 import jp from '../src/locale/jp/translations.json'
+import { weddingConfig } from '../src/configs/app'
+import { formatWeddingDateText } from '../src/libs/weddingDateText'
 
 const STORAGE_KEY = 'pj_wedding_locale'
 const dictionaries = { en, th, cn, jp }
@@ -58,6 +60,16 @@ test.describe('i18n', () => {
     await page.goto('/overview')
     await expect(page.getByRole('banner').getByRole('button', { name: /TH/ })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'th')
+  })
+
+  test('a Thai guest sees the date in Thai with the Buddhist-era year', async ({ page }) => {
+    const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'th')
+    expect(dateText).toMatch(/25\d\d$/)
+    expect(timeText).toMatch(/ น\.$/)
+    await page.addInitScript(([k]) => localStorage.setItem(k, 'th'), [STORAGE_KEY])
+    await page.goto('/overview')
+    await expect(page.getByText(dateText, { exact: true })).toBeVisible()
+    await expect(page.getByText(timeText, { exact: true })).toBeVisible()
   })
 
   test('every locale has every English key', () => {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { weddingConfig } from '@/configs/app'
 import { useTranslation } from '@/locale/I18nContext'
+import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 
 type TimeLeft = {
   days: number
@@ -49,6 +50,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 export default function Countdown() {
   const { t } = useTranslation()
+  const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
   const [isMounted, setIsMounted] = useState(false)
 
@@ -69,7 +71,8 @@ export default function Countdown() {
   return (
     <div className="flex flex-col items-center">
       <p className="font-cormorant font-semibold tracking-wide text-[#5C4033] text-lg sm:text-xl mb-1">
-        {weddingConfig.location.dateTimeText}
+        <span className="block">{dateText}</span>
+        <span className="block">{timeText}</span>
       </p>
       <p className="font-cormorant italic text-[#A89070] text-sm mb-3">
         {t('countdown.title')}

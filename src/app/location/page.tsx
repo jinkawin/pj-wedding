@@ -2,11 +2,13 @@
 
 import { weddingConfig } from '@/configs/app'
 import { useTranslation } from '@/locale/I18nContext'
+import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 
 export default function LocationPage() {
   const { t } = useTranslation()
-  const { venueName, dateTimeText, mapsEmbedUrl, directMapsUrl } = weddingConfig.location
+  const { venueName, mapsEmbedUrl, directMapsUrl } = weddingConfig.location
+  const { dateText, timeText } = useWeddingDateText()
 
   return (
     <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-10 flex flex-col items-center relative overflow-hidden">
@@ -51,7 +53,8 @@ export default function LocationPage() {
               {venueName}
             </h3>
             <p className="font-lato text-xs text-[#A89070]">
-              {dateTimeText}
+              <span className="block">{dateText}</span>
+              <span className="block">{timeText}</span>
             </p>
           </div>
           <a
