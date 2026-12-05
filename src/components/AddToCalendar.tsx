@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
+import { getCalendarEventTimes } from '@/libs/calendarEvent'
 
 export default function AddToCalendar() {
   const { t } = useTranslation()
@@ -25,9 +26,9 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
   const description = 'Join us in celebrating the wedding of Parima & Jinkawin!'
   const location = `${weddingConfig.location.venueName}, Bangkok, Thailand`
 
-  // 2027-02-27 10:00:00 GMT+7 => 20270227T030000Z
-  const startTimeUtc = '20270227T030000Z'
-  const endTimeUtc = '20270227T070000Z' // 4 hours event
+  const { startUtc: startTimeUtc, endUtc: endTimeUtc, startIso, endIso } = getCalendarEventTimes(
+    new Date(weddingConfig.weddingDate),
+  )
 
   // Google Calendar URL
   const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
@@ -39,7 +40,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
   // Outlook Web URL
   const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(
     title,
-  )}&startdt=2027-02-27T10:00:00%2B07:00&enddt=2027-02-27T14:00:00%2B07:00&body=${encodeURIComponent(
+  )}&startdt=${encodeURIComponent(startIso)}&enddt=${encodeURIComponent(endIso)}&body=${encodeURIComponent(
     description,
   )}&location=${encodeURIComponent(location)}`
 
