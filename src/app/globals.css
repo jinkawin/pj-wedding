@@ -73,7 +73,8 @@
   .animate-sealCrack,
   .animate-flapOpen,
   .animate-cardRise,
-  .animate-fadeInUp {
+  .animate-fadeInUp,
+  .animate-sheetUp {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

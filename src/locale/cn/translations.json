@@ -7,14 +7,16 @@
         "japanese": "日本語"
     },
     "nav": {
-        "overview": "婚礼概览",
-        "agenda": "婚礼日程",
+        "home": "首页",
+        "schedule": "日程",
+        "map": "地图",
+        "rsvp": "回复",
         "seating": "座次表",
         "gallery": "相册",
-        "location": "婚礼地点",
-        "about": "关于我们",
-        "register": "出席回复",
-        "photoBooth": "照相馆 / 拍照亭"
+        "story": "我们的故事",
+        "photoBooth": "照相馆 / 拍照亭",
+        "more": "更多",
+        "close": "关闭"
     },
     "invitation": {
         "together": "诚挚邀请您参加我们的婚礼",

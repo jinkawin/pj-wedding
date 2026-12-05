@@ -24,19 +24,18 @@ test.describe('i18n', () => {
   })
 
   for (const { code, label } of LOCALES) {
-    test(`switching to ${code} updates the nav and persists across reload`, async ({ page, isMobile }) => {
+    test(`switching to ${code} updates the nav and persists across reload`, async ({ page }) => {
       await page.goto('/overview')
       await page.getByRole('banner').getByRole('button', { name: /EN/ }).click()
       await page.getByRole('button', { name: label, exact: false }).click()
       await expect.poll(() => page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY)).toBe(code)
 
-      if (isMobile) await page.getByRole('button', { name: 'Toggle Navigation Menu' }).click()
-      const expected = navLabel(code, 'agenda')
-      await expect(page.getByRole('banner').getByRole('link', { name: expected })).toBeVisible()
+      const expected = navLabel(code, 'schedule')
+      const mainNav = page.getByRole('navigation', { name: 'Main' })
+      await expect(mainNav.getByRole('link', { name: expected })).toBeVisible()
 
       await page.reload()
-      if (isMobile) await page.getByRole('button', { name: 'Toggle Navigation Menu' }).click()
-      await expect(page.getByRole('banner').getByRole('link', { name: expected })).toBeVisible()
+      await expect(mainNav.getByRole('link', { name: expected })).toBeVisible()
     })
   }
 

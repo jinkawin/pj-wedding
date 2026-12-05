@@ -49,7 +49,7 @@ describe('I18nProvider', () => {
   it('defaults to English', () => {
     mount()
     expect(api.locale).toBe('en')
-    expect(api.t('nav.overview')).toBe(en.nav.overview)
+    expect(api.t('nav.home')).toBe(en.nav.home)
     expect(document.documentElement.lang).toBe('en')
   })
 
@@ -57,7 +57,7 @@ describe('I18nProvider', () => {
     localStorage.setItem(STORAGE_KEY, 'th')
     mount()
     expect(api.locale).toBe('th')
-    expect(api.t('nav.overview')).toBe(th.nav.overview)
+    expect(api.t('nav.home')).toBe(th.nav.home)
   })
 
   it('ignores an unknown saved locale', () => {

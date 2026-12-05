@@ -7,14 +7,16 @@
     "japanese": "日本語"
   },
   "nav": {
-    "overview": "Overview",
-    "agenda": "Agenda",
+    "home": "Home",
+    "schedule": "Schedule",
+    "map": "Map",
+    "rsvp": "RSVP",
     "seating": "Seat Map",
     "gallery": "Gallery",
-    "location": "Location",
-    "about": "About Us",
-    "register": "Register",
-    "photoBooth": "Photo Booth"
+    "story": "Our Story",
+    "photoBooth": "Photo Booth",
+    "more": "More",
+    "close": "Close"
   },
   "invitation": {
     "together": "Together with their families",

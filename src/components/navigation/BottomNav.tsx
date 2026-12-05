@@ -1,0 +1,165 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import Icon, { type IconName } from '@/components/Icon'
+import { MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS, showsNavigation } from '@/components/navigation/navItems'
+import { useTranslation } from '@/locale/I18nContext'
+
+const tabClassName = (isActive: boolean) =>
+  `flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 text-caption leading-tight whitespace-nowrap transition-colors ${
+    isActive ? 'font-semibold text-accent' : 'text-ink-soft'
+  }`
+
+function TabIcon({ icon, isActive }: { icon: IconName; isActive: boolean }) {
+  return (
+    <span
+      className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-accent/15' : ''}`}
+    >
+      <Icon name={icon} className="h-6 w-6" />
+    </span>
+  )
+}
+
+export default function BottomNav() {
+  const pathname = usePathname()
+  const { t } = useTranslation()
+  const [moreOpenedOn, setMoreOpenedOn] = useState<string | null>(null)
+  const closeMore = useCallback(() => setMoreOpenedOn(null), [])
+
+  if (!showsNavigation(pathname)) return null
+
+  const isMoreOpen = moreOpenedOn === pathname
+  const isMoreActive = MORE_NAV_ITEMS.some((item) => item.href === pathname)
+
+  return (
+    <>
+      <div aria-hidden="true" className="h-[calc(5rem+env(safe-area-inset-bottom))] lg:hidden" />
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(59,42,34,0.06)] backdrop-blur-md lg:hidden"
+      >
+        <ul className="mx-auto grid max-w-lg grid-cols-5">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.href
+
+            return (
+              <li key={item.href}>
+                <Link href={item.href} aria-current={isActive ? 'page' : undefined} className={tabClassName(isActive)}>
+                  <TabIcon icon={item.icon} isActive={isActive} />
+                  <span>{t(item.key)}</span>
+                </Link>
+              </li>
+            )
+          })}
+          <li>
+            <button
+              type="button"
+              onClick={() => setMoreOpenedOn(pathname)}
+              aria-haspopup="dialog"
+              aria-expanded={isMoreOpen}
+              className={tabClassName(isMoreActive)}
+            >
+              <TabIcon icon="more" isActive={isMoreActive} />
+              <span>{t('nav.more')}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      {isMoreOpen && <MoreSheet pathname={pathname} onClose={closeMore} />}
+    </>
+  )
+}
+
+function keepFocusInside(event: KeyboardEvent, container: HTMLElement | null) {
+  const focusable = container?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+  if (!focusable || focusable.length === 0) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => void }) {
+  const { t } = useTranslation()
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key === 'Tab') keepFocusInside(event, sheetRef.current)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousOverflow
+      opener?.focus()
+    }
+  }, [onClose])
+
+  return (
+    <div className="fixed inset-0 z-50 lg:hidden">
+      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 animate-fadeIn bg-ink/50" />
+      <div
+        ref={sheetRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="more-sheet-title"
+        className="absolute inset-x-0 bottom-0 animate-sheetUp rounded-t-3xl bg-paper px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2 shadow-2xl"
+      >
+        <div aria-hidden="true" className="mx-auto mb-1 h-1.5 w-12 rounded-full bg-line" />
+        <div className="flex items-center justify-between gap-4 pl-2">
+          <h2 id="more-sheet-title" className="font-cormorant text-title font-semibold text-ink">
+            {t('nav.more')}
+          </h2>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-4 text-body text-ink-soft hover:bg-line/50"
+          >
+            <Icon name="close" className="h-5 w-5" />
+            {t('nav.close')}
+          </button>
+        </div>
+        <ul className="mt-1 divide-y divide-line">
+          {MORE_NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.href
+
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onClose}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[64px] items-center gap-4 rounded-2xl px-2 text-body ${
+                    isActive ? 'font-semibold text-accent' : 'text-ink'
+                  }`}
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                    <Icon name={item.icon} className="h-6 w-6" />
+                  </span>
+                  <span className="flex-1">{t(item.key)}</span>
+                  <Icon name="chevron" className="h-5 w-5 text-muted" />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}

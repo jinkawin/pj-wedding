@@ -7,14 +7,16 @@
         "japanese": "日本語"
     },
     "nav": {
-        "overview": "概要",
-        "agenda": "タイムテーブル",
+        "home": "ホーム",
+        "schedule": "日程",
+        "map": "地図",
+        "rsvp": "出欠",
         "seating": "座席表",
         "gallery": "ギャラリー",
-        "location": "会場アクセス",
-        "about": "新郎新婦紹介",
-        "register": "ご出席登録",
-        "photoBooth": "フォトブース / 記念撮影"
+        "story": "ふたりの物語",
+        "photoBooth": "フォトブース / 記念撮影",
+        "more": "その他",
+        "close": "閉じる"
     },
     "invitation": {
         "together": "結婚披露宴のご案内",
