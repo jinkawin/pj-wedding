@@ -73,6 +73,7 @@ export default function Countdown() {
       <p className="font-cormorant font-semibold tracking-wide text-[#5C4033] text-lg sm:text-xl mb-1">
         <span className="block">{dateText}</span>
         <span className="block">{timeText}</span>
+        <span className="block">{weddingConfig.location.venueName}</span>
       </p>
       <p className="font-cormorant italic text-[#A89070] text-sm mb-3">
         {t('countdown.title')}

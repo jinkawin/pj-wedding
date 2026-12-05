@@ -6,9 +6,10 @@ import { getCalendarEventTimes } from '../src/libs/calendarEvent'
 const EVENT = getCalendarEventTimes(new Date(weddingConfig.weddingDate))
 
 test.describe('overview', () => {
-  test('shows the heading, countdown and calendar menu', async ({ page }) => {
+  test('shows the heading, venue, countdown and calendar menu', async ({ page }) => {
     await page.goto('/overview')
     await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+    await expect(page.getByText(weddingConfig.location.venueName, { exact: true })).toBeVisible()
     await expect(page.getByLabel(en.countdown.ariaLabel)).toBeVisible()
     await expect(page.getByRole('button', { name: en.countdown.addToCalendar })).toBeVisible()
   })
