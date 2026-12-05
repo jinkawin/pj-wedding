@@ -7,10 +7,11 @@ import Icon, { type IconName } from '@/components/Icon'
 import { MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS, showsNavigation } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 
-const tabClassName = (isActive: boolean) =>
-  `flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 text-caption leading-tight whitespace-nowrap transition-colors ${
-    isActive ? 'font-semibold text-accent' : 'text-ink-soft'
-  }`
+// Cormorant has no Thai glyphs, so Thai falls back to a wider system font and needs the smaller size to fit five tabs.
+const tabClassName = (isActive: boolean, locale: string) =>
+  `flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 font-cormorant leading-tight whitespace-nowrap transition-colors ${
+    locale === 'th' ? 'text-caption' : 'text-body'
+  } ${isActive ? 'font-semibold text-accent' : 'text-ink-soft'}`
 
 function TabIcon({ icon, isActive }: { icon: IconName; isActive: boolean }) {
   return (
@@ -24,7 +25,7 @@ function TabIcon({ icon, isActive }: { icon: IconName; isActive: boolean }) {
 
 export default function BottomNav() {
   const pathname = usePathname()
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const [moreOpenedOn, setMoreOpenedOn] = useState<string | null>(null)
   const closeMore = useCallback(() => setMoreOpenedOn(null), [])
 
@@ -46,7 +47,7 @@ export default function BottomNav() {
 
             return (
               <li key={item.href}>
-                <Link href={item.href} aria-current={isActive ? 'page' : undefined} className={tabClassName(isActive)}>
+                <Link href={item.href} aria-current={isActive ? 'page' : undefined} className={tabClassName(isActive, locale)}>
                   <TabIcon icon={item.icon} isActive={isActive} />
                   <span>{t(item.key)}</span>
                 </Link>
@@ -59,7 +60,7 @@ export default function BottomNav() {
               onClick={() => setMoreOpenedOn(pathname)}
               aria-haspopup="dialog"
               aria-expanded={isMoreOpen}
-              className={tabClassName(isMoreActive)}
+              className={tabClassName(isMoreActive, locale)}
             >
               <TabIcon icon="more" isActive={isMoreActive} />
               <span>{t('nav.more')}</span>
@@ -129,7 +130,7 @@ function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => voi
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-4 text-body text-ink-soft hover:bg-line/50"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-4 font-cormorant text-lead text-ink-soft hover:bg-line/50"
           >
             <Icon name="close" className="h-5 w-5" />
             {t('nav.close')}
@@ -145,7 +146,7 @@ function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => voi
                   href={item.href}
                   onClick={onClose}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[64px] items-center gap-4 rounded-2xl px-2 text-body ${
+                  className={`flex min-h-[64px] items-center gap-4 rounded-2xl px-2 font-cormorant text-lead ${
                     isActive ? 'font-semibold text-accent' : 'text-ink'
                   }`}
                 >
