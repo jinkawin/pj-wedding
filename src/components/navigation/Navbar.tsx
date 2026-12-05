@@ -22,29 +22,33 @@ export default function Navbar() {
           P &amp; J
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1 xl:gap-2">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href
+        <div className="flex items-center gap-3 sm:gap-5">
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-5">
+              {NAV_ITEMS.map((item) => {
+                const isActive = pathname === item.href
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex min-h-[48px] items-center whitespace-nowrap rounded-full px-3 text-caption transition-colors ${
-                      isActive ? 'bg-accent/10 font-semibold text-accent' : 'text-ink-soft hover:text-ink'
-                    }`}
-                  >
-                    {t(item.key)}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`whitespace-nowrap font-lato text-xs uppercase tracking-[0.14em] transition-colors ${
+                        isActive
+                          ? 'border-b border-[#C4714A] pb-0.5 font-semibold text-[#C4714A]'
+                          : 'text-[#5C4033]/70 hover:text-[#3B2A22]'
+                      }`}
+                    >
+                      {t(item.key)}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
 
-        <LanguageSwitcher />
+          <LanguageSwitcher />
+        </div>
       </div>
     </header>
   )
