@@ -27,13 +27,13 @@ export default function RegisterPage() {
 
         {/* Header */}
         <div className="text-center space-y-2 mb-8">
-          <span className="text-xs uppercase tracking-[0.25em] font-lato text-[#C4714A] font-medium">
+          <p className="font-cormorant italic tracking-[0.25em] uppercase text-[#A89070] text-xs sm:text-sm">
             {t('register.category')}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#3B2A22] font-semibold">
+          </p>
+          <h1 className="font-vibes text-[2.5rem] leading-tight sm:text-6xl text-[#3B2A22]">
             {t('register.title')}
           </h1>
-          <p className="font-lato text-xs sm:text-sm text-[#5C4033]/70 max-w-md mx-auto">
+          <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-md mx-auto">
             {t('register.subtitle')}
           </p>
         </div>
@@ -43,10 +43,10 @@ export default function RegisterPage() {
             <div className="w-16 h-16 bg-[#C4714A]/10 text-[#C4714A] rounded-full flex items-center justify-center mx-auto text-2xl">
               ✨
             </div>
-            <h2 className="font-serif text-2xl text-[#3B2A22] font-semibold">
+            <h2 className="font-cormorant font-bold text-2xl sm:text-3xl text-[#3B2A22]">
               {t('register.thankYou', { name: formData.nickname || formData.name || 'Guest' })}
             </h2>
-            <p className="font-lato text-sm text-[#5C4033]/80 max-w-sm mx-auto">
+            <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-sm mx-auto">
               {t('register.submittedMessage')}
             </p>
             <button
@@ -64,7 +64,7 @@ export default function RegisterPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="name"
-                  className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                  className="block font-cormorant text-lg font-semibold text-[#5C4033]"
                 >
                   {t('register.nameLabel')} <span className="text-[#C4714A]">*</span>
                 </label>
@@ -75,7 +75,7 @@ export default function RegisterPage() {
                   placeholder={t('register.namePlaceholder')}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-base focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
                 />
               </div>
 
@@ -83,7 +83,7 @@ export default function RegisterPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="nickname"
-                  className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                  className="block font-cormorant text-lg font-semibold text-[#5C4033]"
                 >
                   {t('register.nicknameLabel')} <span className="text-[#C4714A]">*</span>
                 </label>
@@ -94,14 +94,14 @@ export default function RegisterPage() {
                   placeholder={t('register.nicknamePlaceholder')}
                   value={formData.nickname}
                   onChange={(e) => setFormData({ ...formData, nickname: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-base focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
                 />
               </div>
             </div>
 
             {/* Groom Mate or Bride Mate Selection */}
             <div className="space-y-2">
-              <label className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider">
+              <label className="block font-cormorant text-lg font-semibold text-[#5C4033]">
                 {t('register.partyLabel')} <span className="text-[#C4714A]">*</span>
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -113,7 +113,7 @@ export default function RegisterPage() {
                       : 'border-[#E0D8C8] bg-white/80 text-[#5C4033]/80 hover:bg-white'
                     }`}
                 >
-                  <span className="font-lato text-xs sm:text-sm">{t('register.groomPartyOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.groomPartyOption')}</span>
                 </button>
 
                 <button
@@ -124,7 +124,7 @@ export default function RegisterPage() {
                       : 'border-[#E0D8C8] bg-white/80 text-[#5C4033]/80 hover:bg-white'
                     }`}
                 >
-                  <span className="font-lato text-xs sm:text-sm">{t('register.bridePartyOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.bridePartyOption')}</span>
                 </button>
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function RegisterPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="followersCount"
-                className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                className="block font-cormorant text-lg font-semibold text-[#5C4033]"
               >
                 {t('register.followersLabel')} <span className="text-[#C4714A]">*</span>
               </label>
@@ -150,13 +150,13 @@ export default function RegisterPage() {
                     followersCount: Math.max(1, parseInt(e.target.value, 10) || 1),
                   })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-base focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
               />
             </div>
 
             {/* Attendance Choice */}
             <div className="space-y-2 pt-2">
-              <label className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider">
+              <label className="block font-cormorant text-lg font-semibold text-[#5C4033]">
                 {t('register.attendanceLabel')} <span className="text-[#C4714A]">*</span>
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -169,7 +169,7 @@ export default function RegisterPage() {
                     }`}
                 >
                   <span>🎉</span>
-                  <span className="font-lato text-xs sm:text-sm">{t('register.acceptOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.acceptOption')}</span>
                 </button>
 
                 <button
@@ -181,7 +181,7 @@ export default function RegisterPage() {
                     }`}
                 >
                   <span>✉️</span>
-                  <span className="font-lato text-xs sm:text-sm">{t('register.declineOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.declineOption')}</span>
                 </button>
               </div>
             </div>
