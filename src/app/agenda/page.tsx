@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { AGENDA_EVENTS, AgendaEvent } from '@/data/agendaData'
 import AddToCalendar from '@/components/AddToCalendar'
 import { useTranslation } from '@/locale/I18nContext'
@@ -9,13 +9,6 @@ import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 export default function AgendaPage() {
   const { t } = useTranslation()
   const { dateText, timeText } = useWeddingDateText()
-  const [filterPeriod, setFilterPeriod] = useState<'all' | 'morning' | 'evening'>('all')
-
-  const filteredEvents = AGENDA_EVENTS.filter((event) => {
-    if (filterPeriod === 'all') return true
-
-return event.period === filterPeriod
-  })
 
   return (
     <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-8 sm:py-14 relative overflow-hidden">
@@ -46,42 +39,9 @@ return event.period === filterPeriod
           </div>
         </div>
 
-        {/* Filter Period Tabs */}
-        <div className="flex justify-center gap-2 border-b border-[#E0D8C8] pb-3 flex-wrap">
-          {[
-            { id: 'all', label: t('agenda.allTab') },
-            { id: 'morning', label: t('agenda.morningTab') },
-            { id: 'evening', label: t('agenda.eveningTab') },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilterPeriod(tab.id as 'all' | 'morning' | 'evening')}
-              className={`font-lato uppercase text-xs tracking-[0.14em] px-4 py-2 transition-all rounded-full ${
-                filterPeriod === tab.id
-                  ? 'bg-[#C4714A] text-[#FAF4EB] font-semibold shadow-sm'
-                  : 'text-[#A89070] hover:text-[#3B2A22] hover:bg-[#EAE2D2]/50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Informational Notes Banner */}
-        {filterPeriod === 'morning' && (
-          <div className="p-3.5 bg-white/80 rounded-xl border border-[#E0D8C8] text-center text-xs font-lato text-[#5C4033]">
-            🌸 {t('agenda.morningNote')}
-          </div>
-        )}
-        {filterPeriod === 'evening' && (
-          <div className="p-3.5 bg-white/80 rounded-xl border border-[#E0D8C8] text-center text-xs font-lato text-[#5C4033]">
-            🥂 {t('agenda.eveningNote')}
-          </div>
-        )}
-
         {/* Vertical Timeline Container */}
         <div className="relative pl-6 sm:pl-8 border-l-2 border-[#E0D8C8] ml-3 sm:ml-6 space-y-8 sm:space-y-10">
-          {filteredEvents.map((event: AgendaEvent, index: number) => {
+          {AGENDA_EVENTS.map((event: AgendaEvent, index: number) => {
             return (
               <div key={event.id} className="relative group">
                 {/* Timeline Connector Dot */}
