@@ -14,6 +14,14 @@ test.describe('register', () => {
     await expect(page.getByRole('button', { name: r.submitButton })).toBeVisible()
   })
 
+  test('text fields are at least 16px so iPhones do not zoom on focus', async ({ page }) => {
+    const sizes = await page
+      .locator('main input')
+      .evaluateAll((inputs) => inputs.map((i) => parseFloat(getComputedStyle(i).fontSize)))
+    expect(sizes.length).toBeGreaterThan(0)
+    expect(sizes.filter((size) => size < 16)).toEqual([])
+  })
+
   test('empty required fields block submit', async ({ page }) => {
     await page.getByRole('button', { name: r.submitButton }).click()
     await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
