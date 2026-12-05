@@ -106,7 +106,7 @@
     "title": "Celebrate With Us",
     "subtitle": "We look forward to sharing this magical day with you. Please confirm your details below.",
     "thankYou": "Thank You, {{name}}!",
-    "submittedMessage": "Your response preview has been recorded locally (Submission bypassed as requested).",
+    "submittedMessage": "Your response has been saved. Thank you for letting us know.",
     "editResponse": "Edit Response",
     "nameLabel": "Name",
     "namePlaceholder": "e.g. John Doe",
@@ -119,7 +119,9 @@
     "attendanceLabel": "Attendance",
     "acceptOption": "Joyfully Accepts",
     "declineOption": "Regretfully Declines",
-    "submitButton": "Submit Response (Preview)"
+    "submitButton": "Submit Response",
+    "sending": "Sending…",
+    "submitError": "Sorry, we couldn't save your response. Please check your internet connection and try again."
   },
   "seating": {
     "subtitle": "Interactive Floor Plan",

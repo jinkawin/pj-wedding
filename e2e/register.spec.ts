@@ -1,7 +1,51 @@
+import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
+import { MAX_FOLLOWERS } from '../src/app/register/usecase'
 
 const r = en.register
+
+type Outcome = 'saved' | 'refused' | 'network-error' | 'slow-saved'
+
+/**
+ * Answers the RSVP server action from the test, so no test can ever write to a real sheet.
+ * The request is forwarded with an invalid RSVP, which the server rejects before contacting any
+ * sheet; its real answer is then rewritten to the outcome we want. Returns what the form sent,
+ * and for 'slow-saved' a function that lets the answer through.
+ */
+async function answerRsvp(page: Page, outcomes: Outcome[]) {
+  const sent: unknown[] = []
+  let release: () => void = () => {}
+  const released = new Promise<void>((resolve) => {
+    release = resolve
+  })
+
+  await page.route('**/register', async (route) => {
+    const request = route.request()
+    if (request.method() !== 'POST' || !request.headers()['next-action']) return route.continue()
+
+    sent.push(JSON.parse(request.postData() ?? 'null'))
+    const outcome = outcomes[Math.min(sent.length, outcomes.length) - 1]
+    if (outcome === 'network-error') return route.abort()
+    if (outcome === 'slow-saved') await released
+
+    const response = await route.fetch({ postData: JSON.stringify(['not-an-rsvp']) })
+    const invalid = '{"ok":false,"reason":"invalid"}'
+    const body = await response.text()
+    expect(body, 'the server should reject the stand-in RSVP').toContain(invalid)
+    const answer = outcome === 'refused' ? '{"ok":false,"reason":"unavailable"}' : '{"ok":true}'
+    await route.fulfill({ response, body: body.replace(invalid, answer) })
+  })
+
+  return { sent, release }
+}
+
+const field = (page: Page, label: string) => page.getByLabel(new RegExp(`^${label}`))
+
+async function fillNames(page: Page, name: string, nickname: string) {
+  await field(page, r.nameLabel).fill(name)
+  await field(page, r.nicknameLabel).fill(nickname)
+}
 
 test.describe('register', () => {
   test.beforeEach(async ({ page }) => {
@@ -10,7 +54,7 @@ test.describe('register', () => {
 
   test('shows the form with defaults', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
-    await expect(page.getByLabel(new RegExp(`^${r.followersLabel}`))).toHaveValue('1')
+    await expect(field(page, r.followersLabel)).toHaveValue('1')
     await expect(page.getByRole('button', { name: r.submitButton })).toBeVisible()
   })
 
@@ -22,63 +66,109 @@ test.describe('register', () => {
     expect(sizes.filter((size) => size < 16)).toEqual([])
   })
 
-  test('empty required fields block submit', async ({ page }) => {
+  test('empty required fields block submit and send nothing', async ({ page }) => {
+    const { sent } = await answerRsvp(page, ['saved'])
     await page.getByRole('button', { name: r.submitButton }).click()
-    await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
-    await expect(page.getByLabel(new RegExp(`^${r.nameLabel}`))).toBeFocused()
+    await expect(field(page, r.nameLabel)).toBeFocused()
     await expect(page.getByText(r.submittedMessage)).toHaveCount(0)
+    expect(sent).toEqual([])
   })
 
   test('nickname is required too', async ({ page }) => {
-    await page.getByLabel(new RegExp(`^${r.nameLabel}`)).fill('John Doe')
+    await field(page, r.nameLabel).fill('John Doe')
     await page.getByRole('button', { name: r.submitButton }).click()
-    await expect(page.getByLabel(new RegExp(`^${r.nicknameLabel}`))).toBeFocused()
+    await expect(field(page, r.nicknameLabel)).toBeFocused()
   })
 
-  test('submitting shows a thank-you with the nickname', async ({ page }) => {
-    await page.getByLabel(new RegExp(`^${r.nameLabel}`)).fill('John Doe')
-    await page.getByLabel(new RegExp(`^${r.nicknameLabel}`)).fill('Johnny')
+  test('a saved response shows the thank-you and sends every answer', async ({ page }) => {
+    const { sent } = await answerRsvp(page, ['saved'])
+    await fillNames(page, 'John Doe', 'Johnny')
     await page.getByRole('button', { name: r.submitButton }).click()
+
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
     await expect(page.getByText(r.submittedMessage)).toBeVisible()
+    expect(sent).toEqual([
+      [{ name: 'John Doe', nickname: 'Johnny', followersCount: 1, party: 'groom', attendance: 'attending', locale: 'en' }],
+    ])
   })
 
-  test('declined attendance can also be submitted', async ({ page }) => {
-    await page.getByLabel(new RegExp(`^${r.nameLabel}`)).fill('Jane')
-    await page.getByLabel(new RegExp(`^${r.nicknameLabel}`)).fill('J')
+  test('a declining bride-side guest is sent as such', async ({ page }) => {
+    const { sent } = await answerRsvp(page, ['saved'])
+    await fillNames(page, 'Jane', 'J')
     await page.getByRole('button', { name: r.declineOption }).click()
     await page.getByRole('button', { name: r.bridePartyOption }).click()
     await page.getByRole('button', { name: r.submitButton }).click()
+
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, J!' })).toBeVisible()
+    expect(sent).toEqual([[expect.objectContaining({ party: 'bride', attendance: 'declined' })]])
   })
 
-  test('followers count never drops below 1', async ({ page }) => {
-    const field = page.getByLabel(new RegExp(`^${r.followersLabel}`))
-    await field.fill('0')
-    await expect(field).toHaveValue('1')
-    await field.fill('5')
-    await expect(field).toHaveValue('5')
+  test('the guest language is sent along', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('pj_wedding_locale', 'th'))
+    const { sent } = await answerRsvp(page, ['saved'])
+    await page.goto('/register')
+    await page.locator('#name').fill('สมชาย ใจดี')
+    await page.locator('#nickname').fill('ชาย')
+    await page.locator('button[type="submit"]').click()
+
+    await expect(page.getByRole('heading', { level: 2 })).toBeVisible()
+    expect(sent).toEqual([[expect.objectContaining({ name: 'สมชาย ใจดี', locale: 'th' })]])
+  })
+
+  test('while sending, the button says so and cannot be pressed again', async ({ page }) => {
+    const { sent, release } = await answerRsvp(page, ['slow-saved'])
+    await fillNames(page, 'John Doe', 'Johnny')
+    await page.getByRole('button', { name: r.submitButton }).click()
+
+    const sending = page.getByRole('button', { name: r.sending })
+    await expect(sending).toBeDisabled()
+    await sending.click({ force: true })
+    release()
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
+    expect(sent).toHaveLength(1)
+  })
+
+  test('a refused save shows an error, keeps the answers, and can be retried', async ({ page }) => {
+    const { sent } = await answerRsvp(page, ['refused', 'saved'])
+    await fillNames(page, 'John Doe', 'Johnny')
+    await page.getByRole('button', { name: r.submitButton }).click()
+
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText(r.submitError)
+    await expect(page.getByText(r.submittedMessage)).toHaveCount(0)
+    await expect(field(page, r.nameLabel)).toHaveValue('John Doe')
+
+    await page.getByRole('button', { name: r.submitButton }).click()
+    await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
+    expect(sent).toHaveLength(2)
+  })
+
+  test('a dropped connection shows the same error', async ({ page }) => {
+    await answerRsvp(page, ['network-error'])
+    await fillNames(page, 'John Doe', 'Johnny')
+    await page.getByRole('button', { name: r.submitButton }).click()
+
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText(r.submitError)
+    await expect(page.getByRole('button', { name: r.submitButton })).toBeEnabled()
+  })
+
+  test(`followers count stays between 1 and ${MAX_FOLLOWERS}`, async ({ page }) => {
+    const followers = field(page, r.followersLabel)
+    await followers.fill('0')
+    await expect(followers).toHaveValue('1')
+    await followers.fill('5')
+    await expect(followers).toHaveValue('5')
+    await followers.fill(String(MAX_FOLLOWERS + 5))
+    await expect(followers).toHaveValue(String(MAX_FOLLOWERS))
   })
 
   test('edit response returns to the form with values kept', async ({ page }) => {
-    await page.getByLabel(new RegExp(`^${r.nameLabel}`)).fill('John Doe')
-    await page.getByLabel(new RegExp(`^${r.nicknameLabel}`)).fill('Johnny')
-    await page.getByLabel(new RegExp(`^${r.followersLabel}`)).fill('3')
+    await answerRsvp(page, ['saved'])
+    await fillNames(page, 'John Doe', 'Johnny')
+    await field(page, r.followersLabel).fill('3')
     await page.getByRole('button', { name: r.submitButton }).click()
     await page.getByRole('button', { name: r.editResponse }).click()
-    await expect(page.getByLabel(new RegExp(`^${r.nameLabel}`))).toHaveValue('John Doe')
-    await expect(page.getByLabel(new RegExp(`^${r.followersLabel}`))).toHaveValue('3')
-  })
-
-  test('submitting makes no network request', async ({ page }) => {
-    const requests: string[] = []
-    page.on('request', (req) => {
-      if (['POST', 'PUT', 'PATCH'].includes(req.method())) requests.push(req.url())
-    })
-    await page.getByLabel(new RegExp(`^${r.nameLabel}`)).fill('John')
-    await page.getByLabel(new RegExp(`^${r.nicknameLabel}`)).fill('J')
-    await page.getByRole('button', { name: r.submitButton }).click()
-    await expect(page.getByText(r.submittedMessage)).toBeVisible()
-    expect(requests).toEqual([])
+    await expect(field(page, r.nameLabel)).toHaveValue('John Doe')
+    await expect(field(page, r.followersLabel)).toHaveValue('3')
   })
 })

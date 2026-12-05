@@ -1,24 +1,36 @@
 'use client'
 
 import { useState } from 'react'
+import { submitRsvp } from '@/app/register/actions'
+import { MAX_FOLLOWERS, type Attendance, type Party } from '@/app/register/usecase'
 import { useTranslation } from '@/locale/I18nContext'
 
+type SubmitStatus = 'editing' | 'sending' | 'failed' | 'submitted'
+
 export default function RegisterPage() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const [formData, setFormData] = useState({
     name: '',
     nickname: '',
     followersCount: 1,
-    party: 'groom' as 'groom' | 'bride',
-    attendance: 'attending' as 'attending' | 'declined' | '',
+    party: 'groom' as Party,
+    attendance: 'attending' as Attendance,
   })
 
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<SubmitStatus>('editing')
+  const isSending = status === 'sending'
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Do not submit to backend as requested; show client preview state
-    setSubmitted(true)
+    if (isSending) return
+    setStatus('sending')
+    try {
+      const result = await submitRsvp({ ...formData, locale })
+      setStatus(result.ok ? 'submitted' : 'failed')
+    } catch {
+      // The network dropped, or the site was redeployed while the page was open.
+      setStatus('failed')
+    }
   }
 
   return (
@@ -38,7 +50,7 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        {submitted ? (
+        {status === 'submitted' ? (
           <div className="text-center py-8 space-y-4 animate-fade-in">
             <div className="w-16 h-16 bg-[#C4714A]/10 text-[#C4714A] rounded-full flex items-center justify-center mx-auto text-2xl">
               ✨
@@ -50,7 +62,7 @@ export default function RegisterPage() {
               {t('register.submittedMessage')}
             </p>
             <button
-              onClick={() => setSubmitted(false)}
+              onClick={() => setStatus('editing')}
               className="mt-4 px-6 py-2.5 rounded-full border border-[#C4714A] text-[#C4714A] font-lato text-xs uppercase tracking-wider hover:bg-[#C4714A]/5 transition-colors"
             >
               {t('register.editResponse')}
@@ -141,13 +153,14 @@ export default function RegisterPage() {
                 id="followersCount"
                 type="number"
                 min={1}
+                max={MAX_FOLLOWERS}
                 required
                 placeholder="1"
                 value={formData.followersCount}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    followersCount: Math.max(1, parseInt(e.target.value, 10) || 1),
+                    followersCount: Math.min(MAX_FOLLOWERS, Math.max(1, parseInt(e.target.value, 10) || 1)),
                   })
                 }
                 className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
@@ -187,12 +200,22 @@ export default function RegisterPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4">
+            <div className="pt-4 space-y-3">
+              {status === 'failed' && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-[#B5453A]/30 bg-[#B5453A]/5 px-4 py-3 font-cormorant text-lg text-[#8E2F25]"
+                >
+                  {t('register.submitError')}
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-lato font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99]"
+                disabled={isSending}
+                aria-busy={isSending}
+                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-lato font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
               >
-                {t('register.submitButton')}
+                {isSending ? t('register.sending') : t('register.submitButton')}
               </button>
             </div>
           </form>

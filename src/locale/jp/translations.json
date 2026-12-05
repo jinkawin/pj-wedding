@@ -106,7 +106,7 @@
         "title": "ご出席の登録",
         "subtitle": "特別な一日を皆様と共に過ごせることを楽しみにしております。下記より詳細をご登録ください。",
         "thankYou": "{{name}} 様、ご回答ありがとうございます！",
-        "submittedMessage": "ローカル環境にてご回答のプレビューが記録されました。",
+        "submittedMessage": "ご回答を受け付けました。お知らせいただきありがとうございます。",
         "editResponse": "回答を修正する",
         "nameLabel": "お名前",
         "namePlaceholder": "例：山田 太郎",
@@ -119,7 +119,9 @@
         "attendanceLabel": "ご出席可否",
         "acceptOption": "喜んで出席いたします",
         "declineOption": "あいにく欠席いたします",
-        "submitButton": "回答を送信する（プレビュー）"
+        "submitButton": "回答を送信する",
+        "sending": "送信中…",
+        "submitError": "申し訳ございません。ご回答を保存できませんでした。通信環境をご確認のうえ、もう一度お試しください。"
     },
     "seating": {
         "subtitle": "インタラクティブ座席マップ",

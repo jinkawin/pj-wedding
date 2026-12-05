@@ -106,7 +106,7 @@
         "title": "与我们共同庆祝",
         "subtitle": "我们期待与您共享这一美好时光。请在下方确认您的出席信息。",
         "thankYou": "谢谢您，{{name}}！",
-        "submittedMessage": "您的回复已在本地记录（已跳过提交操作）。",
+        "submittedMessage": "我们已收到您的回复，感谢您告知我们。",
         "editResponse": "修改回复",
         "nameLabel": "姓名",
         "namePlaceholder": "例如：张三",
@@ -119,7 +119,9 @@
         "attendanceLabel": "出席情况",
         "acceptOption": "欣然出席",
         "declineOption": "遗憾无法出席",
-        "submitButton": "提交回复（预览）"
+        "submitButton": "提交回复",
+        "sending": "正在提交…",
+        "submitError": "抱歉，未能保存您的回复。请检查网络连接后重试。"
     },
     "seating": {
         "subtitle": "交互式宴会平面图",

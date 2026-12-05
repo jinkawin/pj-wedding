@@ -1,0 +1,45 @@
+# RSVP → Google Sheet
+
+When a guest submits the RSVP form, the website's server sends one row to a
+Google Sheet through a small Apps Script web app. The script URL and the secret
+stay on the server; guests' browsers never see them.
+
+Each submission adds a new row, so if a guest edits their response, use their
+latest row.
+
+## Columns
+
+| Submitted at | Name | Nickname | Guest side | Followers | Attendance | Language |
+|---|---|---|---|---|---|---|
+
+The script creates a tab named `RSVP` with these headers on the first submission.
+
+## Set up (about 5 minutes)
+
+1. **Make a secret.** Any long random text, for example the output of
+   `openssl rand -hex 24`. You will paste it in two places.
+2. **Add the script to the sheet.** Open the Google Sheet → **Extensions → Apps Script**.
+   Replace everything in `Code.gs` with [`Code.gs`](./Code.gs) from this folder.
+   Change `PASTE_THE_SECRET_HERE` to your secret, then save.
+3. **Deploy it.** **Deploy → New deployment** → type **Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+
+   Click **Deploy**, allow the permissions Google asks for, and copy the
+   **Web app URL** (it ends in `/exec`).
+4. **Tell the website.** In Vercel → the project → **Settings → Environment Variables**, add:
+   - `RSVP_SHEET_SCRIPT_URL` = the Web app URL
+   - `RSVP_SHEET_SECRET` = the same secret as in the script
+
+   Then redeploy. For local development, put the same two lines in `.env.local`
+   (it is ignored by git).
+5. **Check the time zone.** In the sheet, **File → Settings → Time zone** should be
+   `(GMT+07:00) Bangkok` so "Submitted at" shows Thai time.
+
+Submit a test RSVP on the site and check that a row appears.
+
+## Changing the script later
+
+After editing `Code.gs`, use **Deploy → Manage deployments → Edit (pencil) →
+Version: New version → Deploy**. This keeps the same URL. A *new* deployment
+would get a new URL, and you would need to update `RSVP_SHEET_SCRIPT_URL`.
