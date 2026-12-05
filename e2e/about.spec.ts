@@ -30,8 +30,11 @@ test.describe('about', () => {
   })
 
   test('profile images load', async ({ page }) => {
-    await page.waitForLoadState('networkidle')
-    const broken = await page.locator('main img').evaluateAll((imgs) =>
+    const images = page.locator('main img')
+    await expect
+      .poll(() => images.evaluateAll((imgs) => (imgs as HTMLImageElement[]).every((i) => i.complete)))
+      .toBe(true)
+    const broken = await images.evaluateAll((imgs) =>
       (imgs as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc),
     )
     expect(broken).toEqual([])
