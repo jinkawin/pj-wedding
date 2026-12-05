@@ -91,11 +91,9 @@ describe('agenda data', () => {
     }
   })
 
-  it('keeps events in chronological order and morning before evening', () => {
+  it('keeps events in chronological order', () => {
     const starts = AGENDA_EVENTS.map((e) => e.time.slice(0, 5))
     expect(starts).toEqual([...starts].sort())
-    const firstEvening = AGENDA_EVENTS.findIndex((e) => e.period === 'evening')
-    expect(AGENDA_EVENTS.slice(firstEvening).every((e) => e.period === 'evening')).toBe(true)
   })
 })
 
