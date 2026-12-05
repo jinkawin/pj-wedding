@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react'
 import { AGENDA_EVENTS, AgendaEvent } from '@/data/agendaData'
-import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import AddToCalendar from '@/components/AddToCalendar'
 import { useTranslation } from '@/locale/I18nContext'
 import { useWeddingDateText } from '@/hooks/useWeddingDateText'
@@ -20,13 +19,6 @@ return event.period === filterPeriod
 
   return (
     <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-8 sm:py-14 relative overflow-hidden">
-      {/* Decorative Corner Florals */}
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
-      <FloatingPetals count={3} />
-
       <div className="max-w-4xl mx-auto z-20 relative space-y-8 sm:space-y-12">
         {/* Header Section */}
         <div className="text-center space-y-3">

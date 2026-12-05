@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo, useRef } from 'react'
 import { SEATING_TABLES, searchGuests, Table, TableCategory, SearchResult } from '@/data/seatingData'
-import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import { useTranslation } from '@/locale/I18nContext'
 
 const CATEGORY_COLORS: Record<TableCategory, { bg: string; border: string; text: string; lightBg: string }> = {
@@ -86,13 +85,6 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
 
   return (
     <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-8 sm:py-12 relative overflow-hidden">
-      {/* Decorative Corner Florals */}
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
-      <FloatingPetals count={3} />
-
       <div className="max-w-6xl mx-auto z-20 relative space-y-8">
         {/* Header Title */}
         <div className="text-center space-y-3">
