@@ -13,6 +13,8 @@ export default defineConfig({
     globals: true,
     setupFiles: './setupTest.ts',
     environment: 'jsdom',
+    // Node 25+ ships a global localStorage that is undefined without a file and shadows jsdom's.
+    execArgv: ['--no-experimental-webstorage'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
 })
