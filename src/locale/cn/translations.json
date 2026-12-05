@@ -153,13 +153,8 @@
         "description": "重温我们自2017年以来的点滴足迹——从曼谷街头的初见到旅途山海，再到执手一生的求婚与婚礼。",
         "allYears": "全部年份",
         "yearLabel": "{{year}}年",
-        "filter": {
-            "all": "全部照片",
-            "prewedding": "婚纱写真",
-            "proposal": "求婚时刻",
-            "moments": "旅途与日常"
-        },
         "photoCount": "第 {{current}} 张 / 共 {{total}} 张",
+        "photoAlt": "{{date}}的照片",
         "close": "关闭预览 (Esc)",
         "prev": "上一张 (←)",
         "next": "下一张 (→)"

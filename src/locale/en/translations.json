@@ -153,13 +153,8 @@
     "description": "Walk with us through our memories since 2017 — from our very first meeting in Bangkok, overseas adventures, the mountain proposal, to our wedding day.",
     "allYears": "All Years",
     "yearLabel": "Year {{year}}",
-    "filter": {
-      "all": "All Moments",
-      "prewedding": "Pre-Wedding",
-      "proposal": "The Proposal",
-      "moments": "Trips & Daily Life"
-    },
     "photoCount": "{{current}} of {{total}}",
+    "photoAlt": "Photo from {{date}}",
     "close": "Close Preview (Esc)",
     "prev": "Previous Photo (←)",
     "next": "Next Photo (→)"

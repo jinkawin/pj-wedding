@@ -2,11 +2,13 @@ import type { Locale } from '@/locale/I18nContext'
 
 type LocaleFormat = { intl: string; hour12: boolean; timeSuffix: string }
 
+export const INTL_LOCALES: Record<Locale, string> = { en: 'en-GB', th: 'th-TH', cn: 'zh-CN', jp: 'ja-JP' }
+
 const FORMATS: Record<Locale, LocaleFormat> = {
-  en: { intl: 'en-GB', hour12: true, timeSuffix: '' },
-  th: { intl: 'th-TH', hour12: false, timeSuffix: ' น.' },
-  cn: { intl: 'zh-CN', hour12: false, timeSuffix: '' },
-  jp: { intl: 'ja-JP', hour12: false, timeSuffix: '' },
+  en: { intl: INTL_LOCALES.en, hour12: true, timeSuffix: '' },
+  th: { intl: INTL_LOCALES.th, hour12: false, timeSuffix: ' น.' },
+  cn: { intl: INTL_LOCALES.cn, hour12: false, timeSuffix: '' },
+  jp: { intl: INTL_LOCALES.jp, hour12: false, timeSuffix: '' },
 }
 
 const TIME_ZONE = 'Asia/Bangkok'

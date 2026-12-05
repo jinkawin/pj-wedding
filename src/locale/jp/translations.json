@@ -153,13 +153,8 @@
         "description": "2017年の出会いから今日までの大切な思い出。バンコクでの出会い、旅の思い出、プロポーズから結婚式までのタイムライン。",
         "allYears": "すべての年",
         "yearLabel": "{{year}}年",
-        "filter": {
-            "all": "すべての写真",
-            "prewedding": "前撮り写真",
-            "proposal": "プロポーズの瞬間",
-            "moments": "旅と日常"
-        },
         "photoCount": "{{current}} / {{total}} 枚目",
+        "photoAlt": "{{date}}の写真",
         "close": "プレビューを閉じる (Esc)",
         "prev": "前の写真 (←)",
         "next": "次の写真 (→)"
