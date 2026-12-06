@@ -138,8 +138,8 @@ export default function EnvelopeScene({ guestName = null }: EnvelopeSceneProps) 
           className="absolute left-1/2 -translate-x-1/2 flex flex-col w-[calc(100%-2.5rem)] max-w-[330px] sm:max-w-[360px] md:max-w-[380px]"
           style={{
             bottom: 'calc(min(34vh, 220px) - 36px)',
-            // The greeting makes the card taller: on a short screen it slides down over the envelope instead of off the top.
-            top: guestName ? '0.75rem' : undefined,
+            // On a short screen the card slides down over the envelope instead of off the top.
+            top: '0.75rem',
             animation: isOpen
               ? 'cardRise 700ms cubic-bezier(0.34, 1.25, 0.64, 1) 180ms both'
               : undefined,

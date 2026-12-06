@@ -44,22 +44,30 @@ test.describe('guest invite links', () => {
     expect(errors).toEqual([])
   })
 
-  test('a long name keeps the whole card on a small phone', async ({ page, errors }) => {
-    await page.setViewportSize({ width: 375, height: 667 })
-    const name = 'Khun Somchai Jaidee and Family of Bangkok'
-    await page.goto(`/?invite=${encodeURIComponent(await signForTest(name))}`)
-    await openEnvelope(page)
-    const greeting = page.getByText(`Dear ${name}`, { exact: true })
-    await expect(greeting).toBeVisible()
-    // The footer fades in last, after the card has finished rising, so the layout is final once it is opaque.
-    await expect(page.getByText('We look forward to celebrating with you')).toHaveCSS('opacity', '1')
+  const SMALL_PHONES = [
+    { width: 375, height: 667 },
+    { width: 360, height: 640 },
+  ]
+  const LONG_NAME = 'Khun Somchai Jaidee and Family of Bangkok'
 
-    const language = await page.getByRole('button', { name: /EN/ }).boundingBox()
-    const enter = await page.getByRole('button', { name: 'Enter Website' }).boundingBox()
-    expect(language!.y).toBeGreaterThanOrEqual(0)
-    expect(enter!.y + enter!.height).toBeLessThanOrEqual(667)
-    expect(errors).toEqual([])
-  })
+  for (const viewport of SMALL_PHONES) {
+    for (const guestName of [null, LONG_NAME]) {
+      test(`the whole card fits a ${viewport.width}x${viewport.height} phone ${guestName ? 'with a long name' : 'without a name'}`, async ({ page, errors }) => {
+        await page.setViewportSize(viewport)
+        await page.goto(guestName ? `/?invite=${encodeURIComponent(await signForTest(guestName))}` : '/')
+        await openEnvelope(page)
+        if (guestName) await expect(page.getByText(`Dear ${guestName}`, { exact: true })).toBeVisible()
+        // The footer fades in last, after the card has finished rising, so the layout is final once it is opaque.
+        await expect(page.getByText('We look forward to celebrating with you')).toHaveCSS('opacity', '1')
+
+        const language = await page.getByRole('button', { name: /EN/ }).boundingBox()
+        const enter = await page.getByRole('button', { name: 'Enter Website' }).boundingBox()
+        expect(language!.y).toBeGreaterThanOrEqual(0)
+        expect(enter!.y + enter!.height).toBeLessThanOrEqual(viewport.height)
+        expect(errors).toEqual([])
+      })
+    }
+  }
 
   test('admin makes a link that greets the guest by name', async ({ page, context, errors }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
