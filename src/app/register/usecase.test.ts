@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { MAX_FOLLOWERS, parseRsvp, readSheetConfig, sendRsvpToSheet, type RsvpInput } from './usecase'
+import { MAX_CHILDREN, MAX_FOLLOWERS, parseRsvp, readSheetConfig, sendRsvpToSheet, type RsvpInput } from './usecase'
 
 const VALID = {
   name: '  Somchai Jaidee ',
   nickname: 'Chai',
   followersCount: 2,
+  childrenCount: 1,
   party: 'bride',
   attendance: 'attending',
   locale: 'th',
@@ -14,6 +15,7 @@ const RSVP: RsvpInput = {
   name: 'Somchai Jaidee',
   nickname: 'Chai',
   followersCount: 2,
+  childrenCount: 1,
   party: 'bride',
   attendance: 'attending',
   locale: 'th',
@@ -36,12 +38,22 @@ describe('parseRsvp', () => {
     ['too many followers', { ...VALID, followersCount: MAX_FOLLOWERS + 1 }],
     ['a fractional follower count', { ...VALID, followersCount: 1.5 }],
     ['a follower count sent as text', { ...VALID, followersCount: '2' }],
+    ['a missing children count', { ...VALID, childrenCount: undefined }],
+    ['a negative children count', { ...VALID, childrenCount: -1 }],
+    ['too many children', { ...VALID, childrenCount: MAX_CHILDREN + 1 }],
+    ['a fractional children count', { ...VALID, childrenCount: 0.5 }],
+    ['a children count sent as text', { ...VALID, childrenCount: '1' }],
     ['an unknown side', { ...VALID, party: 'both' }],
     ['an empty attendance', { ...VALID, attendance: '' }],
     ['an unknown language', { ...VALID, locale: 'fr' }],
     ['an inherited property name as a choice', { ...VALID, party: 'toString' }],
   ])('rejects %s', (_, input) => {
     expect(parseRsvp(input)).toBeNull()
+  })
+
+  it('accepts no children and the most children allowed', () => {
+    expect(parseRsvp({ ...VALID, childrenCount: 0 })).toEqual({ ...RSVP, childrenCount: 0 })
+    expect(parseRsvp({ ...VALID, childrenCount: MAX_CHILDREN })).toEqual({ ...RSVP, childrenCount: MAX_CHILDREN })
   })
 
   it('rejects things that are not objects', () => {
@@ -81,6 +93,7 @@ describe('sendRsvpToSheet', () => {
       nickname: 'Chai',
       party: 'Bride',
       followersCount: 2,
+      childrenCount: 1,
       attendance: 'Attending',
       language: 'Thai',
     })

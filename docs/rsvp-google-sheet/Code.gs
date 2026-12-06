@@ -10,7 +10,8 @@
 const SECRET = 'PASTE_THE_SECRET_HERE'
 
 const SHEET_NAME = 'RSVP'
-const HEADERS = ['Submitted at', 'Name', 'Nickname', 'Guest side', 'Followers', 'Attendance', 'Language']
+// New columns go at the end, so rows saved before a column existed stay lined up.
+const HEADERS = ['Submitted at', 'Name', 'Nickname', 'Guest side', 'Followers', 'Attendance', 'Language', 'Children']
 const MAX_TEXT_LENGTH = 200
 
 function doPost(e) {
@@ -36,6 +37,7 @@ function doPost(e) {
       Number(body.followersCount) || 1,
       text(body.attendance),
       text(body.language),
+      Number(body.childrenCount) || 0,
     ])
   } finally {
     lock.releaseLock()
@@ -52,6 +54,11 @@ function getSheet() {
     sheet.appendRow(HEADERS)
     sheet.setFrozenRows(1)
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
+  }
+  // A sheet made by an older version of this script lacks the newer headers.
+  const headers = sheet.getRange(1, 1, 1, HEADERS.length)
+  if (headers.getValues()[0].some((value) => value === '')) {
+    headers.setValues([HEADERS]).setFontWeight('bold')
   }
 
   return sheet

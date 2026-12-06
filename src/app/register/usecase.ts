@@ -1,6 +1,7 @@
 import type { Locale } from '@/locale/I18nContext'
 
 export const MAX_FOLLOWERS = 20
+export const MAX_CHILDREN = 10
 const MAX_NAME_LENGTH = 100
 const SHEET_TIMEOUT_MS = 10_000
 
@@ -11,6 +12,7 @@ export type RsvpInput = {
   name: string
   nickname: string
   followersCount: number
+  childrenCount: number
   party: Party
   attendance: Attendance
   locale: Locale
@@ -28,6 +30,9 @@ const LANGUAGE_LABELS: Record<Locale, string> = { en: 'English', th: 'Thai', cn:
 const isOneOf = <T extends string>(value: unknown, options: Record<T, string>): value is T =>
   typeof value === 'string' && Object.hasOwn(options, value)
 
+const isWholeNumberBetween = (value: unknown, min: number, max: number): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max
+
 const cleanName = (value: unknown): string | null => {
   if (typeof value !== 'string') return null
   const trimmed = value.trim()
@@ -42,15 +47,15 @@ export function parseRsvp(raw: unknown): RsvpInput | null {
 
   const name = cleanName(input.name)
   const nickname = cleanName(input.nickname)
-  const { followersCount, party, attendance, locale } = input
+  const { followersCount, childrenCount, party, attendance, locale } = input
   if (!name || !nickname) return null
-  if (typeof followersCount !== 'number' || !Number.isInteger(followersCount)) return null
-  if (followersCount < 1 || followersCount > MAX_FOLLOWERS) return null
+  if (!isWholeNumberBetween(followersCount, 1, MAX_FOLLOWERS)) return null
+  if (!isWholeNumberBetween(childrenCount, 0, MAX_CHILDREN)) return null
   if (!isOneOf(party, PARTY_LABELS) || !isOneOf(attendance, ATTENDANCE_LABELS) || !isOneOf(locale, LANGUAGE_LABELS)) {
     return null
   }
 
-  return { name, nickname, followersCount, party, attendance, locale }
+  return { name, nickname, followersCount, childrenCount, party, attendance, locale }
 }
 
 export function readSheetConfig(env: Record<string, string | undefined> = process.env): SheetConfig | null {
@@ -78,6 +83,7 @@ export async function sendRsvpToSheet(
     nickname: rsvp.nickname,
     party: PARTY_LABELS[rsvp.party],
     followersCount: rsvp.followersCount,
+    childrenCount: rsvp.childrenCount,
     attendance: ATTENDANCE_LABELS[rsvp.attendance],
     language: LANGUAGE_LABELS[rsvp.locale],
   }

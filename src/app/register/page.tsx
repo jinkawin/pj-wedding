@@ -2,10 +2,12 @@
 
 import { useState } from 'react'
 import { submitRsvp } from '@/app/register/actions'
-import { MAX_FOLLOWERS, type Attendance, type Party } from '@/app/register/usecase'
+import { MAX_CHILDREN, MAX_FOLLOWERS, type Attendance, type Party } from '@/app/register/usecase'
 import { useTranslation } from '@/locale/I18nContext'
 
 type SubmitStatus = 'editing' | 'sending' | 'failed' | 'submitted'
+
+const toCount = (typed: string, min: number, max: number) => Math.min(max, Math.max(min, parseInt(typed, 10) || min))
 
 export default function RegisterPage() {
   const { t, locale } = useTranslation()
@@ -13,6 +15,7 @@ export default function RegisterPage() {
     name: '',
     nickname: '',
     followersCount: 1,
+    childrenCount: 0,
     party: 'groom' as Party,
     attendance: 'attending' as Attendance,
   })
@@ -157,12 +160,28 @@ export default function RegisterPage() {
                 required
                 placeholder="1"
                 value={formData.followersCount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    followersCount: Math.min(MAX_FOLLOWERS, Math.max(1, parseInt(e.target.value, 10) || 1)),
-                  })
-                }
+                onChange={(e) => setFormData({ ...formData, followersCount: toCount(e.target.value, 1, MAX_FOLLOWERS) })}
+                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+              />
+            </div>
+
+            {/* Number of Children */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="childrenCount"
+                className="block font-cormorant text-lg font-semibold text-[#5C4033]"
+              >
+                {t('register.childrenLabel')}
+              </label>
+              <input
+                id="childrenCount"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={MAX_CHILDREN}
+                placeholder="0"
+                value={formData.childrenCount}
+                onChange={(e) => setFormData({ ...formData, childrenCount: toCount(e.target.value, 0, MAX_CHILDREN) })}
                 className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
               />
             </div>

@@ -9,10 +9,16 @@ latest row.
 
 ## Columns
 
-| Submitted at | Name | Nickname | Guest side | Followers | Attendance | Language |
-|---|---|---|---|---|---|---|
+| Submitted at | Name | Nickname | Guest side | Followers | Attendance | Language | Children |
+|---|---|---|---|---|---|---|---|
 
 The script creates a tab named `RSVP` with these headers on the first submission.
+A tab made by an older version of the script gets the missing headers added at
+the end the next time someone submits.
+
+If the sheet was set up before the **Children** column existed, paste the new
+[`Code.gs`](./Code.gs) and deploy a new version (see below). Until then RSVPs
+still save, but without the number of children.
 
 ## Set up (about 5 minutes)
 

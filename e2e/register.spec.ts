@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
-import { MAX_FOLLOWERS } from '../src/app/register/usecase'
+import { MAX_CHILDREN, MAX_FOLLOWERS } from '../src/app/register/usecase'
 
 const r = en.register
 
@@ -55,6 +55,7 @@ test.describe('register', () => {
   test('shows the form with defaults', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
     await expect(field(page, r.followersLabel)).toHaveValue('1')
+    await expect(field(page, r.childrenLabel)).toHaveValue('0')
     await expect(page.getByRole('button', { name: r.submitButton })).toBeVisible()
   })
 
@@ -88,7 +89,7 @@ test.describe('register', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
     await expect(page.getByText(r.submittedMessage)).toBeVisible()
     expect(sent).toEqual([
-      [{ name: 'John Doe', nickname: 'Johnny', followersCount: 1, party: 'groom', attendance: 'attending', locale: 'en' }],
+      [{ name: 'John Doe', nickname: 'Johnny', followersCount: 1, childrenCount: 0, party: 'groom', attendance: 'attending', locale: 'en' }],
     ])
   })
 
@@ -162,13 +163,35 @@ test.describe('register', () => {
     await expect(followers).toHaveValue(String(MAX_FOLLOWERS))
   })
 
+  test(`children count stays between 0 and ${MAX_CHILDREN}`, async ({ page }) => {
+    const children = field(page, r.childrenLabel)
+    await children.fill('-3')
+    await expect(children).toHaveValue('0')
+    await children.fill('2')
+    await expect(children).toHaveValue('2')
+    await children.fill(String(MAX_CHILDREN + 5))
+    await expect(children).toHaveValue(String(MAX_CHILDREN))
+  })
+
+  test('the number of children is sent along', async ({ page }) => {
+    const { sent } = await answerRsvp(page, ['saved'])
+    await fillNames(page, 'John Doe', 'Johnny')
+    await field(page, r.childrenLabel).fill('2')
+    await page.getByRole('button', { name: r.submitButton }).click()
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
+    expect(sent).toEqual([[expect.objectContaining({ childrenCount: 2 })]])
+  })
+
   test('edit response returns to the form with values kept', async ({ page }) => {
     await answerRsvp(page, ['saved'])
     await fillNames(page, 'John Doe', 'Johnny')
     await field(page, r.followersLabel).fill('3')
+    await field(page, r.childrenLabel).fill('2')
     await page.getByRole('button', { name: r.submitButton }).click()
     await page.getByRole('button', { name: r.editResponse }).click()
     await expect(field(page, r.nameLabel)).toHaveValue('John Doe')
     await expect(field(page, r.followersLabel)).toHaveValue('3')
+    await expect(field(page, r.childrenLabel)).toHaveValue('2')
   })
 })
