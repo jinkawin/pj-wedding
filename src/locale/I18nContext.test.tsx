@@ -95,6 +95,11 @@ describe('I18nProvider', () => {
     expect(api.t('seating.capacity', { current: 3, max: 8 })).toContain('3')
   })
 
+  it('inserts a param literally, even when it contains $ patterns', () => {
+    mount()
+    expect(api.t('invitation.dear', { name: "Ke$ha $& $' $1" })).toBe("Dear Ke$ha $& $' $1")
+  })
+
   it('leaves unmatched placeholders untouched', () => {
     mount()
     expect(api.t('register.thankYou')).toBe('Thank You, {{name}}!')

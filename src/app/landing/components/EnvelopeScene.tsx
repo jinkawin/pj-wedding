@@ -10,7 +10,9 @@ type SceneState = 'idle' | 'open'
 const SCENE_BG = '#8c4716'
 const SCENE_PATTERN = '/O6DXQE0.jpg'
 
-export default function EnvelopeScene() {
+type EnvelopeSceneProps = { guestName?: string | null }
+
+export default function EnvelopeScene({ guestName = null }: EnvelopeSceneProps) {
   const router = useRouter()
   const [scene, setScene] = useState<SceneState>('idle')
 
@@ -133,15 +135,19 @@ export default function EnvelopeScene() {
 
         {/* Invitation card — rises from inside the envelope */}
         <div
-          className="absolute left-1/2 -translate-x-1/2 w-[calc(100%-2.5rem)] max-w-[330px] sm:max-w-[360px] md:max-w-[380px]"
+          className="absolute left-1/2 -translate-x-1/2 flex flex-col w-[calc(100%-2.5rem)] max-w-[330px] sm:max-w-[360px] md:max-w-[380px]"
           style={{
             bottom: 'calc(min(34vh, 220px) - 36px)',
+            // The greeting makes the card taller: on a short screen it slides down over the envelope instead of off the top.
+            top: guestName ? '0.75rem' : undefined,
             animation: isOpen
               ? 'cardRise 700ms cubic-bezier(0.34, 1.25, 0.64, 1) 180ms both'
               : undefined,
           }}
         >
-          <InvitationCard isVisible={isOpen} onEnterWebsite={handleEnterWebsite} />
+          <div className="mt-auto">
+            <InvitationCard isVisible={isOpen} guestName={guestName} onEnterWebsite={handleEnterWebsite} />
+          </div>
         </div>
       </div>
     </main>

@@ -75,7 +75,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
     if (params) {
       Object.entries(params).forEach(([paramKey, paramVal]) => {
-        value = value.replace(new RegExp(`{{\\s*${paramKey}\\s*}}`, 'g'), String(paramVal))
+        value = value.replace(new RegExp(`{{\\s*${paramKey}\\s*}}`, 'g'), () => String(paramVal))
       })
     }
 

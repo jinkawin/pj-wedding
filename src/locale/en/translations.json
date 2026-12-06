@@ -19,6 +19,7 @@
     "close": "Close"
   },
   "invitation": {
+    "dear": "Dear {{name}}",
     "together": "Together with their families",
     "formalAttire": "Formal Attire Requested",
     "enterWebsite": "Enter Website",

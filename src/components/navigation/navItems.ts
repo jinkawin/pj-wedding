@@ -16,4 +16,6 @@ export const NAV_ITEMS: NavItem[] = [
 export const PRIMARY_NAV_ITEMS = NAV_ITEMS.filter((item) => item.tier === 'primary')
 export const MORE_NAV_ITEMS = NAV_ITEMS.filter((item) => item.tier === 'more')
 
-export const showsNavigation = (pathname: string) => pathname !== '/'
+const PAGES_WITHOUT_NAVIGATION = ['/', '/admin']
+
+export const showsNavigation = (pathname: string) => !PAGES_WITHOUT_NAVIGATION.includes(pathname)

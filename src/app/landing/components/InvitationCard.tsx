@@ -52,10 +52,11 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 type InvitationCardProps = {
   isVisible: boolean
+  guestName: string | null
   onEnterWebsite: () => void
 }
 
-export default function InvitationCard({ isVisible, onEnterWebsite }: InvitationCardProps) {
+export default function InvitationCard({ isVisible, guestName, onEnterWebsite }: InvitationCardProps) {
   const { t } = useTranslation()
   const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
@@ -95,6 +96,15 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
 
       {/* ── Card content ── */}
       <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col items-center text-center gap-2.5 sm:gap-3">
+        {guestName && (
+          <p
+            className="w-full font-cormorant font-semibold italic break-words"
+            style={{ color: '#5C4033', fontSize: '1rem', lineHeight: 1.25, animation: delay(450) }}
+          >
+            {t('invitation.dear', { name: guestName })}
+          </p>
+        )}
+
         {/* Together line */}
         <p
           className="font-cormorant italic"

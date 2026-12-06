@@ -19,6 +19,7 @@
         "close": "閉じる"
     },
     "invitation": {
+        "dear": "{{name}} 様",
         "together": "結婚披露宴のご案内",
         "formalAttire": "ドレスコード：フォーマル / 正装",
         "enterWebsite": "ウェブサイトを見る",
