@@ -1,6 +1,7 @@
 'use client'
 
-import React, { createContext, useContext, useEffect, useState, useTransition } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { DEFAULT_LOCALE, isLocale, type Locale } from '@/locale/locales'
 import en from '@/locale/en/translations.json'
 import th from '@/locale/th/translations.json'
 import cn from '@/locale/cn/translations.json'
@@ -19,11 +20,7 @@ const dictionary = {
   ne: ne as Translations,
   id: id as Translations,
   lo: lo as Translations,
-} satisfies Record<string, Translations>
-
-export type Locale = keyof typeof dictionary
-
-const isLocale = (value: string | null): value is Locale => value !== null && Object.hasOwn(dictionary, value)
+} satisfies Record<Locale, Translations>
 
 interface I18nContextType {
   locale: Locale
@@ -52,8 +49,7 @@ return typeof current === 'string' ? current : undefined
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en')
-  const [, startTransition] = useTransition()
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE)
 
   useEffect(() => {
     const savedLocale = localStorage.getItem(STORAGE_KEY)
@@ -66,14 +62,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = HTML_LANG[locale]
   }, [locale])
 
-  const setLocale = (newLocale: Locale) => {
-    startTransition(() => {
-      setLocaleState(newLocale)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_KEY, newLocale)
-      }
-    })
-  }
+  // Saved at once, so the restore above reads it back even when a page picks the language before it runs.
+  // Not a transition: an invite link's language must land before the guest can open the card.
+  const setLocale = useCallback((newLocale: Locale) => {
+    setLocaleState(newLocale)
+    localStorage.setItem(STORAGE_KEY, newLocale)
+  }, [])
 
   const t = (key: string, params?: Record<string, string | number>): string => {
     const currentDict = dictionary[locale]

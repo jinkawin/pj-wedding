@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
 import { showsNavigation, visibleNavItems, type NavItem } from '@/components/navigation/navItems'
-import { useTranslation, type Locale } from '@/locale/I18nContext'
+import { useTranslation } from '@/locale/I18nContext'
+import type { Locale } from '@/locale/locales'
 
 // Cormorant has no Thai or Lao glyphs, and their fallback fonts are too wide for five tabs on a 375px phone at the
 // body size, so those locales use the smaller size. Devanagari fits at the body size.

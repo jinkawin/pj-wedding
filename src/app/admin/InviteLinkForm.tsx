@@ -6,6 +6,7 @@ import { createInviteTokens, saveInviteLinks } from '@/app/admin/actions'
 import { MAX_INVITES_PER_BATCH, MAX_LINKS_PER_SAVE } from '@/app/admin/limits'
 import type { InviteBatchResult, SaveLinksResult } from '@/app/admin/usecase'
 import { MAX_GUEST_NAME_LENGTH } from '@/libs/guestName'
+import { DEFAULT_LOCALE, ENGLISH_LANGUAGE_NAMES, LOCALES, NATIVE_LANGUAGE_NAMES, type Locale } from '@/locale/locales'
 
 type GenerateFailure = Extract<InviteBatchResult, { ok: false }>['reason'] | 'network'
 type SaveFailure = Extract<SaveLinksResult, { ok: false }>['reason'] | 'network'
@@ -20,9 +21,9 @@ type Activity =
   | { kind: 'saved'; count: number; left: number }
   | { kind: 'save-failed'; reason: SaveFailure }
 
-type NameRow = { id: number; name: string }
+type NameRow = { id: number; name: string; locale: Locale }
 /** `id` grows in the order links were made; `batch` groups the links of one Generate press. */
-type SessionLink = { id: number; batch: number; guestName: string; url: string; saved: boolean }
+type SessionLink = { id: number; batch: number; guestName: string; locale: Locale; url: string; saved: boolean }
 type CopyFeedback = { id: number; copied: boolean }
 
 const COPY_FEEDBACK_MS = 2000
@@ -65,7 +66,7 @@ const countLinks = (count: number) => `${count} ${count === 1 ? 'link' : 'links'
 
 export default function InviteLinkForm() {
   const [password, setPassword] = useState('')
-  const [rows, setRows] = useState<NameRow[]>([{ id: 0, name: '' }])
+  const [rows, setRows] = useState<NameRow[]>([{ id: 0, name: '', locale: DEFAULT_LOCALE }])
   const [activity, setActivity] = useState<Activity>({ kind: 'idle' })
   const [links, setLinks] = useState<SessionLink[]>([])
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback | null>(null)
@@ -86,12 +87,13 @@ export default function InviteLinkForm() {
     return () => clearTimeout(timer)
   }, [copyFeedback])
 
-  const newRow = (): NameRow => ({ id: nextRowId.current++, name: '' })
+  const newRow = (locale: Locale = DEFAULT_LOCALE): NameRow => ({ id: nextRowId.current++, name: '', locale })
 
   const focusRow = (id: number) => rowInputs.current.get(id)?.focus()
 
+  // Families are often typed one after another, so a new row starts in the language of the row above.
   const addRow = () => {
-    const row = newRow()
+    const row = newRow(rows[rows.length - 1].locale)
     flushSync(() => setRows((current) => [...current, row]))
     focusRow(row.id)
   }
@@ -103,14 +105,16 @@ export default function InviteLinkForm() {
     focusRow(remaining[Math.min(index, remaining.length - 1)].id)
   }
 
-  const renameRow = (id: number, name: string) =>
-    setRows((current) => current.map((row) => (row.id === id ? { ...row, name } : row)))
+  const updateRow = (id: number, change: Partial<Omit<NameRow, 'id'>>) =>
+    setRows((current) => current.map((row) => (row.id === id ? { ...row, ...change } : row)))
 
   const handleGenerate = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (isBusy) return
-    const guestNames = rows.map((row) => row.name.trim()).filter((name) => name.length > 0)
-    if (guestNames.length === 0) {
+    const guests = rows
+      .map((row) => ({ guestName: row.name.trim(), locale: row.locale }))
+      .filter((guest) => guest.guestName.length > 0)
+    if (guests.length === 0) {
       setActivity({ kind: 'generate-failed', reason: 'invalid' })
       focusRow(rows[0].id)
 
@@ -118,7 +122,7 @@ export default function InviteLinkForm() {
     }
     setActivity({ kind: 'generating' })
     try {
-      const result = await createInviteTokens({ password, guestNames })
+      const result = await createInviteTokens({ password, guests })
       if (!result.ok) {
         setActivity({ kind: 'generate-failed', reason: result.reason })
 
@@ -131,6 +135,7 @@ export default function InviteLinkForm() {
             id: current.length + index,
             batch: current.length,
             guestName: invite.guestName,
+            locale: invite.locale,
             url: buildInviteUrl(invite.token),
             saved: false,
           })),
@@ -155,7 +160,7 @@ export default function InviteLinkForm() {
     try {
       const result = await saveInviteLinks({
         password,
-        links: toSave.map(({ guestName, url }) => ({ guestName, url })),
+        links: toSave.map(({ guestName, locale, url }) => ({ guestName, locale, url })),
       })
       if (!result.ok) {
         setActivity({ kind: 'save-failed', reason: result.reason })
@@ -188,7 +193,8 @@ export default function InviteLinkForm() {
   const linkItem = (link: SessionLink) => (
     <li key={link.id} className="space-y-2 py-3">
       <p className="font-cormorant text-body font-semibold text-ink">
-        {link.guestName}
+        <span>{link.guestName}</span>
+        <span className="ml-2 font-lato text-sm font-normal text-ink-soft">{ENGLISH_LANGUAGE_NAMES[link.locale]}</span>
         {link.saved && (
           <span className="ml-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-lato text-xs font-semibold uppercase tracking-wider text-accent">
             Saved
@@ -216,8 +222,8 @@ export default function InviteLinkForm() {
         Invite links
       </h2>
       <p className="mt-1 font-cormorant text-body text-ink-soft">
-        Type each guest&apos;s name on its own row to get their personal links. When a guest opens theirs, the
-        invitation card greets them by name.
+        Type each guest&apos;s name on its own row and pick their language to get their personal links. When a
+        guest opens theirs, the invitation card greets them by name in that language.
       </p>
 
       <form onSubmit={handleGenerate} className="mt-6 space-y-5">
@@ -237,27 +243,41 @@ export default function InviteLinkForm() {
           />
         </div>
 
-        <fieldset className="space-y-2">
-          <legend className={`${LABEL_CLASS} mb-1.5`}>Guest names</legend>
+        <fieldset className="space-y-4 sm:space-y-2">
+          <legend className={`${LABEL_CLASS} mb-1.5`}>Guests</legend>
           {rows.map((row, index) => (
             <div key={row.id} className="flex items-center gap-2">
-              <input
-                ref={(input) => {
-                  if (input) rowInputs.current.set(row.id, input)
+              <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row">
+                <input
+                  ref={(input) => {
+                    if (input) rowInputs.current.set(row.id, input)
 
-                  return () => {
-                    rowInputs.current.delete(row.id)
-                  }
-                }}
-                type="text"
-                aria-label={`Guest name ${index + 1}`}
-                autoComplete="off"
-                maxLength={MAX_GUEST_NAME_LENGTH}
-                placeholder={index === 0 ? 'e.g. Khun Somchai' : undefined}
-                value={row.name}
-                onChange={(event) => renameRow(row.id, event.target.value)}
-                className={`${INPUT_CLASS} min-w-0 flex-1`}
-              />
+                    return () => {
+                      rowInputs.current.delete(row.id)
+                    }
+                  }}
+                  type="text"
+                  aria-label={`Guest name ${index + 1}`}
+                  autoComplete="off"
+                  maxLength={MAX_GUEST_NAME_LENGTH}
+                  placeholder={index === 0 ? 'e.g. Khun Somchai' : undefined}
+                  value={row.name}
+                  onChange={(event) => updateRow(row.id, { name: event.target.value })}
+                  className={`${INPUT_CLASS} min-w-0 sm:flex-1`}
+                />
+                <select
+                  aria-label={`Language for guest ${index + 1}`}
+                  value={row.locale}
+                  onChange={(event) => updateRow(row.id, { locale: event.target.value as Locale })}
+                  className={`${INPUT_CLASS} sm:w-48 sm:flex-none`}
+                >
+                  {LOCALES.map((locale) => (
+                    <option key={locale} value={locale}>
+                      {NATIVE_LANGUAGE_NAMES[locale]}
+                    </option>
+                  ))}
+                </select>
+              </div>
               {rows.length > 1 && (
                 <button
                   type="button"

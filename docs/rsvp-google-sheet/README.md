@@ -26,8 +26,11 @@ still save, but without the number of children.
 The admin page (`/admin`) can save the guest invite links it makes to the same
 sheet. The script adds them to a tab named `Invite links`, one row per link:
 
-| Saved at | Guest name | Link |
-|---|---|---|
+| Saved at | Guest name | Language | Link |
+|---|---|---|---|
+
+**Language** is the language the link opens in, as a word such as `Thai` or
+`Lao`, the same words as the RSVP **Language** column.
 
 The script creates the tab on the first save. It uses the same script URL and
 secret as the RSVPs, so there is nothing new to set up on the website.

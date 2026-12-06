@@ -1,4 +1,4 @@
-import type { Locale } from '@/locale/I18nContext'
+import type { Locale } from '@/locale/locales'
 import { INTL_LOCALES } from '@/libs/weddingDateText'
 
 const firstOfMonth = (year: number, month: number) => new Date(Date.UTC(year, month - 1, 1))

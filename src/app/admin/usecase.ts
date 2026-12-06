@@ -2,18 +2,19 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import { MAX_INVITES_PER_BATCH, MAX_LINKS_PER_SAVE } from '@/app/admin/limits'
 import { postToSheet, type SheetConfig } from '@/libs/googleSheet'
 import { cleanGuestName } from '@/libs/guestName'
-import { readGuestName } from '@/libs/inviteToken'
+import { readInvite, type Guest } from '@/libs/inviteToken'
+import { ENGLISH_LANGUAGE_NAMES, isLocale } from '@/locale/locales'
 
 // Same limit as the Link column in docs/rsvp-google-sheet/Code.gs. A 100-character Thai name makes a link of about 550.
 const MAX_LINK_LENGTH = 2000
 
-export type InviteBatchRequest = { password: string; guestNames: string[] }
+export type InviteBatchRequest = { password: string; guests: Guest[] }
 
 export type InviteBatchResult =
-  | { ok: true; invites: { guestName: string; token: string }[] }
+  | { ok: true; invites: (Guest & { token: string })[] }
   | { ok: false; reason: 'invalid' | 'unauthorized' | 'unavailable' }
 
-export type InviteLink = { guestName: string; url: string }
+export type InviteLink = Guest & { url: string }
 
 export type SaveLinksRequest = { password: string; links: InviteLink[] }
 
@@ -33,23 +34,32 @@ function parseList<T>(value: unknown, max: number, parseItem: (item: unknown) =>
   return items.every((item): item is T => item !== null) ? items : null
 }
 
-function parseInviteLink(raw: unknown): InviteLink | null {
+function parseGuest(raw: unknown): Guest | null {
   if (!isRecord(raw)) return null
   const guestName = cleanGuestName(raw.guestName)
-  const { url } = raw
-  if (!guestName || typeof url !== 'string' || url.length > MAX_LINK_LENGTH) return null
+  const { locale } = raw
+  if (!guestName || !isLocale(locale)) return null
 
-  return { guestName, url }
+  return { guestName, locale }
+}
+
+function parseInviteLink(raw: unknown): InviteLink | null {
+  if (!isRecord(raw)) return null
+  const guest = parseGuest(raw)
+  const { url } = raw
+  if (!guest || typeof url !== 'string' || url.length > MAX_LINK_LENGTH) return null
+
+  return { ...guest, url }
 }
 
 /** Checks what the browser sent. Anyone can call the server action directly, so nothing is trusted. */
 export function parseInviteBatchRequest(raw: unknown): InviteBatchRequest | null {
   if (!isRecord(raw)) return null
   const { password } = raw
-  const guestNames = parseList(raw.guestNames, MAX_INVITES_PER_BATCH, cleanGuestName)
-  if (!isPassword(password) || !guestNames) return null
+  const guests = parseList(raw.guests, MAX_INVITES_PER_BATCH, parseGuest)
+  if (!isPassword(password) || !guests) return null
 
-  return { password, guestNames }
+  return { password, guests }
 }
 
 /** Checks the shape of a save request. Whether each link is genuine needs the secret: see `isGenuineInviteLink`. */
@@ -71,12 +81,13 @@ const parseUrl = (text: string): URL | null => {
   }
 }
 
-/** Whether the link is an http(s) URL whose invite token this server signed for exactly that guest name. */
+/** Whether the link is an http(s) URL whose invite token this server signed for exactly that guest name and language. */
 export async function isGenuineInviteLink(link: InviteLink, secret: Uint8Array): Promise<boolean> {
   const url = parseUrl(link.url)
   if (!url || (url.protocol !== 'http:' && url.protocol !== 'https:')) return false
+  const invite = await readInvite(url.searchParams.get('invite') ?? undefined, secret)
 
-  return (await readGuestName(url.searchParams.get('invite') ?? undefined, secret)) === link.guestName
+  return invite?.guestName === link.guestName && invite.locale === link.locale
 }
 
 /** Appends the links to the `Invite links` tab of the RSVP sheet (docs/rsvp-google-sheet). */
@@ -85,7 +96,9 @@ export async function sendInviteLinksToSheet(
   config: SheetConfig,
   fetchImpl: typeof fetch = fetch,
 ): Promise<SaveLinksResult> {
-  const reply = await postToSheet({ type: 'invite-links', links }, config, 'admin', fetchImpl)
+  // The sheet is read by people, so it gets the language as a word rather than a code.
+  const rows = links.map(({ guestName, locale, url }) => ({ guestName, language: ENGLISH_LANGUAGE_NAMES[locale], url }))
+  const reply = await postToSheet({ type: 'invite-links', links: rows }, config, 'admin', fetchImpl)
   if (!reply) return { ok: false, reason: 'unavailable' }
   // A script deployed before invite links existed adds an empty RSVP row instead and answers without `saved`.
   if (reply.saved !== links.length) {

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import React, { act, useEffect } from 'react'
+import React, { act, useEffect, useLayoutEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { I18nProvider, useTranslation } from './I18nContext'
 import en from './en/translations.json'
@@ -98,6 +98,28 @@ describe('I18nProvider', () => {
     expect(api.locale).toBe(locale)
     expect(localStorage.getItem(STORAGE_KEY)).toBe(locale)
     expect(document.documentElement.lang).toBe(lang)
+  })
+
+  it('lets a page that picks a language when it mounts, as an invite link does, win over the saved one', () => {
+    function PicksLao() {
+      const { setLocale } = useTranslation()
+      useLayoutEffect(() => setLocale('lo'), [setLocale])
+
+      return null
+    }
+    localStorage.setItem(STORAGE_KEY, 'th')
+    act(() => {
+      root.render(
+        <I18nProvider>
+          <PicksLao />
+          <Probe />
+        </I18nProvider>,
+      )
+    })
+    expect(api.locale).toBe('lo')
+    expect(api.t('nav.home')).toBe(lo.nav.home)
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('lo')
+    expect(document.documentElement.lang).toBe('lo')
   })
 
   it('returns the key itself when it is missing everywhere', () => {

@@ -13,7 +13,7 @@ const SHEET_NAME = 'RSVP'
 // New columns go at the end, so rows saved before a column existed stay lined up.
 const HEADERS = ['Submitted at', 'Name', 'Nickname', 'Guest side', 'Followers', 'Attendance', 'Language', 'Children']
 const INVITE_SHEET_NAME = 'Invite links'
-const INVITE_HEADERS = ['Saved at', 'Guest name', 'Link']
+const INVITE_HEADERS = ['Saved at', 'Guest name', 'Language', 'Link']
 const MAX_INVITE_ROWS = 200
 const MAX_TEXT_LENGTH = 200
 // Links carry the signed name, so a long Thai name makes a link of 500+ characters.
@@ -59,9 +59,9 @@ function saveRsvp(body) {
 function saveInviteLinks(links) {
   const savedAt = new Date()
   const rows = (Array.isArray(links) ? links : []).slice(0, MAX_INVITE_ROWS).map((link) => {
-    const { guestName, url } = link || {}
+    const { guestName, language, url } = link || {}
 
-    return [savedAt, text(guestName), text(url, MAX_LINK_LENGTH)]
+    return [savedAt, text(guestName), text(language), text(url, MAX_LINK_LENGTH)]
   })
   if (rows.length > 0) {
     const sheet = getSheet(INVITE_SHEET_NAME, INVITE_HEADERS)

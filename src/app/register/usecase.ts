@@ -1,5 +1,5 @@
-import type { Locale } from '@/locale/I18nContext'
 import { postToSheet, type SheetConfig } from '@/libs/googleSheet'
+import { ENGLISH_LANGUAGE_NAMES, isLocale, type Locale } from '@/locale/locales'
 
 export const MAX_FOLLOWERS = 20
 export const MAX_CHILDREN = 10
@@ -23,15 +23,6 @@ export type RsvpResult = { ok: true } | { ok: false; reason: 'invalid' | 'unavai
 // The sheet is read by people, so it gets words rather than codes.
 const PARTY_LABELS: Record<Party, string> = { groom: 'Groom', bride: 'Bride' }
 const ATTENDANCE_LABELS: Record<Attendance, string> = { attending: 'Attending', declined: 'Declined' }
-const LANGUAGE_LABELS: Record<Locale, string> = {
-  en: 'English',
-  th: 'Thai',
-  cn: 'Chinese',
-  hi: 'Hindi',
-  ne: 'Nepali',
-  id: 'Indonesian',
-  lo: 'Lao',
-}
 
 const isOneOf = <T extends string>(value: unknown, options: Record<T, string>): value is T =>
   typeof value === 'string' && Object.hasOwn(options, value)
@@ -57,7 +48,7 @@ export function parseRsvp(raw: unknown): RsvpInput | null {
   if (!name || !nickname) return null
   if (!isWholeNumberBetween(followersCount, 1, MAX_FOLLOWERS)) return null
   if (!isWholeNumberBetween(childrenCount, 0, MAX_CHILDREN)) return null
-  if (!isOneOf(party, PARTY_LABELS) || !isOneOf(attendance, ATTENDANCE_LABELS) || !isOneOf(locale, LANGUAGE_LABELS)) {
+  if (!isOneOf(party, PARTY_LABELS) || !isOneOf(attendance, ATTENDANCE_LABELS) || !isLocale(locale)) {
     return null
   }
 
@@ -84,7 +75,7 @@ export async function sendRsvpToSheet(
       followersCount: rsvp.followersCount,
       childrenCount: rsvp.childrenCount,
       attendance: ATTENDANCE_LABELS[rsvp.attendance],
-      language: LANGUAGE_LABELS[rsvp.locale],
+      language: ENGLISH_LANGUAGE_NAMES[rsvp.locale],
     },
     config,
     'rsvp',

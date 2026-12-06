@@ -37,7 +37,7 @@ export async function createInviteTokens(raw: unknown): Promise<InviteBatchResul
   if (!access.ok) return access
 
   const invites = await Promise.all(
-    request.guestNames.map(async (guestName) => ({ guestName, token: await signInviteToken(guestName, access.secret) })),
+    request.guests.map(async (guest) => ({ ...guest, token: await signInviteToken(guest, access.secret) })),
   )
 
   return { ok: true, invites }

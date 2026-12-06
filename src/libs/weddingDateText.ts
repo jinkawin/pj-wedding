@@ -1,4 +1,4 @@
-import type { Locale } from '@/locale/I18nContext'
+import type { Locale } from '@/locale/locales'
 
 /** `clock` picks 12- or 24-hour time; `timeIntl` formats the time in another locale when set. */
 type LocaleFormat = { intl: string; timeIntl?: string; clock: Intl.DateTimeFormatOptions; timeSuffix: string }

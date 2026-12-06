@@ -1,7 +1,9 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useLayoutEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslation } from '@/locale/I18nContext'
+import type { Locale } from '@/locale/locales'
 import InvitationCard from './InvitationCard'
 
 type SceneState = 'idle' | 'open'
@@ -10,11 +12,22 @@ type SceneState = 'idle' | 'open'
 const SCENE_BG = '#8c4716'
 const SCENE_PATTERN = '/O6DXQE0.jpg'
 
-type EnvelopeSceneProps = { guestName?: string | null }
+type EnvelopeSceneProps = {
+  guestName?: string | null
+  /** The language of the guest's invite link, or null without one. */
+  inviteLocale?: Locale | null
+}
 
-export default function EnvelopeScene({ guestName = null }: EnvelopeSceneProps) {
+export default function EnvelopeScene({ guestName = null, inviteLocale = null }: EnvelopeSceneProps) {
   const router = useRouter()
+  const { setLocale } = useTranslation()
   const [scene, setScene] = useState<SceneState>('idle')
+
+  // Saved like a pick from the menu, so the rest of the site stays in this language and the guest can still switch.
+  // A layout effect lands before the first paint and before any tap, so the card never opens in another language.
+  useLayoutEffect(() => {
+    if (inviteLocale) setLocale(inviteLocale)
+  }, [inviteLocale, setLocale])
 
   const handleOpen = useCallback(() => {
     if (scene !== 'idle') return

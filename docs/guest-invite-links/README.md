@@ -1,12 +1,15 @@
 # Guest invite links
 
 Each guest can get their own link to the invitation. When they open it, the
-card that rises from the envelope starts with "Dear <their name>" (in Thai,
-Chinese or Japanese if they switch language). Without a link, or with a broken
-one, the site looks exactly as it always has.
+card that rises from the envelope starts with "Dear <their name>", in the
+language picked for them on the admin page. The rest of the site stays in that
+language, and the guest can still switch with the language menu. Without a
+link, or with a broken one, the site looks exactly as it always has: in the
+language the guest picked on an earlier visit, or English.
 
-The name travels inside the link, signed with a secret that only the server
-knows, so nobody can change the name in a link and still have it show.
+The name and the language travel inside the link, signed with a secret that
+only the server knows, so nobody can change either in a link and still have it
+show.
 
 ## Set up
 
@@ -24,13 +27,15 @@ knows, so nobody can change the name in a link and still have it show.
 ## Make links
 
 1. Open `/admin` on the site (for example `https://<your-site>/admin`).
-2. Type the admin password and a guest's name. Press **+ Add another name** for
-   each next guest, up to 50 at once. **Remove** takes a row away; empty rows
-   are skipped.
+2. Type the admin password and a guest's name, and pick the language their
+   link opens in (English unless you change it). Press **+ Add another name**
+   for each next guest, up to 50 at once; a new row starts in the language of
+   the row above, which suits a family typed together. **Remove** takes a row
+   away; empty rows are skipped.
 3. Press **Generate links**. Each guest gets their own link.
 4. Press **Copy** and paste a link into your message to that guest, or press
    **Open** to see what they will see.
-5. Press **Save to Google Sheet** to keep the names and links in the
+5. Press **Save to Google Sheet** to keep the names, languages and links in the
    `Invite links` tab of the RSVP sheet. Each link shows **Saved** once it is
    there, and the button saves only links that are not saved yet. This needs
    the RSVP sheet set up and its script up to date
@@ -43,6 +48,8 @@ links themselves keep working. Save them to the sheet first if you want a copy.
 ## Good to know
 
 - Links do not expire.
+- Links made before links carried a language open in English, even for a
+  guest who picked another language on an earlier visit. The name still shows.
 - Changing `INVITE_TOKEN_SECRET` makes every link sent so far stop showing the
   name. Those guests still see the normal invitation.
 - Names can be up to 100 characters. Anyone who has the link can read the name
