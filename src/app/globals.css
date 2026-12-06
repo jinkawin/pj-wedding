@@ -3,9 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Apple's Thai font: on every Mac, iPhone and iPad, but its licence does not allow serving it,
+       so other systems use their own Thai font. Listed after each Latin font, it only draws Thai letters. */
+    --font-thai: 'Sukhumvit Set';
+  }
+
   html,
   body {
-    font-family: var(--font-lato);
+    font-family: var(--font-lato), var(--font-thai), sans-serif;
     background-color: #F5EDD6;
     color: #5C4033;
     -webkit-font-smoothing: antialiased;
@@ -24,15 +30,6 @@
   }
   .backface-hidden {
     backface-visibility: hidden;
-  }
-  .font-cormorant {
-    font-family: var(--font-cormorant);
-  }
-  .font-vibes {
-    font-family: var(--font-vibes);
-  }
-  .font-lato {
-    font-family: var(--font-lato);
   }
 }
 
