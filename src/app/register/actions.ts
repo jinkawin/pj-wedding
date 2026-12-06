@@ -1,6 +1,7 @@
 'use server'
 
-import { logRsvpProblem, parseRsvp, readSheetConfig, sendRsvpToSheet, type RsvpResult } from '@/app/register/usecase'
+import { logRsvpProblem, parseRsvp, sendRsvpToSheet, type RsvpResult } from '@/app/register/usecase'
+import { readSheetConfig } from '@/libs/googleSheet'
 
 export async function submitRsvp(raw: unknown): Promise<RsvpResult> {
   const rsvp = parseRsvp(raw)

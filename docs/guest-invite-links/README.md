@@ -21,16 +21,24 @@ knows, so nobody can change the name in a link and still have it show.
    Then redeploy. For local development, put the same two lines in `.env.local`
    (it is ignored by git).
 
-## Make a link
+## Make links
 
 1. Open `/admin` on the site (for example `https://<your-site>/admin`).
-2. Type the admin password and the guest's name, then press **Generate link**.
-3. Press **Copy** and paste the link into your message to the guest, or press
+2. Type the admin password and a guest's name. Press **+ Add another name** for
+   each next guest, up to 50 at once. **Remove** takes a row away; empty rows
+   are skipped.
+3. Press **Generate links**. Each guest gets their own link.
+4. Press **Copy** and paste a link into your message to that guest, or press
    **Open** to see what they will see.
+5. Press **Save to Google Sheet** to keep the names and links in the
+   `Invite links` tab of the RSVP sheet. Each link shows **Saved** once it is
+   there, and the button saves only links that are not saved yet. This needs
+   the RSVP sheet set up and its script up to date
+   ([docs/rsvp-google-sheet](../rsvp-google-sheet/README.md#invite-links-tab)).
 
-The password stays filled in, so you can make links for many guests in a row.
-The page lists every link made since it was opened; reloading clears the list,
-but the links themselves keep working.
+The password stays filled in, so you can make more batches in a row. The page
+lists every link made since it was opened; reloading clears the list, but the
+links themselves keep working. Save them to the sheet first if you want a copy.
 
 ## Good to know
 

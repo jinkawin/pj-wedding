@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { MAX_CHILDREN, MAX_FOLLOWERS, parseRsvp, readSheetConfig, sendRsvpToSheet, type RsvpInput } from './usecase'
+import { MAX_CHILDREN, MAX_FOLLOWERS, parseRsvp, sendRsvpToSheet, type RsvpInput } from './usecase'
 
 const VALID = {
   name: '  Somchai Jaidee ',
@@ -62,15 +62,6 @@ describe('parseRsvp', () => {
   })
 })
 
-describe('readSheetConfig', () => {
-  it('needs both the script URL and the secret', () => {
-    expect(readSheetConfig({ RSVP_SHEET_SCRIPT_URL: CONFIG.url, RSVP_SHEET_SECRET: CONFIG.secret })).toEqual(CONFIG)
-    expect(readSheetConfig({ RSVP_SHEET_SCRIPT_URL: CONFIG.url })).toBeNull()
-    expect(readSheetConfig({ RSVP_SHEET_SECRET: CONFIG.secret })).toBeNull()
-    expect(readSheetConfig({ RSVP_SHEET_SCRIPT_URL: ' ', RSVP_SHEET_SECRET: CONFIG.secret })).toBeNull()
-  })
-})
-
 describe('sendRsvpToSheet', () => {
   let errorLog: ReturnType<typeof vi.spyOn>
 
@@ -101,21 +92,6 @@ describe('sendRsvpToSheet', () => {
 
   it('fails when the script refuses the row', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({ ok: false, error: 'unauthorized' }))
-    await expect(sendRsvpToSheet(RSVP, CONFIG, fetchImpl)).resolves.toBe(false)
-  })
-
-  it('fails on an HTTP error', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({}, 500))
-    await expect(sendRsvpToSheet(RSVP, CONFIG, fetchImpl)).resolves.toBe(false)
-  })
-
-  it('fails when the answer is not JSON, such as a Google sign-in page', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(new Response('<html>Sign in</html>', { status: 200 }))
-    await expect(sendRsvpToSheet(RSVP, CONFIG, fetchImpl)).resolves.toBe(false)
-  })
-
-  it('fails when the network is down or times out', async () => {
-    const fetchImpl = vi.fn().mockRejectedValue(new DOMException('The operation timed out.', 'TimeoutError'))
     await expect(sendRsvpToSheet(RSVP, CONFIG, fetchImpl)).resolves.toBe(false)
   })
 

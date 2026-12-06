@@ -1,9 +1,9 @@
 import type { Locale } from '@/locale/I18nContext'
+import { postToSheet, type SheetConfig } from '@/libs/googleSheet'
 
 export const MAX_FOLLOWERS = 20
 export const MAX_CHILDREN = 10
 const MAX_NAME_LENGTH = 100
-const SHEET_TIMEOUT_MS = 10_000
 
 export type Party = 'groom' | 'bride'
 export type Attendance = 'attending' | 'declined'
@@ -19,8 +19,6 @@ export type RsvpInput = {
 }
 
 export type RsvpResult = { ok: true } | { ok: false; reason: 'invalid' | 'unavailable' }
-
-export type SheetConfig = { url: string; secret: string }
 
 // The sheet is read by people, so it gets words rather than codes.
 const PARTY_LABELS: Record<Party, string> = { groom: 'Groom', bride: 'Bride' }
@@ -66,17 +64,10 @@ export function parseRsvp(raw: unknown): RsvpInput | null {
   return { name, nickname, followersCount, childrenCount, party, attendance, locale }
 }
 
-export function readSheetConfig(env: Record<string, string | undefined> = process.env): SheetConfig | null {
-  const url = env.RSVP_SHEET_SCRIPT_URL?.trim()
-  const secret = env.RSVP_SHEET_SECRET?.trim()
-
-  return url && secret ? { url, secret } : null
-}
-
 /** Server-side log, so a broken sheet setup shows up in the hosting logs. Never pass guest details or the secret. */
-export function logRsvpProblem(message: string, detail?: unknown) {
-  // eslint-disable-next-line no-console -- the only record of a failed save; the project has no logger
-  console.error(`[rsvp] ${message}`, ...(detail === undefined ? [] : [detail]))
+export function logRsvpProblem(message: string) {
+  // eslint-disable-next-line no-console -- the only record of a missing setup; the project has no logger
+  console.error(`[rsvp] ${message}`)
 }
 
 /** Sends one RSVP row to the Google Apps Script web app. Returns whether the sheet confirmed it. */
@@ -85,39 +76,20 @@ export async function sendRsvpToSheet(
   config: SheetConfig,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
-  const payload = {
-    secret: config.secret,
-    name: rsvp.name,
-    nickname: rsvp.nickname,
-    party: PARTY_LABELS[rsvp.party],
-    followersCount: rsvp.followersCount,
-    childrenCount: rsvp.childrenCount,
-    attendance: ATTENDANCE_LABELS[rsvp.attendance],
-    language: LANGUAGE_LABELS[rsvp.locale],
-  }
+  const reply = await postToSheet(
+    {
+      name: rsvp.name,
+      nickname: rsvp.nickname,
+      party: PARTY_LABELS[rsvp.party],
+      followersCount: rsvp.followersCount,
+      childrenCount: rsvp.childrenCount,
+      attendance: ATTENDANCE_LABELS[rsvp.attendance],
+      language: LANGUAGE_LABELS[rsvp.locale],
+    },
+    config,
+    'rsvp',
+    fetchImpl,
+  )
 
-  try {
-    const response = await fetchImpl(config.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      redirect: 'follow',
-      signal: AbortSignal.timeout(SHEET_TIMEOUT_MS),
-      cache: 'no-store',
-    })
-    if (!response.ok) {
-      logRsvpProblem(`sheet answered with HTTP ${response.status}`)
-
-      return false
-    }
-    const result: unknown = await response.json()
-    const saved = typeof result === 'object' && result !== null && (result as { ok?: unknown }).ok === true
-    if (!saved) logRsvpProblem('sheet refused the row', result)
-
-    return saved
-  } catch (error) {
-    logRsvpProblem('sheet could not be reached', error)
-
-    return false
-  }
+  return reply !== null
 }

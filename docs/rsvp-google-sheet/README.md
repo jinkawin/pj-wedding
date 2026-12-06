@@ -1,8 +1,9 @@
 # RSVP → Google Sheet
 
 When a guest submits the RSVP form, the website's server sends one row to a
-Google Sheet through a small Apps Script web app. The script URL and the secret
-stay on the server; guests' browsers never see them.
+Google Sheet through a small Apps Script web app. The same script also saves
+guest invite links from the admin page (see [Invite links tab](#invite-links-tab)).
+The script URL and the secret stay on the server; guests' browsers never see them.
 
 Each submission adds a new row, so if a guest edits their response, use their
 latest row.
@@ -19,6 +20,23 @@ the end the next time someone submits.
 If the sheet was set up before the **Children** column existed, paste the new
 [`Code.gs`](./Code.gs) and deploy a new version (see below). Until then RSVPs
 still save, but without the number of children.
+
+## Invite links tab
+
+The admin page (`/admin`) can save the guest invite links it makes to the same
+sheet. The script adds them to a tab named `Invite links`, one row per link:
+
+| Saved at | Guest name | Link |
+|---|---|---|
+
+The script creates the tab on the first save. It uses the same script URL and
+secret as the RSVPs, so there is nothing new to set up on the website.
+
+If the sheet was set up before invite links existed, paste the new
+[`Code.gs`](./Code.gs) and deploy a new version (see below) **before** pressing
+**Save to Google Sheet**. The old script does not know about invite links: it
+adds one empty row to the `RSVP` tab, and the admin page says the script is out
+of date. Delete that empty row if it appears.
 
 ## Set up (about 5 minutes)
 
