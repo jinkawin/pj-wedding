@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { I18nProvider, useTranslation } from './I18nContext'
 import en from './en/translations.json'
 import th from './th/translations.json'
+import lo from './lo/translations.json'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -60,16 +61,36 @@ describe('I18nProvider', () => {
     expect(api.t('nav.home')).toBe(th.nav.home)
   })
 
-  it('ignores an unknown saved locale', () => {
-    localStorage.setItem(STORAGE_KEY, 'xx')
+  it('restores a saved new locale such as Lao', () => {
+    localStorage.setItem(STORAGE_KEY, 'lo')
+    mount()
+    expect(api.locale).toBe('lo')
+    expect(api.t('nav.home')).toBe(lo.nav.home)
+    expect(document.documentElement.lang).toBe('lo')
+  })
+
+  it('falls back to English for a guest who saved Japanese, which the site no longer offers', () => {
+    localStorage.setItem(STORAGE_KEY, 'jp')
     mount()
     expect(api.locale).toBe('en')
+    expect(api.t('nav.home')).toBe(en.nav.home)
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it.each(['xx', '', 'constructor'])('ignores an unknown saved locale %j', (saved) => {
+    localStorage.setItem(STORAGE_KEY, saved)
+    mount()
+    expect(api.locale).toBe('en')
+    expect(api.t('nav.home')).toBe(en.nav.home)
   })
 
   it.each([
     ['th', 'th'],
     ['cn', 'zh'],
-    ['jp', 'ja'],
+    ['hi', 'hi'],
+    ['ne', 'ne'],
+    ['id', 'id'],
+    ['lo', 'lo'],
     ['en', 'en'],
   ] as const)('setLocale(%s) saves it and sets html lang to %s', (locale, lang) => {
     mount()

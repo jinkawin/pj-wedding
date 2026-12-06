@@ -1,11 +1,4 @@
 {
-    "common": {
-        "language": "语言",
-        "english": "English",
-        "thai": "ไทย",
-        "chinese": "中文",
-        "japanese": "日本語"
-    },
     "nav": {
         "home": "首页",
         "schedule": "日程",

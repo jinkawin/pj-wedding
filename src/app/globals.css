@@ -4,17 +4,25 @@
 
 @layer base {
   :root {
-    /* Apple's Thai font: on every Mac, iPhone and iPad, but its licence does not allow serving it,
-       so other systems use their own Thai font. Listed after each Latin font, it only draws Thai letters. */
-    --font-thai: 'Sukhumvit Set';
+    /* Apple's fonts for the scripts our Latin fonts lack: Thai, Devanagari (Hindi, Nepali) and Lao.
+       Every Mac, iPhone and iPad has them, but their licences do not allow serving them, so other systems
+       use their own fonts. Listed after each Latin font, each one draws only its own script. */
+    --font-local-scripts: 'Sukhumvit Set', 'Kohinoor Devanagari', 'Lao Sangam MN';
   }
 
   html,
   body {
-    font-family: var(--font-lato), var(--font-thai), sans-serif;
+    font-family: var(--font-lato), var(--font-local-scripts), sans-serif;
     background-color: #F5EDD6;
     color: #5C4033;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Letter-spacing breaks the line that joins Devanagari letters into words, so Hindi and Nepali turn it off.
+     !important beats the inline letter-spacing some headings set. */
+  :lang(hi) *,
+  :lang(ne) * {
+    letter-spacing: normal !important;
   }
 }
 

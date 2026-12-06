@@ -5,12 +5,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
 import { showsNavigation, visibleNavItems, type NavItem } from '@/components/navigation/navItems'
-import { useTranslation } from '@/locale/I18nContext'
+import { useTranslation, type Locale } from '@/locale/I18nContext'
 
-// Cormorant has no Thai glyphs, so Thai falls back to a wider system font and needs the smaller size to fit five tabs.
-const tabClassName = (isActive: boolean, locale: string) =>
+// Cormorant has no Thai or Lao glyphs, and their fallback fonts are too wide for five tabs on a 375px phone at the
+// body size, so those locales use the smaller size. Devanagari fits at the body size.
+const SMALL_TAB_TEXT_LOCALES: ReadonlySet<Locale> = new Set(['th', 'lo'])
+
+const tabClassName = (isActive: boolean, locale: Locale) =>
   `flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 font-cormorant leading-tight whitespace-nowrap transition-colors ${
-    locale === 'th' ? 'text-caption' : 'text-body'
+    SMALL_TAB_TEXT_LOCALES.has(locale) ? 'text-caption' : 'text-body'
   } ${isActive ? 'font-semibold text-accent' : 'text-ink-soft'}`
 
 function TabIcon({ icon, isActive }: { icon: IconName; isActive: boolean }) {

@@ -25,7 +25,15 @@ export type SheetConfig = { url: string; secret: string }
 // The sheet is read by people, so it gets words rather than codes.
 const PARTY_LABELS: Record<Party, string> = { groom: 'Groom', bride: 'Bride' }
 const ATTENDANCE_LABELS: Record<Attendance, string> = { attending: 'Attending', declined: 'Declined' }
-const LANGUAGE_LABELS: Record<Locale, string> = { en: 'English', th: 'Thai', cn: 'Chinese', jp: 'Japanese' }
+const LANGUAGE_LABELS: Record<Locale, string> = {
+  en: 'English',
+  th: 'Thai',
+  cn: 'Chinese',
+  hi: 'Hindi',
+  ne: 'Nepali',
+  id: 'Indonesian',
+  lo: 'Lao',
+}
 
 const isOneOf = <T extends string>(value: unknown, options: Record<T, string>): value is T =>
   typeof value === 'string' && Object.hasOwn(options, value)

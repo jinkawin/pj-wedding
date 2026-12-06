@@ -12,9 +12,25 @@ describe('formatWeddingDateText', () => {
     expect(formatWeddingDateText(WEDDING, 'th')).toEqual({ dateText: 'วันเสาร์ที่ 27 กุมภาพันธ์ 2570', timeText: '10:00 น.' })
   })
 
-  it('writes Chinese and Japanese dates in their own script', () => {
+  it('writes Chinese dates in Chinese script', () => {
     expect(formatWeddingDateText(WEDDING, 'cn')).toEqual({ dateText: '2027年2月27日星期六', timeText: '10:00' })
-    expect(formatWeddingDateText(WEDDING, 'jp')).toEqual({ dateText: '2027年2月27日土曜日', timeText: '10:00' })
+  })
+
+  it('writes Hindi in Devanagari with Western digits and the part of the day before a 12-hour time', () => {
+    expect(formatWeddingDateText(WEDDING, 'hi')).toEqual({ dateText: 'शनिवार, 27 फ़रवरी 2027', timeText: 'सुबह 10:00 बजे' })
+    expect(formatWeddingDateText(new Date('2027-07-10T16:00:00+07:00'), 'hi').timeText).toBe('शाम 4:00 बजे')
+  })
+
+  it('writes Nepali in Devanagari with Nepali digits and बजे', () => {
+    expect(formatWeddingDateText(WEDDING, 'ne')).toEqual({ dateText: '२०२७ फेब्रुअरी २७, शनिबार', timeText: '१०:०० बजे' })
+  })
+
+  it('writes Indonesian with a 24-hour clock and a dot between hours and minutes', () => {
+    expect(formatWeddingDateText(WEDDING, 'id')).toEqual({ dateText: 'Sabtu, 27 Februari 2027', timeText: '10.00' })
+  })
+
+  it('writes Lao in Lao script with a Gregorian year and ໂມງ', () => {
+    expect(formatWeddingDateText(WEDDING, 'lo')).toEqual({ dateText: 'ວັນເສົາ, 27 ກຸມພາ 2027', timeText: '10:00 ໂມງ' })
   })
 
   it('uses Bangkok time whatever the device time zone', () => {

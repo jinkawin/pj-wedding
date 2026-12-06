@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest'
 import en from './en/translations.json'
 import th from './th/translations.json'
 import cn from './cn/translations.json'
-import jp from './jp/translations.json'
+import hi from './hi/translations.json'
+import ne from './ne/translations.json'
+import id from './id/translations.json'
+import lo from './lo/translations.json'
 
 type Tree = { [key: string]: string | Tree }
 
@@ -17,7 +20,7 @@ const flatten = (tree: Tree, prefix = ''): Record<string, string> =>
 const placeholders = (text: string) => (text.match(/{{\s*\w+\s*}}/g) ?? []).map((p) => p.replace(/\s/g, '')).sort()
 
 const base = flatten(en as Tree)
-const others = { th, cn, jp } as Record<string, Tree>
+const others = { th, cn, hi, ne, id, lo } as Record<string, Tree>
 
 describe.each(Object.entries(others))('%s translations', (_code, dict) => {
   const flat = flatten(dict)

@@ -4,18 +4,26 @@ import React, { createContext, useContext, useEffect, useState, useTransition } 
 import en from '@/locale/en/translations.json'
 import th from '@/locale/th/translations.json'
 import cn from '@/locale/cn/translations.json'
-import jp from '@/locale/jp/translations.json'
-
-export type Locale = 'en' | 'th' | 'cn' | 'jp'
+import hi from '@/locale/hi/translations.json'
+import ne from '@/locale/ne/translations.json'
+import id from '@/locale/id/translations.json'
+import lo from '@/locale/lo/translations.json'
 
 type Translations = typeof en
 
-const dictionary: Record<Locale, Translations> = {
+const dictionary = {
   en,
   th: th as Translations,
   cn: cn as Translations,
-  jp: jp as Translations,
-}
+  hi: hi as Translations,
+  ne: ne as Translations,
+  id: id as Translations,
+  lo: lo as Translations,
+} satisfies Record<string, Translations>
+
+export type Locale = keyof typeof dictionary
+
+const isLocale = (value: string | null): value is Locale => value !== null && Object.hasOwn(dictionary, value)
 
 interface I18nContextType {
   locale: Locale
@@ -27,7 +35,7 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined)
 
 const STORAGE_KEY = 'pj_wedding_locale'
 
-const HTML_LANG: Record<Locale, string> = { en: 'en', th: 'th', cn: 'zh', jp: 'ja' }
+const HTML_LANG: Record<Locale, string> = { en: 'en', th: 'th', cn: 'zh', hi: 'hi', ne: 'ne', id: 'id', lo: 'lo' }
 
 function getNestedValue(obj: any, path: string): string | undefined {
   const keys = path.split('.')
@@ -48,8 +56,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [, startTransition] = useTransition()
 
   useEffect(() => {
-    const savedLocale = localStorage.getItem(STORAGE_KEY) as Locale | null
-    if (savedLocale && (savedLocale === 'en' || savedLocale === 'th' || savedLocale === 'cn' || savedLocale === 'jp')) {
+    const savedLocale = localStorage.getItem(STORAGE_KEY)
+    if (isLocale(savedLocale)) {
       setLocaleState(savedLocale)
     }
   }, [])

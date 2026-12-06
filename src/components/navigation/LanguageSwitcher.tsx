@@ -7,7 +7,10 @@ const LANGUAGES: { code: Locale; label: string; flag: string }[] = [
   { code: 'en', label: 'English', flag: '🇬🇧' },
   { code: 'th', label: 'ไทย', flag: '🇹🇭' },
   { code: 'cn', label: '中文', flag: '🇨🇳' },
-  { code: 'jp', label: '日本語', flag: '🇯🇵' },
+  { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' },
+  { code: 'ne', label: 'नेपाली', flag: '🇳🇵' },
+  { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { code: 'lo', label: 'ລາວ', flag: '🇱🇦' },
 ]
 
 export default function LanguageSwitcher() {
@@ -52,7 +55,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 mt-1.5 w-32 rounded-xl border border-[#E0D8C8] bg-white/95 backdrop-blur-md shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-[#E0D8C8] bg-white/95 backdrop-blur-md shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-150">
           {LANGUAGES.map((lang) => {
             const isSelected = locale === lang.code
 

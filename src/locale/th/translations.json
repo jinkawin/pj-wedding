@@ -1,11 +1,4 @@
 {
-    "common": {
-        "language": "ภาษา",
-        "english": "English",
-        "thai": "ไทย",
-        "chinese": "中文",
-        "japanese": "日本語"
-    },
     "nav": {
         "home": "หน้าแรก",
         "schedule": "กำหนดการ",
