@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Great_Vibes, Lato } from 'next/font/google'
 import Navbar from '@/components/navigation/Navbar'
 import BottomNav from '@/components/navigation/BottomNav'
 import { I18nProvider } from '@/locale/I18nContext'
+import { readHiddenPages } from '@/components/navigation/navItems'
 import { palette } from '@/configs/palette'
 import './globals.css'
 
@@ -34,13 +35,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const hiddenPages = readHiddenPages(process.env)
+
   return (
     <html lang="en" className={`${cormorant.variable} ${greatVibes.variable} ${lato.variable}`}>
       <body>
         <I18nProvider>
-          <Navbar />
+          <Navbar hiddenPages={hiddenPages} />
           {children}
-          <BottomNav />
+          <BottomNav hiddenPages={hiddenPages} />
         </I18nProvider>
       </body>
     </html>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
-import { MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS, showsNavigation } from '@/components/navigation/navItems'
+import { showsNavigation, visibleNavItems, type NavItem } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 
 // Cormorant has no Thai glyphs, so Thai falls back to a wider system font and needs the smaller size to fit five tabs.
@@ -23,7 +23,7 @@ function TabIcon({ icon, isActive }: { icon: IconName; isActive: boolean }) {
   )
 }
 
-export default function BottomNav() {
+export default function BottomNav({ hiddenPages }: { hiddenPages: readonly string[] }) {
   const pathname = usePathname()
   const { t, locale } = useTranslation()
   const [moreOpenedOn, setMoreOpenedOn] = useState<string | null>(null)
@@ -31,8 +31,11 @@ export default function BottomNav() {
 
   if (!showsNavigation(pathname)) return null
 
-  const isMoreOpen = moreOpenedOn === pathname
-  const isMoreActive = MORE_NAV_ITEMS.some((item) => item.href === pathname)
+  const { primary, more } = visibleNavItems(hiddenPages)
+  const hasMore = more.length > 0
+  const isMoreOpen = hasMore && moreOpenedOn === pathname
+  const isMoreActive = more.some((item) => item.href === pathname)
+  const tabCount = primary.length + (hasMore ? 1 : 0)
 
   return (
     <>
@@ -41,8 +44,8 @@ export default function BottomNav() {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(59,42,34,0.06)] backdrop-blur-md lg:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-5">
-          {PRIMARY_NAV_ITEMS.map((item) => {
+        <ul className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${tabCount}, minmax(0, 1fr))` }}>
+          {primary.map((item) => {
             const isActive = pathname === item.href
 
             return (
@@ -54,21 +57,23 @@ export default function BottomNav() {
               </li>
             )
           })}
-          <li>
-            <button
-              type="button"
-              onClick={() => setMoreOpenedOn(pathname)}
-              aria-haspopup="dialog"
-              aria-expanded={isMoreOpen}
-              className={tabClassName(isMoreActive, locale)}
-            >
-              <TabIcon icon="more" isActive={isMoreActive} />
-              <span>{t('nav.more')}</span>
-            </button>
-          </li>
+          {hasMore && (
+            <li>
+              <button
+                type="button"
+                onClick={() => setMoreOpenedOn(pathname)}
+                aria-haspopup="dialog"
+                aria-expanded={isMoreOpen}
+                className={tabClassName(isMoreActive, locale)}
+              >
+                <TabIcon icon="more" isActive={isMoreActive} />
+                <span>{t('nav.more')}</span>
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
-      {isMoreOpen && <MoreSheet pathname={pathname} onClose={closeMore} />}
+      {isMoreOpen && <MoreSheet items={more} pathname={pathname} onClose={closeMore} />}
     </>
   )
 }
@@ -87,7 +92,7 @@ function keepFocusInside(event: KeyboardEvent, container: HTMLElement | null) {
   }
 }
 
-function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => void }) {
+function MoreSheet({ items, pathname, onClose }: { items: NavItem[]; pathname: string; onClose: () => void }) {
   const { t } = useTranslation()
   const sheetRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -137,7 +142,7 @@ function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => voi
           </button>
         </div>
         <ul className="mt-1 divide-y divide-line">
-          {MORE_NAV_ITEMS.map((item) => {
+          {items.map((item) => {
             const isActive = pathname === item.href
 
             return (

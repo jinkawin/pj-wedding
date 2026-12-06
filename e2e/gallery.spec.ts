@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures'
+import { hiddenReason, isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 import th from '../src/locale/th/translations.json'
 import { GALLERY_ITEMS, TIMELINE_YEARS } from '../src/data/galleryData'
@@ -7,6 +8,8 @@ import { formatMonthYear, formatYear } from '../src/libs/monthYearText'
 const dateOf = (index: number) => formatMonthYear(GALLERY_ITEMS[index].year, GALLERY_ITEMS[index].month, 'en')
 const FIRST = dateOf(0)
 const LAST = dateOf(GALLERY_ITEMS.length - 1)
+
+test.skip(isHidden('/gallery'), hiddenReason('/gallery'))
 
 test.describe('gallery', () => {
   test.beforeEach(async ({ page }) => {

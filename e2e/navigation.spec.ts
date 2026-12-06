@@ -1,12 +1,13 @@
 import { test, expect } from './fixtures'
 import { NAV_ROUTES } from './routes'
+import { VISIBLE, isHidden, navLabel } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 
-const PRIMARY_TABS = [en.nav.home, en.nav.schedule, en.nav.map, en.nav.rsvp]
-const MORE_ITEMS = [en.nav.seating, en.nav.gallery, en.nav.story, en.nav.photoBooth]
+const PRIMARY_TABS = VISIBLE.primary.map((item) => navLabel(item.key))
+const MORE_ITEMS = VISIBLE.more.map((item) => navLabel(item.key))
 
 test.describe('navigation', () => {
-  for (const { path } of NAV_ROUTES) {
+  for (const { path } of NAV_ROUTES.filter((route) => !isHidden(route.path))) {
     test(`${path} loads with the navbar and no errors`, async ({ page, errors, context }) => {
       await context.grantPermissions([])
       const response = await page.goto(path)
@@ -25,10 +26,10 @@ test.describe('navigation', () => {
 
   test('desktop nav highlights the active link', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop nav is hidden below lg')
-    await page.goto('/agenda')
+    await page.goto('/location')
     const nav = page.getByRole('banner').getByRole('navigation', { name: 'Main' })
-    await expect(nav.getByRole('link', { name: en.nav.schedule })).toHaveClass(/font-semibold/)
-    await expect(nav.getByRole('link', { name: en.nav.schedule })).toHaveAttribute('aria-current', 'page')
+    await expect(nav.getByRole('link', { name: en.nav.map })).toHaveClass(/font-semibold/)
+    await expect(nav.getByRole('link', { name: en.nav.map })).toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: en.nav.home })).not.toHaveClass(/font-semibold/)
   })
 
@@ -42,7 +43,7 @@ test.describe('navigation', () => {
   })
 
   test('brand link returns to the landing page', async ({ page }) => {
-    await page.goto('/agenda')
+    await page.goto('/location')
     await page.getByRole('link', { name: /P\s*&\s*J/ }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(page.getByRole('banner')).toHaveCount(0)
@@ -53,17 +54,19 @@ test.describe('navigation', () => {
     await page.goto('/overview')
     const tabBar = page.getByRole('navigation', { name: 'Main' })
     await expect(tabBar.getByRole('link')).toHaveText(PRIMARY_TABS)
-    await expect(tabBar.getByRole('button', { name: en.nav.more })).toBeVisible()
+    await expect(tabBar.getByRole('button', { name: en.nav.more })).toHaveCount(MORE_ITEMS.length > 0 ? 1 : 0)
     await expect(tabBar.getByRole('link', { name: en.nav.home })).toHaveAttribute('aria-current', 'page')
 
-    await tabBar.getByRole('link', { name: en.nav.schedule }).click()
-    await expect(page).toHaveURL(/\/agenda$/)
-    await expect(tabBar.getByRole('link', { name: en.nav.schedule })).toHaveAttribute('aria-current', 'page')
+    await tabBar.getByRole('link', { name: en.nav.map }).click()
+    await expect(page).toHaveURL(/\/location$/)
+    await expect(tabBar.getByRole('link', { name: en.nav.map })).toHaveAttribute('aria-current', 'page')
     await expect(tabBar.getByRole('link', { name: en.nav.home })).not.toHaveAttribute('aria-current', 'page')
   })
 
   test('more sheet opens, closes and navigates', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'tab bar only below lg')
+    test.skip(VISIBLE.more.length === 0, 'every More page is turned off')
+    const [firstMore] = VISIBLE.more
     await page.goto('/overview')
     const more = page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: en.nav.more })
     const sheet = page.getByRole('dialog', { name: en.nav.more })
@@ -85,12 +88,12 @@ test.describe('navigation', () => {
     await expect(sheet).toHaveCount(0)
 
     await more.click()
-    await sheet.getByRole('link', { name: en.nav.seating }).click()
-    await expect(page).toHaveURL(/\/seating$/)
+    await sheet.getByRole('link', { name: navLabel(firstMore.key) }).click()
+    await expect(page).toHaveURL(new RegExp(`${firstMore.href}$`))
     await expect(sheet).toHaveCount(0)
   })
 
-  for (const path of ['/overview', '/agenda', '/register']) {
+  for (const path of ['/overview', '/agenda', '/register'].filter((href) => !isHidden(href))) {
     test(`bottom tab bar never covers the end of ${path}`, async ({ page, isMobile }) => {
       test.skip(!isMobile, 'tab bar only below lg')
       await page.goto(path)

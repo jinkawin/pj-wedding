@@ -1,8 +1,11 @@
 import { test, expect } from './fixtures'
+import { hiddenReason, isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 import { AGENDA_EVENTS } from '../src/data/agendaData'
 import { weddingConfig } from '../src/configs/app'
 import { formatWeddingDateText } from '../src/libs/weddingDateText'
+
+test.skip(isHidden('/agenda'), hiddenReason('/agenda'))
 
 test.describe('agenda', () => {
   test('lists every event in data order', async ({ page }) => {

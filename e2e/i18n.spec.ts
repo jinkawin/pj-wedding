@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures'
 import { LOCALES, NAV_ROUTES } from './routes'
+import { isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 import th from '../src/locale/th/translations.json'
 import cn from '../src/locale/cn/translations.json'
@@ -32,7 +33,7 @@ test.describe('i18n', () => {
       await page.getByRole('button', { name: label, exact: false }).click()
       await expect.poll(() => page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY)).toBe(code)
 
-      const expected = navLabel(code, 'schedule')
+      const expected = navLabel(code, 'map')
       const mainNav = page.getByRole('navigation', { name: 'Main' })
       await expect(mainNav.getByRole('link', { name: expected })).toBeVisible()
 
@@ -43,9 +44,9 @@ test.describe('i18n', () => {
 
   test('locale choice survives route changes', async ({ page }) => {
     await page.addInitScript(([k]) => localStorage.setItem(k, 'th'), [STORAGE_KEY])
-    await page.goto('/agenda')
+    await page.goto('/location')
     await expect(page.getByRole('banner').getByRole('button', { name: /TH/ })).toBeVisible()
-    await page.goto('/seating')
+    await page.goto('/register')
     await expect(page.getByRole('banner').getByRole('button', { name: /TH/ })).toBeVisible()
   })
 
@@ -84,7 +85,7 @@ test.describe('i18n', () => {
   test.describe('no raw translation keys leak into the UI', () => {
     const enKeys = flatten(en).filter((k) => k.includes('.'))
     for (const { code } of LOCALES) {
-      for (const { path } of NAV_ROUTES) {
+      for (const { path } of NAV_ROUTES.filter((route) => !isHidden(route.path))) {
         test(`${code} ${path}`, async ({ page }) => {
           await page.addInitScript(([k, c]) => localStorage.setItem(k, c), [STORAGE_KEY, code])
           await page.goto(path)

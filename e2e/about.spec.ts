@@ -1,5 +1,8 @@
 import { test, expect } from './fixtures'
+import { hiddenReason, isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
+
+test.skip(isHidden('/about'), hiddenReason('/about'))
 
 test.describe('about', () => {
   test.beforeEach(async ({ page }) => {

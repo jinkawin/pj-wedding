@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import LanguageSwitcher from '@/components/navigation/LanguageSwitcher'
-import { NAV_ITEMS, showsNavigation } from '@/components/navigation/navItems'
+import { showsNavigation, visibleNavItems } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 
-export default function Navbar() {
+export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[] }) {
   const pathname = usePathname()
   const { t } = useTranslation()
 
@@ -25,7 +25,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3 sm:gap-5">
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-5">
-              {NAV_ITEMS.map((item) => {
+              {visibleNavItems(hiddenPages).all.map((item) => {
                 const isActive = pathname === item.href
 
                 return (
