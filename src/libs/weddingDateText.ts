@@ -1,4 +1,5 @@
 import type { Locale } from '@/locale/locales'
+import { fallbackDateNames, formatFullDate, formatTime24 } from '@/libs/dateNames'
 
 /** `clock` picks 12- or 24-hour time; `timeIntl` formats the time in another locale when set. */
 type LocaleFormat = { intl: string; timeIntl?: string; clock: Intl.DateTimeFormatOptions; timeSuffix: string }
@@ -29,8 +30,16 @@ const FORMATS: Record<Locale, LocaleFormat> = {
 const TIME_ZONE = 'Asia/Bangkok'
 
 /** The wedding's date and start time in the guest's language, always in Bangkok time. Thai shows the Buddhist-era year. */
-export function formatWeddingDateText(date: Date, locale: Locale): { dateText: string; timeText: string } {
+export function formatWeddingDateText(
+  date: Date,
+  locale: Locale,
+  hasIntlData?: boolean,
+): { dateText: string; timeText: string } {
   const { intl, timeIntl = intl, clock, timeSuffix } = FORMATS[locale]
+  const names = fallbackDateNames(locale, intl, hasIntlData)
+  if (names) {
+    return { dateText: formatFullDate(names, date, TIME_ZONE), timeText: `${formatTime24(names, date, TIME_ZONE)}${timeSuffix}` }
+  }
   const dateText = new Intl.DateTimeFormat(intl, {
     weekday: 'long',
     day: 'numeric',

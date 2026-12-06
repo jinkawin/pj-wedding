@@ -18,10 +18,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Letter-spacing breaks the line that joins Devanagari letters into words, so Hindi and Nepali turn it off.
-     !important beats the inline letter-spacing some headings set. */
+  /* The site's letter-spaced headings suit Latin capitals only. In Hindi and Nepali spacing breaks the line that joins
+     Devanagari letters; in Thai and Lao it pulls apart letters that read as one word. !important beats inline styles. */
   :lang(hi) *,
-  :lang(ne) * {
+  :lang(ne) *,
+  :lang(th) *,
+  :lang(lo) * {
     letter-spacing: normal !important;
   }
 }

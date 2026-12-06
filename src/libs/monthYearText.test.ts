@@ -34,3 +34,12 @@ describe('formatYear', () => {
     expect(formatYear(2017, 'lo')).toBe('2017')
   })
 })
+
+describe('Nepali and Lao without Intl date data (as in Chrome)', () => {
+  it.each(['ne', 'lo'] as const)('%s reads exactly as with full Intl data for every month', (locale) => {
+    for (let month = 1; month <= 12; month++) {
+      expect(formatMonthYear(2019, month, locale, false)).toBe(formatMonthYear(2019, month, locale, true))
+    }
+    expect(formatYear(2019, locale, false)).toBe(formatYear(2019, locale, true))
+  })
+})

@@ -38,3 +38,19 @@ describe('formatWeddingDateText', () => {
     expect(formatWeddingDateText(lateEvening, 'en')).toEqual({ dateText: 'Saturday, 27 February 2027', timeText: '11:30 PM' })
   })
 })
+
+describe('Nepali and Lao without Intl date data (as in Chrome)', () => {
+  const WEDDING_DAY = new Date('2027-07-10T16:00:00+07:00')
+  const MIDNIGHT_EDGE = new Date('2027-12-31T17:30:00Z') // 00:30 on 1 January 2028 in Bangkok
+
+  it.each(['ne', 'lo'] as const)('%s reads exactly as with full Intl data', (locale) => {
+    for (const date of [WEDDING_DAY, MIDNIGHT_EDGE]) {
+      expect(formatWeddingDateText(date, locale, false)).toEqual(formatWeddingDateText(date, locale, true))
+    }
+  })
+
+  it('gives the wedding day in Nepali and Lao', () => {
+    expect(formatWeddingDateText(WEDDING_DAY, 'ne', false)).toEqual({ dateText: '२०२७ जुलाई १०, शनिबार', timeText: '१६:०० बजे' })
+    expect(formatWeddingDateText(WEDDING_DAY, 'lo', false)).toEqual({ dateText: 'ວັນເສົາ, 10 ກໍລະກົດ 2027', timeText: '16:00 ໂມງ' })
+  })
+})
