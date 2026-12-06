@@ -14,6 +14,11 @@ test.describe('overview', () => {
     await expect(page.getByRole('button', { name: en.countdown.addToCalendar })).toBeVisible()
   })
 
+  test('tells guests no alcohol will be served', async ({ page }) => {
+    await page.goto('/overview')
+    await expect(page.getByRole('note')).toHaveText(en.overview.noAlcohol)
+  })
+
   test('the register call-to-action goes to /register', async ({ page }) => {
     await page.goto('/overview')
     await page.getByRole('link', { name: en.overview.registerNow }).click()

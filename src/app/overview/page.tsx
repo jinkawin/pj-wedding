@@ -32,6 +32,12 @@ export default function OverviewPage() {
         <p className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto">
           {t('overview.description')}
         </p>
+        <p
+          role="note"
+          className="font-cormorant italic text-lg text-[#5C4033] max-w-md mx-auto rounded-xl border border-[#E0D8C8] bg-white/60 px-5 py-3"
+        >
+          {t('overview.noAlcohol')}
+        </p>
 
         {/* Countdown Timer */}
         <div className="pt-4 pb-2 flex flex-col items-center">

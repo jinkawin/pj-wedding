@@ -41,7 +41,8 @@
         "title": "Parima & Jinkawin",
         "description": "私たちの結婚式概要へようこそ。スケジュール、会場、ご出席登録の詳細をご覧いただけます。",
         "backToInvitation": "← 招待状に戻る",
-        "registerNow": "ご出席登録 (RSVP)"
+        "registerNow": "ご出席登録 (RSVP)",
+        "noAlcohol": "ご了承ください：当日はアルコール飲料のご提供はございません。"
     },
     "location": {
         "category": "会場＆アクセス",

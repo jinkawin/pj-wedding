@@ -41,7 +41,8 @@
     "title": "Parima & Jinkawin",
     "description": "Welcome to our wedding celebration overview. Here you will find all the details regarding our schedule, venue, and registry.",
     "backToInvitation": "← Back to Invitation",
-    "registerNow": "RSVP & Register Attendance"
+    "registerNow": "RSVP & Register Attendance",
+    "noAlcohol": "Please note: this is an alcohol-free celebration, so no alcoholic drinks will be served."
   },
   "location": {
     "category": "Venue & Getting There",
