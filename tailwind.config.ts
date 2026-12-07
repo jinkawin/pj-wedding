@@ -59,7 +59,6 @@ const config: Config = {
       fontFamily: {
         cormorant: ['var(--font-cormorant)', 'var(--font-local-scripts)', 'serif'],
         vibes: ['var(--font-vibes)', 'var(--font-local-scripts)', 'cursive'],
-        lato: ['var(--font-lato)', 'var(--font-local-scripts)', 'sans-serif'],
       },
       keyframes: {
         flip: {

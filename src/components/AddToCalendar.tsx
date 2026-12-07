@@ -78,7 +78,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
     <div className="relative inline-block text-left" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#C4714A]/40 bg-white/80 hover:bg-[#FAF4EB] text-[#C4714A] font-lato text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C4714A]/50"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#C4714A]/40 bg-white/80 hover:bg-[#FAF4EB] text-[#C4714A] font-cormorant text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C4714A]/50"
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
@@ -111,7 +111,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
       </button>
 
       {isOpen && (
-        <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 rounded-md bg-white shadow-lg border border-[#E0D8C8] py-1 z-30 font-lato text-xs text-[#3B2A22] animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 rounded-md bg-white shadow-lg border border-[#E0D8C8] py-1 z-30 font-cormorant text-xs text-[#3B2A22] animate-in fade-in zoom-in-95 duration-150">
           <a
             href={googleUrl}
             target="_blank"

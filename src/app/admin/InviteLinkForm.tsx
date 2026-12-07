@@ -52,9 +52,9 @@ const INPUT_CLASS =
   'w-full rounded-xl border border-line bg-white/80 px-4 py-3 font-cormorant text-body text-ink placeholder-ink-soft/40 transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40'
 const LABEL_CLASS = 'block font-cormorant text-body font-semibold text-ink-soft'
 const SECONDARY_ACTION_CLASS =
-  'inline-flex min-h-[44px] items-center justify-center rounded-full border border-accent px-5 font-lato text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex min-h-[44px] items-center justify-center rounded-full border border-accent px-5 font-cormorant text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50'
 const PRIMARY_ACTION_CLASS =
-  'min-h-[48px] w-full rounded-xl bg-accent py-3.5 font-lato text-sm font-semibold uppercase tracking-[0.15em] text-on-accent shadow-md transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-70'
+  'min-h-[48px] w-full rounded-xl bg-accent py-3.5 font-cormorant text-sm font-semibold uppercase tracking-[0.15em] text-on-accent shadow-md transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-70'
 const ALERT_CLASS =
   'rounded-xl border border-[#B5453A]/30 bg-[#B5453A]/5 px-4 py-3 font-cormorant text-body text-[#8E2F25]'
 const STATUS_CLASS = 'font-cormorant text-lead text-ink'
@@ -194,14 +194,14 @@ export default function InviteLinkForm() {
     <li key={link.id} className="space-y-2 py-3">
       <p className="font-cormorant text-body font-semibold text-ink">
         <span>{link.guestName}</span>
-        <span className="ml-2 font-lato text-sm font-normal text-ink-soft">{ENGLISH_LANGUAGE_NAMES[link.locale]}</span>
+        <span className="ml-2 font-cormorant text-sm font-normal text-ink-soft">{ENGLISH_LANGUAGE_NAMES[link.locale]}</span>
         {link.saved && (
-          <span className="ml-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-lato text-xs font-semibold uppercase tracking-wider text-accent">
+          <span className="ml-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-cormorant text-xs font-semibold uppercase tracking-wider text-accent">
             Saved
           </span>
         )}
       </p>
-      <p className="select-all break-all font-lato text-sm text-ink-soft">{link.url}</p>
+      <p className="select-all break-all font-cormorant text-sm text-ink-soft">{link.url}</p>
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={() => copyLink(link)} className={SECONDARY_ACTION_CLASS}>
           <span aria-live="polite">{copyLabel(link)}</span>
@@ -283,7 +283,7 @@ export default function InviteLinkForm() {
                   type="button"
                   aria-label={`Remove ${row.name.trim() || 'this row'}`}
                   onClick={() => removeRow(row.id)}
-                  className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 font-lato text-xs font-semibold uppercase tracking-wider text-ink-soft transition-colors hover:bg-accent/5 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                  className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 font-cormorant text-xs font-semibold uppercase tracking-wider text-ink-soft transition-colors hover:bg-accent/5 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                 >
                   Remove
                 </button>

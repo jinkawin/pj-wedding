@@ -87,7 +87,7 @@ export default function GalleryPage() {
       <div className="max-w-5xl mx-auto z-20 relative space-y-8 sm:space-y-12">
         {/* Header Section */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C4714A]/10 text-[#C4714A] text-xs font-lato uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C4714A]/10 text-[#C4714A] text-xs font-cormorant uppercase tracking-[0.2em]">
             <span>✨</span>
             <span>{t('gallery.subtitle')}</span>
           </div>
@@ -102,7 +102,7 @@ export default function GalleryPage() {
         <div className="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap border-b border-[#E0D8C8] pb-4">
           <button
             onClick={() => selectYear('all')}
-            className={`font-lato uppercase text-xs tracking-[0.14em] px-3.5 py-1.5 rounded-full transition-all border ${
+            className={`font-cormorant uppercase text-xs tracking-[0.14em] px-3.5 py-1.5 rounded-full transition-all border ${
               selectedYear === 'all'
                 ? 'bg-[#3B2A22] text-[#FAF4EB] border-[#3B2A22] shadow-sm font-semibold'
                 : 'bg-white/80 text-[#8C7662] border-[#E0D8C8] hover:bg-white hover:text-[#3B2A22]'
@@ -114,7 +114,7 @@ export default function GalleryPage() {
             <button
               key={yr}
               onClick={() => selectYear(yr)}
-              className={`font-lato text-xs tracking-wider px-3.5 py-1.5 rounded-full transition-all border ${
+              className={`font-cormorant text-xs tracking-wider px-3.5 py-1.5 rounded-full transition-all border ${
                 selectedYear === yr
                   ? 'bg-[#C4714A] text-[#FAF4EB] border-[#C4714A] shadow-sm font-semibold scale-105'
                   : 'bg-white/80 text-[#8C7662] border-[#E0D8C8] hover:bg-white hover:text-[#3B2A22]'
@@ -249,7 +249,7 @@ export default function GalleryPage() {
 
             <div className="flex items-center justify-between gap-4 px-5 py-4 border-t border-[#E0D8C8]">
               <h2 className="font-cormorant font-bold text-xl sm:text-2xl text-[#3B2A22]">{activeDate}</h2>
-              <span className="text-sm font-lato text-[#A89070] shrink-0">
+              <span className="text-sm font-cormorant text-[#A89070] shrink-0">
                 {t('gallery.photoCount', { current: selectedPhotoIndex + 1, total: filteredPhotos.length })}
               </span>
             </div>

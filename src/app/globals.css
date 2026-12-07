@@ -10,9 +10,15 @@
     --font-local-scripts: var(--font-google-sans), 'Kohinoor Devanagari', 'Lao Sangam MN';
   }
 
+  /* In Thai the whole page uses Google Sans, so the Latin letters and digits match the Thai.
+     The couple's script names (Great Vibes) stay as they are. */
+  html:lang(th) {
+    --font-cormorant: var(--font-google-sans);
+  }
+
   html,
   body {
-    font-family: var(--font-lato), var(--font-local-scripts), sans-serif;
+    font-family: var(--font-cormorant), var(--font-local-scripts), serif;
     background-color: #F5EDD6;
     color: #5C4033;
     -webkit-font-smoothing: antialiased;

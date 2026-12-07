@@ -36,7 +36,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E0D8C8] bg-white/80 backdrop-blur-sm text-xs font-lato font-medium text-[#3B2A22] hover:bg-white transition-all shadow-xs focus:outline-none"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E0D8C8] bg-white/80 backdrop-blur-sm text-xs font-cormorant font-medium text-[#3B2A22] hover:bg-white transition-all shadow-xs focus:outline-none"
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
@@ -66,7 +66,7 @@ return (
                   setLocale(code)
                   setIsOpen(false)
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-lato text-left transition-colors ${
+                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-cormorant text-left transition-colors ${
                   isSelected
                     ? 'bg-[#C4714A]/10 text-[#C4714A] font-semibold'
                     : 'text-[#5C4033] hover:bg-[#FAF7F1]'

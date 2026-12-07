@@ -119,7 +119,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('seating.searchPlaceholder')}
-              className="w-full pl-10 pr-10 py-3 rounded-full bg-white border border-[#E0D8C8] text-sm text-[#3B2A22] placeholder-[#A89070] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 transition-all font-lato"
+              className="w-full pl-10 pr-10 py-3 rounded-full bg-white border border-[#E0D8C8] text-sm text-[#3B2A22] placeholder-[#A89070] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 transition-all font-cormorant"
               aria-label="Search guest or table"
             />
             {searchQuery && (
@@ -138,7 +138,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
 
           {/* Instant Autocomplete Suggestions */}
           {searchQuery.trim().length > 0 && (
-            <div className="bg-white rounded-xl border border-[#E0D8C8] shadow-lg p-2 max-h-64 overflow-y-auto space-y-1 font-lato animate-in fade-in-50 duration-150 z-30">
+            <div className="bg-white rounded-xl border border-[#E0D8C8] shadow-lg p-2 max-h-64 overflow-y-auto space-y-1 font-cormorant animate-in fade-in-50 duration-150 z-30">
               <div className="px-3 py-1.5 text-[0.7rem] uppercase tracking-wider text-[#A89070] font-semibold border-b border-[#F0EBE1] flex justify-between items-center">
                 <span>
                   {t('seating.resultsCount', { count: searchResults.length })}
@@ -196,7 +196,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-lato tracking-wide whitespace-nowrap transition-all ${
+                  className={`px-3 py-1 rounded-full text-xs font-cormorant tracking-wide whitespace-nowrap transition-all ${
                     selectedCategory === cat.id
                       ? 'bg-[#C4714A] text-white shadow-sm font-medium'
                       : 'bg-white/80 text-[#5C4033] hover:bg-[#EAE2D2]/50 border border-[#E0D8C8]'
@@ -211,7 +211,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
             <div className="flex items-center gap-1 bg-white border border-[#E0D8C8] p-1 rounded-full self-end sm:self-auto shadow-xs">
               <button
                 onClick={() => setViewMode('map')}
-                className={`px-3 py-1 rounded-full text-xs font-lato tracking-wider uppercase transition-colors ${
+                className={`px-3 py-1 rounded-full text-xs font-cormorant tracking-wider uppercase transition-colors ${
                   viewMode === 'map'
                     ? 'bg-[#3B2A22] text-[#FAF4EB] font-semibold'
                     : 'text-[#5C4033] hover:text-[#3B2A22]'
@@ -221,7 +221,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`px-3 py-1 rounded-full text-xs font-lato tracking-wider uppercase transition-colors ${
+                className={`px-3 py-1 rounded-full text-xs font-cormorant tracking-wider uppercase transition-colors ${
                   viewMode === 'list'
                     ? 'bg-[#3B2A22] text-[#FAF4EB] font-semibold'
                     : 'text-[#5C4033] hover:text-[#3B2A22]'
@@ -242,12 +242,12 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
               <div className="flex items-center justify-between mb-4 border-b border-[#F0EBE1] pb-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#C4714A] animate-ping" />
-                  <span className="text-xs font-lato uppercase tracking-wider text-[#A89070]">
+                  <span className="text-xs font-cormorant uppercase tracking-wider text-[#A89070]">
                     The Grand Ballroom • Floor Plan
                   </span>
                 </div>
                 {/* Zoom Controls */}
-                <div className="flex items-center gap-1 text-xs font-lato">
+                <div className="flex items-center gap-1 text-xs font-cormorant">
                   <button
                     onClick={() => setZoomLevel((z) => Math.max(0.85, z - 0.1))}
                     className="w-7 h-7 rounded border border-[#E0D8C8] flex items-center justify-center hover:bg-[#FAF7F1] text-[#3B2A22]"
@@ -288,36 +288,36 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                   <p className="font-cormorant text-xs tracking-widest uppercase font-semibold">
                     👑 {t('seating.stage')}
                   </p>
-                  <p className="text-[0.62rem] font-lato opacity-80">
+                  <p className="text-[0.62rem] font-cormorant opacity-80">
                     Parima &amp; Jinkawin Wedding
                   </p>
                 </div>
 
                 {/* CENTER: Bridal Walkway Carpet */}
                 <div className="absolute top-12 bottom-12 left-1/2 -translate-x-1/2 w-12 sm:w-16 bg-[#F3ECE0] border-x border-[#E2D8C6] flex flex-col items-center justify-center pointer-events-none opacity-70">
-                  <span className="text-[0.6rem] font-lato uppercase tracking-[0.25em] text-[#A89070] rotate-90 whitespace-nowrap">
+                  <span className="text-[0.6rem] font-cormorant uppercase tracking-[0.25em] text-[#A89070] rotate-90 whitespace-nowrap">
                     {t('seating.walkway')}
                   </span>
                 </div>
 
                 {/* SOUTH: Ballroom Entrance */}
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-3/5 max-w-xs py-1.5 px-4 rounded-t-xl bg-[#3B2A22] text-[#FAF4EB] text-center shadow-xs z-10">
-                  <p className="font-lato text-[0.65rem] tracking-widest uppercase font-medium">
+                  <p className="font-cormorant text-[0.65rem] tracking-widest uppercase font-medium">
                     🚪 {t('seating.entrance')}
                   </p>
                 </div>
 
                 {/* Corner Facilities Badges */}
-                <div className="absolute top-4 left-4 text-[0.65rem] font-lato text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
+                <div className="absolute top-4 left-4 text-[0.65rem] font-cormorant text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
                   📸 Photo Booth
                 </div>
-                <div className="absolute top-4 right-4 text-[0.65rem] font-lato text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
+                <div className="absolute top-4 right-4 text-[0.65rem] font-cormorant text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
                   🍸 Welcome Bar
                 </div>
-                <div className="absolute bottom-4 left-4 text-[0.65rem] font-lato text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
+                <div className="absolute bottom-4 left-4 text-[0.65rem] font-cormorant text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
                   🚻 Restrooms ↗
                 </div>
-                <div className="absolute bottom-4 right-4 text-[0.65rem] font-lato text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
+                <div className="absolute bottom-4 right-4 text-[0.65rem] font-cormorant text-[#A89070] bg-white/70 px-2 py-1 rounded border border-[#E0D8C8]">
                   🎁 Gift &amp; Reception
                 </div>
 
@@ -366,7 +366,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                           T-{table.id}
                         </span>
                         <span
-                          className={`font-lato text-[0.6rem] uppercase font-medium ${
+                          className={`font-cormorant text-[0.6rem] uppercase font-medium ${
                             isSelected ? 'text-white/90' : 'text-[#75685B]'
                           }`}
                         >
@@ -383,7 +383,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
 
                       {/* Small floating label under table */}
                       <div className="mt-1 text-center whitespace-nowrap">
-                        <span className="text-[0.62rem] font-lato font-semibold text-[#5C4033] bg-white/90 px-1.5 py-0.5 rounded-md shadow-xs border border-[#E0D8C8]">
+                        <span className="text-[0.62rem] font-cormorant font-semibold text-[#5C4033] bg-white/90 px-1.5 py-0.5 rounded-md shadow-xs border border-[#E0D8C8]">
                           {table.categoryLabel}
                         </span>
                       </div>
@@ -398,7 +398,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
               <div className="flex items-center justify-between border-b border-[#F0EBE1] pb-3">
                 <div>
                   <span
-                    className="text-[0.68rem] uppercase font-semibold font-lato px-2 py-0.5 rounded-full"
+                    className="text-[0.68rem] uppercase font-semibold font-cormorant px-2 py-0.5 rounded-full"
                     style={{
                       backgroundColor: CATEGORY_COLORS[selectedTable.category].lightBg,
                       color: CATEGORY_COLORS[selectedTable.category].border,
@@ -411,7 +411,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                   </h2>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-lato font-medium text-[#A89070]">
+                  <span className="text-xs font-cormorant font-medium text-[#A89070]">
                     {t('seating.capacity', {
                       current: selectedTable.guests.length,
                       max: selectedTable.capacity,
@@ -422,7 +422,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
 
               {/* Guest List at this table */}
               <div className="space-y-2">
-                <p className="text-xs uppercase font-lato font-semibold text-[#A89070] tracking-wider">
+                <p className="text-xs uppercase font-cormorant font-semibold text-[#A89070] tracking-wider">
                   {t('seating.tableGuests')}
                 </p>
                 <div className="divide-y divide-[#F0EBE1] max-h-96 overflow-y-auto pr-1">
@@ -467,7 +467,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                         </div>
 
                         {isHighlighted && (
-                          <span className="text-[0.65rem] font-bold font-lato uppercase tracking-wider px-2 py-0.5 rounded bg-[#C4714A] text-white">
+                          <span className="text-[0.65rem] font-bold font-cormorant uppercase tracking-wider px-2 py-0.5 rounded bg-[#C4714A] text-white">
                             {t('seating.yourSeat')}
                           </span>
                         )}
@@ -478,7 +478,7 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
               </div>
 
               {/* Helpful Hint */}
-              <div className="p-3 bg-[#FAF7F1] rounded-xl border border-[#E0D8C8] text-xs text-[#5C4033] font-lato leading-relaxed">
+              <div className="p-3 bg-[#FAF7F1] rounded-xl border border-[#E0D8C8] text-xs text-[#5C4033] font-cormorant leading-relaxed">
                 💡 <strong>Tip:</strong> Need help locating your seat upon arrival? Our usher team at the main ballroom entrance is ready with place cards!
               </div>
             </div>
@@ -495,11 +495,11 @@ return SEATING_TABLES.filter((t) => t.category === selectedCategory)
                   <h3 className="font-cormorant font-bold text-lg text-[#3B2A22]">
                     {table.name}
                   </h3>
-                  <span className="text-[0.65rem] font-lato font-medium px-2 py-0.5 rounded-full bg-[#EAE2D2] text-[#5C4033]">
+                  <span className="text-[0.65rem] font-cormorant font-medium px-2 py-0.5 rounded-full bg-[#EAE2D2] text-[#5C4033]">
                     {table.categoryLabel}
                   </span>
                 </div>
-                <div className="space-y-1.5 font-lato text-xs">
+                <div className="space-y-1.5 font-cormorant text-xs">
                   {table.guests.map((guest) => (
                     <div
                       key={guest.seatNumber}

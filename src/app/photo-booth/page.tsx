@@ -38,13 +38,13 @@ export default function PhotoBoothPage() {
 
         {/* Page Header */}
         <div className="text-center space-y-2">
-          <p className="font-lato text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C4714A] font-semibold">
+          <p className="font-cormorant text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C4714A] font-semibold">
             {t('photoBooth.subtitle')}
           </p>
           <h1 className="font-vibes text-4xl sm:text-6xl text-[#3B2A22]">
             {t('photoBooth.title')}
           </h1>
-          <p className="font-lato text-xs sm:text-sm text-[#5C4033]/80 max-w-xl mx-auto leading-relaxed">
+          <p className="font-cormorant text-xs sm:text-sm text-[#5C4033]/80 max-w-xl mx-auto leading-relaxed">
             {t('photoBooth.description')}
           </p>
         </div>

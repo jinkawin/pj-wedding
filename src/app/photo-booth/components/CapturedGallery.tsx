@@ -20,7 +20,7 @@ export default function CapturedGallery({ photos, onDeletePhoto }: CapturedGalle
   if (photos.length === 0) {
     return (
       <div className="w-full text-center py-8 px-4 border border-dashed border-[#E0D8C8] rounded-2xl bg-[#FAF7F1]/60">
-        <p className="text-xs text-[#5C4033]/70 font-lato">{t('photoBooth.noPhotos')}</p>
+        <p className="text-xs text-[#5C4033]/70 font-cormorant">{t('photoBooth.noPhotos')}</p>
       </div>
     )
   }

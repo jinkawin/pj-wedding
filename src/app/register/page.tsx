@@ -66,7 +66,7 @@ export default function RegisterPage() {
             </p>
             <button
               onClick={() => setStatus('editing')}
-              className="mt-4 px-6 py-2.5 rounded-full border border-[#C4714A] text-[#C4714A] font-lato text-xs uppercase tracking-wider hover:bg-[#C4714A]/5 transition-colors"
+              className="mt-4 px-6 py-2.5 rounded-full border border-[#C4714A] text-[#C4714A] font-cormorant text-xs uppercase tracking-wider hover:bg-[#C4714A]/5 transition-colors"
             >
               {t('register.editResponse')}
             </button>
@@ -232,7 +232,7 @@ export default function RegisterPage() {
                 type="submit"
                 disabled={isSending}
                 aria-busy={isSending}
-                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-lato font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-cormorant font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
               >
                 {isSending ? t('register.sending') : t('register.submitButton')}
               </button>

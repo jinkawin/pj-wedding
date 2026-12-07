@@ -33,7 +33,7 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
                     <Link
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`whitespace-nowrap font-lato text-xs uppercase tracking-[0.14em] transition-colors ${
+                      className={`whitespace-nowrap font-cormorant text-xs uppercase tracking-[0.14em] transition-colors ${
                         isActive
                           ? 'border-b border-[#C4714A] pb-0.5 font-semibold text-[#C4714A]'
                           : 'text-[#5C4033]/70 hover:text-[#3B2A22]'

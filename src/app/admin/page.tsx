@@ -20,7 +20,7 @@ export default function AdminPage() {
                 <Link
                   href="/admin"
                   aria-current="page"
-                  className="inline-flex min-h-[44px] items-center border-b border-accent font-lato text-xs font-semibold uppercase tracking-[0.14em] text-accent"
+                  className="inline-flex min-h-[44px] items-center border-b border-accent font-cormorant text-xs font-semibold uppercase tracking-[0.14em] text-accent"
                 >
                   Invite links
                 </Link>

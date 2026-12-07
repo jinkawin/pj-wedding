@@ -275,7 +275,7 @@ export default function CameraView({ selectedFrame, onPhotoCaptured }: CameraVie
                 />
               </svg>
             </div>
-            <p className="text-sm font-lato max-w-sm text-white/80">
+            <p className="text-sm font-cormorant max-w-sm text-white/80">
               {errorMsg || t('photoBooth.description')}
             </p>
             <button

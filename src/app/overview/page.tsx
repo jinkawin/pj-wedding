@@ -51,7 +51,7 @@ export default function OverviewPage() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/register"
-            className="w-full sm:w-auto font-lato uppercase text-xs tracking-[0.18em] px-8 py-3.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-all shadow-md font-semibold hover:shadow-lg active:scale-98"
+            className="w-full sm:w-auto font-cormorant uppercase text-xs tracking-[0.18em] px-8 py-3.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-all shadow-md font-semibold hover:shadow-lg active:scale-98"
           >
             {t('overview.registerNow')}
           </Link>

@@ -54,7 +54,7 @@ export default function LocationPage() {
             <h3 className="font-cormorant font-semibold text-lg text-[#3B2A22]">
               {venueName}
             </h3>
-            <p className="font-lato text-xs text-[#A89070]">
+            <p className="font-cormorant text-xs text-[#A89070]">
               <span className="block">{dateText}</span>
               <span className="block">{timeText}</span>
             </p>
@@ -63,7 +63,7 @@ export default function LocationPage() {
             href={directMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-lato uppercase text-xs tracking-[0.15em] px-5 py-2.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-colors shrink-0"
+            className="font-cormorant uppercase text-xs tracking-[0.15em] px-5 py-2.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-colors shrink-0"
           >
             {t('location.openMaps')}
           </a>

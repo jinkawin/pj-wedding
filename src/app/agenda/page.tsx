@@ -28,7 +28,7 @@ export default function AgendaPage() {
 
           {/* Date & Location Pill Banner */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-white/80 border border-[#E0D8C8] text-xs font-lato text-[#5C4033] shadow-xs">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-white/80 border border-[#E0D8C8] text-xs font-cormorant text-[#5C4033] shadow-xs">
               <span aria-hidden="true">📅</span>
               <span className="text-left">
                 <span className="block">{dateText}</span>
@@ -65,16 +65,16 @@ export default function AgendaPage() {
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F0EBE1] pb-3 mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="font-lato font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#C4714A]/10 text-[#C4714A]">
+                      <span className="font-cormorant font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#C4714A]/10 text-[#C4714A]">
                         {event.time}
                       </span>
                       {event.highlight && (
-                        <span className="text-[0.65rem] font-lato font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C4714A] text-white">
+                        <span className="text-[0.65rem] font-cormorant font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C4714A] text-white">
                           ★ Highlight
                         </span>
                       )}
                     </div>
-                    <span className="text-xs font-lato text-[#A89070] flex items-center gap-1">
+                    <span className="text-xs font-cormorant text-[#A89070] flex items-center gap-1">
                       📍 {event.location}
                     </span>
                   </div>
@@ -88,7 +88,7 @@ export default function AgendaPage() {
                   </p>
 
                   {event.attire && (
-                    <div className="pt-2 border-t border-dashed border-[#EAE2D2] flex items-center gap-2 text-xs font-lato text-[#A89070]">
+                    <div className="pt-2 border-t border-dashed border-[#EAE2D2] flex items-center gap-2 text-xs font-cormorant text-[#A89070]">
                       <span className="font-semibold text-[#5C4033]">Dress Suggestion:</span>
                       <span>{event.attire}</span>
                     </div>
@@ -100,7 +100,7 @@ export default function AgendaPage() {
         </div>
 
         {/* Closing Note */}
-        <div className="text-center pt-6 text-xs text-[#A89070] font-lato">
+        <div className="text-center pt-6 text-xs text-[#A89070] font-cormorant">
           Schedule timings are approximate to allow for smooth transitions between ceremonies.
         </div>
       </div>

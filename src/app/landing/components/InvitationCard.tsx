@@ -41,7 +41,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
         {String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-lato uppercase"
+        className="font-cormorant uppercase"
         style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: '#A89070' }}
       >
         {label}
@@ -180,7 +180,7 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
             Bangkok, Thailand
           </p>
           <p
-            className="font-lato uppercase"
+            className="font-cormorant uppercase"
             style={{ color: '#A89070', fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
           >
             {t('invitation.formalAttire')}
@@ -202,7 +202,7 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
 
         {/* RSVP */}
         <button
-          className="w-full font-lato uppercase transition-opacity hover:opacity-80 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="w-full font-cormorant uppercase transition-opacity hover:opacity-80 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           style={{
             background: 'linear-gradient(135deg, #C4714A, #A85E38)',
             color: '#FAF4EB',
