@@ -191,7 +191,7 @@ export default function RegisterPage() {
               <label className="block font-cormorant text-lg font-semibold text-[#5C4033]">
                 {t('register.attendanceLabel')} <span className="text-[#C4714A]">*</span>
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="attendance-choices grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, attendance: 'attending' })}

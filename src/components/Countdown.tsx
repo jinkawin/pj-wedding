@@ -39,8 +39,8 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
         {String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-cormorant uppercase"
-        style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: '#A89070' }}
+        className="font-cormorant uppercase text-[#A89070]"
+        style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}
       >
         {label}
       </span>

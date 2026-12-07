@@ -4,10 +4,12 @@ import { readInvite, readInviteSecret } from '@/libs/inviteToken'
 
 /** Every visit through a valid invite link keeps its token, replacing any earlier guest's. Broken links change nothing. */
 export async function proxy(request: NextRequest) {
-  const response = NextResponse.next()
   const token = request.nextUrl.searchParams.get('invite')
-  if (!token || !(await readInvite(token, readInviteSecret()))) return response
+  if (!token || !(await readInvite(token, readInviteSecret()))) return NextResponse.next()
 
+  // The page rendering this very request reads the new token too, so an elder link opens elder-friendly at once.
+  request.cookies.set(INVITE_COOKIE, token)
+  const response = NextResponse.next({ request: { headers: request.headers } })
   response.cookies.set(INVITE_COOKIE, token, INVITE_COOKIE_OPTIONS)
 
   return response

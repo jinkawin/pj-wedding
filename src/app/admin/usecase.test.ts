@@ -15,10 +15,10 @@ import { readInviteSecret, signInviteToken, type Guest } from '@/libs/inviteToke
 const secret = readInviteSecret({ INVITE_TOKEN_SECRET: 'a-test-secret-that-is-at-least-32-characters-long' })!
 const otherSecret = readInviteSecret({ INVITE_TOKEN_SECRET: 'a-different-secret-that-is-also-32-characters' })!
 const SHEET = { url: 'https://script.google.com/macros/s/abc/exec', secret: 's3cret' }
-const LINK = { guestName: 'Somchai Jaidee', locale: 'en', url: 'https://example.com/?invite=abc' } as const
+const LINK = { guestName: 'Somchai Jaidee', locale: 'en', elder: false, url: 'https://example.com/?invite=abc' } as const
 
 const guests = (count: number) =>
-  Array.from({ length: count }, (_, index) => ({ guestName: `Guest ${index + 1}`, locale: 'en' }))
+  Array.from({ length: count }, (_, index) => ({ guestName: `Guest ${index + 1}`, locale: 'en', elder: false }))
 
 const inviteUrl = async (guest: Guest, signingSecret = secret) =>
   `https://example.com/?invite=${encodeURIComponent(await signInviteToken(guest, signingSecret))}`
@@ -27,22 +27,22 @@ const jsonResponse = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 describe('parseInviteBatchRequest', () => {
-  it('accepts a password and guests with trimmed names and their languages, in the order typed', () => {
+  it('accepts a password and guests with trimmed names, languages and elder choices, in the order typed', () => {
     expect(
       parseInviteBatchRequest({
         password: 'open sesame',
         guests: [
-          { guestName: '  Somchai Jaidee  ', locale: 'en' },
-          { guestName: 'คุณสมหญิง', locale: 'th' },
-          { guestName: 'Khun Noy', locale: 'lo' },
+          { guestName: '  Somchai Jaidee  ', locale: 'en', elder: false },
+          { guestName: 'คุณสมหญิง', locale: 'th', elder: true },
+          { guestName: 'Khun Noy', locale: 'lo', elder: false },
         ],
       }),
     ).toEqual({
       password: 'open sesame',
       guests: [
-        { guestName: 'Somchai Jaidee', locale: 'en' },
-        { guestName: 'คุณสมหญิง', locale: 'th' },
-        { guestName: 'Khun Noy', locale: 'lo' },
+        { guestName: 'Somchai Jaidee', locale: 'en', elder: false },
+        { guestName: 'คุณสมหญิง', locale: 'th', elder: true },
+        { guestName: 'Khun Noy', locale: 'lo', elder: false },
       ],
     })
   })
@@ -54,7 +54,7 @@ describe('parseInviteBatchRequest', () => {
     )
   })
 
-  const somchai = { guestName: 'Somchai', locale: 'en' }
+  const somchai = { guestName: 'Somchai', locale: 'en', elder: false }
 
   it.each([
     ['no guests', []],
@@ -64,7 +64,9 @@ describe('parseInviteBatchRequest', () => {
     ['a name that is not text', [somchai, { guestName: 42, locale: 'en' }]],
     ['a language the site no longer offers', [somchai, { guestName: 'Khun Noy', locale: 'jp' }]],
     ['an inherited object key as the language', [somchai, { guestName: 'Khun Noy', locale: 'constructor' }]],
-    ['a guest without a language', [somchai, { guestName: 'Khun Noy' }]],
+    ['a guest without a language', [somchai, { guestName: 'Khun Noy', elder: false }]],
+    ['a guest without an elder choice', [somchai, { guestName: 'Khun Noy', locale: 'en' }]],
+    ['an elder choice that is not true or false', [somchai, { guestName: 'Khun Noy', locale: 'en', elder: 'yes' }]],
     ['a bare name instead of a guest', [somchai, 'Khun Noy']],
     ['guests that are not a list', somchai],
     ['missing guests', undefined],
@@ -86,7 +88,7 @@ describe('parseInviteBatchRequest', () => {
 
 describe('parseSaveLinksRequest', () => {
   it('accepts a password and links with trimmed names and their languages', () => {
-    const laoLink = { guestName: 'Khun Noy', locale: 'lo', url: 'https://example.com/?invite=def' }
+    const laoLink = { guestName: 'Khun Noy', locale: 'lo', elder: true, url: 'https://example.com/?invite=def' }
     expect(parseSaveLinksRequest({ password: 'pw', links: [{ ...LINK, guestName: ' Somchai Jaidee ' }, laoLink] })).toEqual({
       password: 'pw',
       links: [LINK, laoLink],
@@ -104,7 +106,8 @@ describe('parseSaveLinksRequest', () => {
     ['a link without a URL', [LINK, { guestName: 'Somchai' }]],
     ['a link with a blank name', [{ ...LINK, guestName: ' ' }]],
     ['a link in a language the site no longer offers', [LINK, { ...LINK, locale: 'jp' }]],
-    ['a link without a language', [{ guestName: LINK.guestName, url: LINK.url }]],
+    ['a link without a language', [{ guestName: LINK.guestName, elder: false, url: LINK.url }]],
+    ['a link without an elder choice', [{ guestName: LINK.guestName, locale: 'en', url: LINK.url }]],
     ['a URL longer than 2000 characters', [{ ...LINK, url: `https://example.com/?invite=${'a'.repeat(2000)}` }]],
     ['a link that is not an object', ['https://example.com/?invite=abc']],
     ['links that are not a list', LINK],
@@ -119,10 +122,10 @@ describe('parseSaveLinksRequest', () => {
 })
 
 describe('isGenuineInviteLink', () => {
-  const somchai: Guest = { guestName: 'Somchai', locale: 'en' }
+  const somchai: Guest = { guestName: 'Somchai', locale: 'en', elder: false }
 
   it('accepts a link this server signed for that guest and language', async () => {
-    const guest: Guest = { guestName: 'คุณสมหญิง ใจดี', locale: 'lo' }
+    const guest: Guest = { guestName: 'คุณสมหญิง ใจดี', locale: 'lo', elder: true }
     expect(await isGenuineInviteLink({ ...guest, url: await inviteUrl(guest) }, secret)).toBe(true)
   })
 
@@ -136,8 +139,14 @@ describe('isGenuineInviteLink', () => {
   })
 
   it('rejects a link made for the same guest in another language', async () => {
-    const url = await inviteUrl({ guestName: 'Somchai', locale: 'th' })
+    const url = await inviteUrl({ guestName: 'Somchai', locale: 'th', elder: false })
     expect(await isGenuineInviteLink({ ...somchai, url }, secret)).toBe(false)
+  })
+
+  it('rejects a link whose elder choice differs from the one claimed', async () => {
+    const elderUrl = await inviteUrl({ ...somchai, elder: true })
+    expect(await isGenuineInviteLink({ ...somchai, url: elderUrl }, secret)).toBe(false)
+    expect(await isGenuineInviteLink({ ...somchai, elder: true, url: await inviteUrl(somchai) }, secret)).toBe(false)
   })
 
   it('rejects a link from before links carried a language', async () => {
@@ -170,8 +179,8 @@ describe('sendInviteLinksToSheet', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
 
-  it('posts the links as invite links, with each language as an English word, and reports how many were saved', async () => {
-    const links = [LINK, { guestName: 'คุณสมหญิง', locale: 'lo', url: 'https://example.com/?invite=def' } as const]
+  it('posts the links as invite links, in words for people, and reports how many were saved', async () => {
+    const links = [LINK, { guestName: 'คุณสมหญิง', locale: 'lo', elder: true, url: 'https://example.com/?invite=def' } as const]
     const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({ ok: true, saved: 2 }))
 
     await expect(sendInviteLinksToSheet(links, SHEET, fetchImpl)).resolves.toEqual({ ok: true, saved: 2 })
@@ -182,8 +191,8 @@ describe('sendInviteLinksToSheet', () => {
       secret: 's3cret',
       type: 'invite-links',
       links: [
-        { guestName: 'Somchai Jaidee', language: 'English', url: 'https://example.com/?invite=abc' },
-        { guestName: 'คุณสมหญิง', language: 'Lao', url: 'https://example.com/?invite=def' },
+        { guestName: 'Somchai Jaidee', language: 'English', elderFriendly: 'No', url: 'https://example.com/?invite=abc' },
+        { guestName: 'คุณสมหญิง', language: 'Lao', elderFriendly: 'Yes', url: 'https://example.com/?invite=def' },
       ],
     })
   })

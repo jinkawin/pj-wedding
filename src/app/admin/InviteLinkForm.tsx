@@ -21,9 +21,9 @@ type Activity =
   | { kind: 'saved'; count: number; left: number }
   | { kind: 'save-failed'; reason: SaveFailure }
 
-type NameRow = { id: number; name: string; locale: Locale }
+type NameRow = { id: number; name: string; locale: Locale; elder: boolean }
 /** `id` grows in the order links were made; `batch` groups the links of one Generate press. */
-type SessionLink = { id: number; batch: number; guestName: string; locale: Locale; url: string; saved: boolean }
+type SessionLink = { id: number; batch: number; guestName: string; locale: Locale; elder: boolean; url: string; saved: boolean }
 type CopyFeedback = { id: number; copied: boolean }
 
 const COPY_FEEDBACK_MS = 2000
@@ -58,6 +58,8 @@ const PRIMARY_ACTION_CLASS =
 const ALERT_CLASS =
   'rounded-xl border border-[#B5453A]/30 bg-[#B5453A]/5 px-4 py-3 font-cormorant text-body text-[#8E2F25]'
 const STATUS_CLASS = 'font-cormorant text-lead text-ink'
+const TAG_CLASS =
+  'ml-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-cormorant text-xs font-semibold uppercase tracking-wider text-accent'
 
 const buildInviteUrl = (token: string) =>
   `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_URL ?? ''}/?invite=${encodeURIComponent(token)}`
@@ -66,7 +68,7 @@ const countLinks = (count: number) => `${count} ${count === 1 ? 'link' : 'links'
 
 export default function InviteLinkForm() {
   const [password, setPassword] = useState('')
-  const [rows, setRows] = useState<NameRow[]>([{ id: 0, name: '', locale: DEFAULT_LOCALE }])
+  const [rows, setRows] = useState<NameRow[]>([{ id: 0, name: '', locale: DEFAULT_LOCALE, elder: false }])
   const [activity, setActivity] = useState<Activity>({ kind: 'idle' })
   const [links, setLinks] = useState<SessionLink[]>([])
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback | null>(null)
@@ -87,11 +89,12 @@ export default function InviteLinkForm() {
     return () => clearTimeout(timer)
   }, [copyFeedback])
 
-  const newRow = (locale: Locale = DEFAULT_LOCALE): NameRow => ({ id: nextRowId.current++, name: '', locale })
+  const newRow = (locale: Locale = DEFAULT_LOCALE): NameRow => ({ id: nextRowId.current++, name: '', locale, elder: false })
 
   const focusRow = (id: number) => rowInputs.current.get(id)?.focus()
 
-  // Families are often typed one after another, so a new row starts in the language of the row above.
+  // Families are often typed one after another, so a new row starts in the language of the row above. Not in its
+  // elder-friendly choice: a family's grandparents and grandchildren share a language, not a reading size.
   const addRow = () => {
     const row = newRow(rows[rows.length - 1].locale)
     flushSync(() => setRows((current) => [...current, row]))
@@ -112,7 +115,7 @@ export default function InviteLinkForm() {
     event.preventDefault()
     if (isBusy) return
     const guests = rows
-      .map((row) => ({ guestName: row.name.trim(), locale: row.locale }))
+      .map((row) => ({ guestName: row.name.trim(), locale: row.locale, elder: row.elder }))
       .filter((guest) => guest.guestName.length > 0)
     if (guests.length === 0) {
       setActivity({ kind: 'generate-failed', reason: 'invalid' })
@@ -136,6 +139,7 @@ export default function InviteLinkForm() {
             batch: current.length,
             guestName: invite.guestName,
             locale: invite.locale,
+            elder: invite.elder,
             url: buildInviteUrl(invite.token),
             saved: false,
           })),
@@ -160,7 +164,7 @@ export default function InviteLinkForm() {
     try {
       const result = await saveInviteLinks({
         password,
-        links: toSave.map(({ guestName, locale, url }) => ({ guestName, locale, url })),
+        links: toSave.map(({ guestName, locale, elder, url }) => ({ guestName, locale, elder, url })),
       })
       if (!result.ok) {
         setActivity({ kind: 'save-failed', reason: result.reason })
@@ -195,11 +199,8 @@ export default function InviteLinkForm() {
       <p className="font-cormorant text-body font-semibold text-ink">
         <span>{link.guestName}</span>
         <span className="ml-2 font-cormorant text-sm font-normal text-ink-soft">{ENGLISH_LANGUAGE_NAMES[link.locale]}</span>
-        {link.saved && (
-          <span className="ml-2 inline-block rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-cormorant text-xs font-semibold uppercase tracking-wider text-accent">
-            Saved
-          </span>
-        )}
+        {link.elder && <span className={TAG_CLASS}>Elder-friendly</span>}
+        {link.saved && <span className={TAG_CLASS}>Saved</span>}
       </p>
       <p className="select-all break-all font-cormorant text-sm text-ink-soft">{link.url}</p>
       <div className="flex flex-wrap gap-3">
@@ -223,7 +224,8 @@ export default function InviteLinkForm() {
       </h2>
       <p className="mt-1 font-cormorant text-body text-ink-soft">
         Type each guest&apos;s name on its own row and pick their language to get their personal links. When a
-        guest opens theirs, the invitation card greets them by name in that language.
+        guest opens theirs, the invitation card greets them by name in that language. Tick Elder-friendly for guests
+        who need larger, plainer text; the whole site then opens that way for them.
       </p>
 
       <form onSubmit={handleGenerate} className="mt-6 space-y-5">
@@ -277,6 +279,16 @@ export default function InviteLinkForm() {
                     </option>
                   ))}
                 </select>
+                <label className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 font-cormorant text-body text-ink sm:px-1">
+                  <input
+                    type="checkbox"
+                    aria-label={`Elder-friendly for guest ${index + 1}`}
+                    checked={row.elder}
+                    onChange={(event) => updateRow(row.id, { elder: event.target.checked })}
+                    className="h-5 w-5 shrink-0 cursor-pointer accent-accent"
+                  />
+                  Elder-friendly
+                </label>
               </div>
               {rows.length > 1 && (
                 <button

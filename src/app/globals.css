@@ -24,6 +24,42 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Elder-friendly mode, for guests whose invite link asks for it (docs/guest-invite-links). Everything sized in rem
+     grows by a quarter, text uses the plainer Google Sans instead of the thin serif, nothing is drawn light, and pale
+     text turns dark enough to read. The couple's script names (Great Vibes) stay as they are. */
+  html[data-elder] {
+    font-size: 125%;
+    --font-cormorant: var(--font-google-sans);
+  }
+  html[data-elder] * {
+    letter-spacing: normal !important;
+  }
+  /* Five tabs must still fit a 375px phone, so their labels grow less than the rest. */
+  html[data-elder] .bottom-tab {
+    font-size: 0.875rem;
+  }
+  html[data-elder]:lang(th) .bottom-tab,
+  html[data-elder]:lang(lo) .bottom-tab {
+    font-size: 0.8rem;
+  }
+  /* The two RSVP answers stack, so each has a whole line and a wide button. */
+  html[data-elder] .attendance-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-elder] .font-light {
+    font-weight: 400;
+  }
+  html[data-elder] .text-\[\#A89070\],
+  html[data-elder] .text-\[\#8C7662\],
+  html[data-elder] .text-\[\#8C6D58\],
+  html[data-elder] .text-\[\#75685B\],
+  html[data-elder] .text-\[\#5C4033\]\/60,
+  html[data-elder] .text-\[\#5C4033\]\/70,
+  html[data-elder] .text-\[\#5C4033\]\/80,
+  html[data-elder] .text-\[\#3B2A22\]\/70 {
+    color: #5c4033;
+  }
+
   /* The site's letter-spaced headings suit Latin capitals only. In Hindi and Nepali spacing breaks the line that joins
      Devanagari letters; in Thai and Lao it pulls apart letters that read as one word. !important beats inline styles. */
   :lang(hi) *,

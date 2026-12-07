@@ -26,11 +26,13 @@ still save, but without the number of children.
 The admin page (`/admin`) can save the guest invite links it makes to the same
 sheet. The script adds them to a tab named `Invite links`, one row per link:
 
-| Saved at | Guest name | Language | Link |
-|---|---|---|---|
+| Saved at | Guest name | Language | Link | Elder friendly |
+|---|---|---|---|---|
 
 **Language** is the language the link opens in, as a word such as `Thai` or
-`Lao`, the same words as the RSVP **Language** column.
+`Lao`, the same words as the RSVP **Language** column. **Elder friendly** is
+`Yes` for links that open the site in larger, plainer text, and `No` for the
+rest.
 
 The script creates the tab on the first save. It uses the same script URL and
 secret as the RSVPs, so there is nothing new to set up on the website.
@@ -40,6 +42,10 @@ If the sheet was set up before invite links existed, paste the new
 **Save to Google Sheet**. The old script does not know about invite links: it
 adds one empty row to the `RSVP` tab, and the admin page says the script is out
 of date. Delete that empty row if it appears.
+
+A script from before the **Elder friendly** column still saves the links, but
+leaves that column out. Deploy the new `Code.gs` to get it; the column is added
+at the end, so links saved earlier stay under the right headers.
 
 ## Set up (about 5 minutes)
 

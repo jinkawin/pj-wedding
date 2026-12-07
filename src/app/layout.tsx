@@ -4,6 +4,7 @@ import Navbar from '@/components/navigation/Navbar'
 import BottomNav from '@/components/navigation/BottomNav'
 import { I18nProvider } from '@/locale/I18nContext'
 import { readHiddenPages } from '@/components/navigation/navItems'
+import { readInviteCookie } from '@/libs/inviteCookie'
 import { palette } from '@/configs/palette'
 import './globals.css'
 
@@ -39,15 +40,21 @@ export const viewport: Viewport = {
   themeColor: palette.paper,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   const hiddenPages = readHiddenPages(process.env)
+  // Rendered on the server, so an elder guest never sees the small-text site first (globals.css draws the mode).
+  const invite = await readInviteCookie()
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${greatVibes.variable} ${googleSans.variable}`}>
+    <html
+      lang="en"
+      data-elder={invite?.elder ? '' : undefined}
+      className={`${cormorant.variable} ${greatVibes.variable} ${googleSans.variable}`}
+    >
       <body>
         <I18nProvider>
           <Navbar hiddenPages={hiddenPages} />

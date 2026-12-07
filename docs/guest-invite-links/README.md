@@ -38,10 +38,17 @@ show.
    for each next guest, up to 50 at once; a new row starts in the language of
    the row above, which suits a family typed together. **Remove** takes a row
    away; empty rows are skipped.
+
+   Tick **Elder-friendly** for a guest who needs it, such as a grandparent.
+   Their link opens the whole site in larger, plainer text: everything grows
+   by a quarter, the thin serif becomes Google Sans, pale text turns dark, and
+   the RSVP answers stack into wide buttons. The couple's names keep their
+   script. A new row starts unticked.
 3. Press **Generate links**. Each guest gets their own link.
 4. Press **Copy** and paste a link into your message to that guest, or press
    **Open** to see what they will see.
-5. Press **Save to Google Sheet** to keep the names, languages and links in the
+5. Press **Save to Google Sheet** to keep the names, languages, elder-friendly
+   choices and links in the
    `Invite links` tab of the RSVP sheet. Each link shows **Saved** once it is
    there, and the button saves only links that are not saved yet. This needs
    the RSVP sheet set up and its script up to date
@@ -56,7 +63,9 @@ links themselves keep working. Save them to the sheet first if you want a copy.
 - Links do not expire. The browser forgets the guest a month after the
   wedding (10 August 2027).
 - Opening a different guest's link on the same phone replaces the remembered
-  name with the new one. A broken link changes nothing.
+  name with the new one, and its elder-friendly choice with the new link's.
+  A broken link changes nothing.
+- Links made before the elder-friendly choice existed open the site as usual.
 - Links made before links carried a language open in English, even for a
   guest who picked another language on an earlier visit. The name still shows.
 - Changing `INVITE_TOKEN_SECRET` makes every link sent so far stop showing the

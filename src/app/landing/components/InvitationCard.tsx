@@ -41,8 +41,8 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
         {String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-cormorant uppercase"
-        style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: '#A89070' }}
+        className="font-cormorant uppercase text-[#A89070]"
+        style={{ fontSize: '0.6rem', letterSpacing: '0.15em' }}
       >
         {label}
       </span>
@@ -107,9 +107,8 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
 
         {/* Together line */}
         <p
-          className="font-cormorant italic"
+          className="font-cormorant italic text-[#A89070]"
           style={{
-            color: '#A89070',
             fontSize: '0.68rem',
             lineHeight: 1.2,
             letterSpacing: '0.25em',
@@ -177,11 +176,11 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
             className="font-cormorant font-semibold italic"
             style={{ color: '#5C4033', fontSize: '1.02rem' }}
           >
-            Bangkok, Thailand
+            {weddingConfig.location.venueName}
           </p>
           <p
-            className="font-cormorant uppercase"
-            style={{ color: '#A89070', fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
+            className="font-cormorant uppercase text-[#A89070]"
+            style={{ fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
           >
             {t('invitation.formalAttire')}
           </p>
@@ -223,9 +222,8 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
 
         {/* Footer */}
         <p
-          className="font-cormorant italic"
+          className="font-cormorant italic text-[#A89070]"
           style={{
-            color: '#A89070',
             fontSize: '0.72rem',
             animation: delay(1220),
           }}
