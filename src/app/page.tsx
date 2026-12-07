@@ -1,4 +1,5 @@
 import EnvelopeScene from '@/app/landing/components/EnvelopeScene'
+import { readInviteCookie } from '@/libs/inviteCookie'
 import { readInvite, readInviteSecret } from '@/libs/inviteToken'
 import { DEFAULT_LOCALE } from '@/locale/locales'
 
@@ -6,13 +7,15 @@ type HomeProps = { searchParams: Promise<Record<string, string | string[] | unde
 
 export default async function Home({ searchParams }: HomeProps) {
   const { invite: token } = await searchParams
-  const invite = await readInvite(typeof token === 'string' ? token : undefined, readInviteSecret())
+  const linkInvite = await readInvite(typeof token === 'string' ? token : undefined, readInviteSecret())
 
-  // A link made before links carried a language shows English, whatever the guest picked on an earlier visit.
-  return (
-    <EnvelopeScene
-      guestName={invite?.guestName ?? null}
-      inviteLocale={invite ? (invite.locale ?? DEFAULT_LOCALE) : null}
-    />
-  )
+  if (linkInvite) {
+    // A link made before links carried a language shows English, whatever the guest picked on an earlier visit.
+    return <EnvelopeScene guestName={linkInvite.guestName} inviteLocale={linkInvite.locale ?? DEFAULT_LOCALE} />
+  }
+
+  // A returning guest on the plain address is greeted from the invite this browser kept, in the language they use now.
+  const keptInvite = await readInviteCookie()
+
+  return <EnvelopeScene guestName={keptInvite?.guestName ?? null} inviteLocale={null} />
 }

@@ -3,9 +3,15 @@
 Each guest can get their own link to the invitation. When they open it, the
 card that rises from the envelope starts with "Dear <their name>", in the
 language picked for them on the admin page. The rest of the site stays in that
-language, and the guest can still switch with the language menu. Without a
-link, or with a broken one, the site looks exactly as it always has: in the
-language the guest picked on an earlier visit, or English.
+language, and the guest can still switch with the language menu. The overview
+page greets them too, every time they come back to it. Without a link, or with
+a broken one, the site looks exactly as it always has: in the language the
+guest picked on an earlier visit, or English.
+
+The browser remembers the guest after the first visit through their link, so
+the overview page, and the card when they later open the plain site address,
+still say "Dear <their name>". Visits without the link keep the language the
+guest uses now.
 
 The name and the language travel inside the link, signed with a secret that
 only the server knows, so nobody can change either in a link and still have it
@@ -47,11 +53,15 @@ links themselves keep working. Save them to the sheet first if you want a copy.
 
 ## Good to know
 
-- Links do not expire.
+- Links do not expire. The browser forgets the guest a month after the
+  wedding (10 August 2027).
+- Opening a different guest's link on the same phone replaces the remembered
+  name with the new one. A broken link changes nothing.
 - Links made before links carried a language open in English, even for a
   guest who picked another language on an earlier visit. The name still shows.
 - Changing `INVITE_TOKEN_SECRET` makes every link sent so far stop showing the
-  name. Those guests still see the normal invitation.
+  name, and browsers stop greeting guests they remembered. Those guests still
+  see the normal invitation.
 - Names can be up to 100 characters. Anyone who has the link can read the name
   inside it, so put only the name there.
 - `/admin` is hidden from search engines, but its safety is the password. Keep

@@ -205,6 +205,81 @@ test.describe('guest invite links', () => {
     expect(errors).toEqual([])
   })
 
+  test('the overview greets the guest after Enter Website, and again on coming back from another page', async ({
+    page,
+    errors,
+  }) => {
+    await page.goto(inviteUrl(await signForTest('Khun Somchai Jaidee')))
+    await openEnvelope(page)
+    await page.getByRole('button', { name: en.invitation.enterWebsite }).click()
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByText('Dear Khun Somchai Jaidee', { exact: true })).toBeVisible()
+
+    await page.getByRole('link', { name: en.overview.registerNow }).click()
+    await expect(page).toHaveURL(/\/register$/)
+    // Enter, not a click: on phones the dev server's badge sits over the Home tab.
+    await page.getByRole('link', { name: en.nav.home }).filter({ visible: true }).press('Enter')
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByText('Dear Khun Somchai Jaidee', { exact: true })).toBeVisible()
+
+    await page.goto('/location')
+    await page.goBack()
+    await expect(page.getByText('Dear Khun Somchai Jaidee', { exact: true })).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('without an invite the overview greets nobody', async ({ page, errors }) => {
+    await page.goto('/overview')
+    await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+    await expect(page.getByText(/^Dear /)).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+
+  test('a returning guest on the plain address is greeted on the card, in the language they use now', async ({
+    page,
+    errors,
+  }) => {
+    await page.goto(inviteUrl(await signForTest('Khun Noy', 'lo')))
+    await expect(page.locator('html')).toHaveAttribute('lang', 'lo')
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, 'th'])
+
+    await page.goto('/')
+    await openEnvelope(page, th)
+    await expect(page.getByText(dear(th, 'Khun Noy'), { exact: true })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'th')
+    expect(errors).toEqual([])
+  })
+
+  test('a newer invite link replaces the guest kept from an earlier one', async ({ page, errors }) => {
+    await page.goto(inviteUrl(await signForTest('Khun Malee')))
+    await page.goto(inviteUrl(await signForTest('Khun Napat')))
+    await page.goto('/overview')
+    await expect(page.getByText('Dear Khun Napat', { exact: true })).toBeVisible()
+    await expect(page.getByText(/Malee/)).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+
+  test('a broken invite link keeps the guest already kept', async ({ page, errors }) => {
+    await page.goto(inviteUrl(await signForTest('Khun Malee')))
+    await page.goto(`${inviteUrl(await signForTest('Mallory'))}x`)
+    await page.goto('/overview')
+    await expect(page.getByText('Dear Khun Malee', { exact: true })).toBeVisible()
+    await expect(page.getByText(/Mallory/)).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+
+  test('an invite cookie forged by hand greets nobody', async ({ page, context, errors }) => {
+    const [header, , signature] = (await signForTest('Khun Somchai')).split('.')
+    const forgedPayload = Buffer.from(JSON.stringify({ name: 'Mallory', lang: 'en', iat: 1 })).toString('base64url')
+    await context.addCookies([
+      { name: 'pj_wedding_invite', value: [header, forgedPayload, signature].join('.'), url: 'http://localhost:3000' },
+    ])
+    await page.goto('/overview')
+    await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+    await expect(page.getByText(/Dear|Mallory|Somchai/)).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+
   const SMALL_PHONES = [
     { width: 375, height: 667 },
     { width: 360, height: 640 },

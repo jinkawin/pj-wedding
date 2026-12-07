@@ -7,7 +7,12 @@ import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecor
 import { useTranslation } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
 
-export default function OverviewPage() {
+type OverviewViewProps = {
+  /** The guest whose invite this browser kept, or null. */
+  guestName: string | null
+}
+
+export default function OverviewView({ guestName }: OverviewViewProps) {
   const { t } = useTranslation()
 
   return (
@@ -22,6 +27,12 @@ export default function OverviewPage() {
       <FloatingPetals count={6} />
 
       <div className="max-w-2xl w-full text-center space-y-6 z-20 relative">
+        {/* Phones pad the greeting so it sits between the top corner flowers instead of over them. */}
+        {guestName && (
+          <p className="px-16 sm:px-0 font-cormorant font-semibold italic text-xl text-[#5C4033] break-words">
+            {t('invitation.dear', { name: guestName })}
+          </p>
+        )}
         <p className="font-cormorant italic tracking-[0.25em] uppercase text-[#A89070] text-sm">
           {t('overview.subtitle')}
         </p>
