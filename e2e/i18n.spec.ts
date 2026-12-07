@@ -38,10 +38,10 @@ test.describe('i18n', () => {
 
       const expected = navLabel(code, 'map')
       const mainNav = page.getByRole('navigation', { name: 'Main' })
-      await expect(mainNav.getByRole('link', { name: expected })).toBeVisible()
+      await expect(mainNav.getByRole('link', { name: expected, exact: true })).toBeVisible()
 
       await page.reload()
-      await expect(mainNav.getByRole('link', { name: expected })).toBeVisible()
+      await expect(mainNav.getByRole('link', { name: expected, exact: true })).toBeVisible()
     })
   }
 
