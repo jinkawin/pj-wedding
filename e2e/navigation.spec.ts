@@ -28,8 +28,8 @@ test.describe('navigation', () => {
     test.skip(isMobile, 'desktop nav is hidden below lg')
     await page.goto('/location')
     const nav = page.getByRole('banner').getByRole('navigation', { name: 'Main' })
-    await expect(nav.getByRole('link', { name: en.nav.map })).toHaveClass(/font-semibold/)
-    await expect(nav.getByRole('link', { name: en.nav.map })).toHaveAttribute('aria-current', 'page')
+    await expect(nav.getByRole('link', { name: en.nav.map, exact: true })).toHaveClass(/font-semibold/)
+    await expect(nav.getByRole('link', { name: en.nav.map, exact: true })).toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: en.nav.home })).not.toHaveClass(/font-semibold/)
   })
 
