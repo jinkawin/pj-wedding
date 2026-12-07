@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    /* Apple's fonts for the scripts our Latin fonts lack: Thai, Devanagari (Hindi, Nepali) and Lao.
-       Every Mac, iPhone and iPad has them, but their licences do not allow serving them, so other systems
-       use their own fonts. Listed after each Latin font, each one draws only its own script. */
-    --font-local-scripts: 'Sukhumvit Set', 'Kohinoor Devanagari', 'Lao Sangam MN';
+    /* Fonts for the scripts our Latin fonts lack. Listed after each Latin font, each one draws only its own script.
+       Thai: Google Sans (Text at body sizes), served by next/font, so every device gets it.
+       Devanagari (Hindi, Nepali) and Lao: Apple's system fonts, which other systems replace with their own. */
+    --font-local-scripts: var(--font-google-sans), 'Kohinoor Devanagari', 'Lao Sangam MN';
   }
 
   html,

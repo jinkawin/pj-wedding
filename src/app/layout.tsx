@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Great_Vibes, Lato } from 'next/font/google'
+import { Cormorant_Garamond, Google_Sans, Great_Vibes, Lato } from 'next/font/google'
 import Navbar from '@/components/navigation/Navbar'
 import BottomNav from '@/components/navigation/BottomNav'
 import { I18nProvider } from '@/locale/I18nContext'
@@ -17,6 +17,16 @@ const cormorant = Cormorant_Garamond({
 })
 const greatVibes = Great_Vibes({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-vibes' })
 const lato = Lato({ weight: ['300', '400'], subsets: ['latin'], display: 'swap', variable: '--font-lato' })
+// Thai letters only. The opsz axis picks the Google Sans Text design at body sizes. Not preloaded: the Thai file's
+// unicode-range means only pages showing Thai download it.
+const googleSansThai = Google_Sans({
+  weight: 'variable',
+  axes: ['opsz'],
+  subsets: ['thai'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-google-sans',
+})
 
 export const metadata: Metadata = {
   title: 'Parima & Jinkawin  — Wedding Invitation',
@@ -38,7 +48,7 @@ export default function RootLayout({
   const hiddenPages = readHiddenPages(process.env)
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${greatVibes.variable} ${lato.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${greatVibes.variable} ${lato.variable} ${googleSansThai.variable}`}>
       <body>
         <I18nProvider>
           <Navbar hiddenPages={hiddenPages} />
