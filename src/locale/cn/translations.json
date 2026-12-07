@@ -35,7 +35,7 @@
         "description": "欢迎来到我们的婚礼概览。在这里您可以了解婚礼日程、地点及出席回复等详细信息。",
         "backToInvitation": "← 返回请柬",
         "registerNow": "出席回复 & 提交登记",
-        "noAlcohol": "温馨提示：本次婚礼不提供含酒精饮品。"
+        "noAlcohol": "温馨提示：本次婚礼不提供含酒精饮品。如有需要，欢迎自带。"
     },
     "location": {
         "category": "婚礼地点与交通",
