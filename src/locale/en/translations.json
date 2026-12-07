@@ -53,46 +53,98 @@
       "groom": "Meet Jinkawin (Groom)",
       "story": "Our Story & Q&A"
     },
+    "profile": {
+      "familyTitle": "Family",
+      "bornTitle": "Born",
+      "educationTitle": "Education",
+      "workTitle": "Work",
+      "hobbiesTitle": "Favourite Pastime",
+      "mottoTitle": "Life Motto"
+    },
     "bride": {
       "role": "The Bride",
       "name": "Parima S. (Priw)",
-      "traits": "Warm-hearted • Creative • Coffee Enthusiast",
-      "parentsTitle": "Parents & Family",
-      "parentsText": "Daughter of Somchai & Wanida S., raised in Bangkok with a love for arts and family gatherings.",
-      "hobbiesTitle": "Hobbies & Passions",
-      "hobbiesText": "Baking sourdough, botanical watercolor painting, and discovering hidden café gems across Thailand.",
-      "quoteTitle": "How Jinkawin Describes Her",
-      "quoteText": "“Parima brings warmth and laughter to every room she enters. Her kindness and endless thoughtfulness make me want to be a better person every day.”"
+      "traits": "ISTJ • Program Manager • Bookworm",
+      "family": "Elder daughter of two children\nFather: Mr. Itsara (Ra) S.\nMother: Mrs. Siriporn (Nid) S.",
+      "born": "28 July 1990, Bangkok",
+      "education": "B.Sc. in Computer Science, Faculty of Science, Kasetsart University (Second-Class Honours)",
+      "work": "Program Manager at TrueMoney",
+      "hobbies": "Reading books #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
+      "motto": "“Set your own future by yourself”"
     },
     "groom": {
       "role": "The Groom",
       "name": "Jinkawin P. (Win)",
-      "traits": "Thoughtful • Tech Enthusiast • Photographer",
-      "parentsTitle": "Parents & Family",
-      "parentsText": "Son of Prasert & Chintana P., known for his helpful nature and love for technology.",
-      "hobbiesTitle": "Hobbies & Passions",
-      "hobbiesText": "Landscape photography, mechanical keyboards, hiking mountain trails, and brewing espresso.",
-      "quoteTitle": "How Parima Describes Him",
-      "quoteText": "“Jinkawin is my steady anchor. He is patient, incredibly funny when you get to know him, and always knows how to brighten my day.”"
+      "traits": "INTJ • Tech Lead • Fitness Lover",
+      "family": "Elder son of two children\nFather: Mr. Thanatpong (Tong) P.\nMother: Mrs. Kanchisa (Oy) P.",
+      "born": "21 November 1993, Bangkok",
+      "education": "B.Sc. in Computer Science, Faculty of ICT, Mahidol University\nM.Sc. in Computer Science, University of Glasgow, Scotland, UK (Second-Class Honours)",
+      "work": "Tech Lead at KBTG (Kasikorn Business-Technology Group)",
+      "hobbies": "Working out",
+      "motto": "“ช่างแม่x”"
     },
     "story": {
       "category": "Our Journey",
-      "title": "How We Met & Fun Q&A",
-      "firstMetTitle": "First Met",
-      "firstMetText": "At a cozy café in Ari, Bangkok in 2021 over cold brew coffee.",
-      "proposalTitle": "The Proposal",
-      "proposalText": "During a sunset walk along the Chiang Mai mountain view in late 2024.",
-      "sharedDreamTitle": "Shared Dream",
-      "sharedDreamText": "Building a home filled with art, travel memories, and family warmth.",
-      "triviaTitle": "Fun Facts for Friends & Relatives",
-      "q1": "Q: Who made the first move?",
-      "a1": "Jinkawin! He asked Parima if she wanted to explore a photography exhibition together.",
-      "q2": "Q: Who is the better cook?",
-      "a2": "Parima masters all desserts & pastries, while Jinkawin handles savory weekend pastas!",
-      "q3": "Q: Favorite trip together?",
-      "a3": "Exploring the historic streets of Kyoto during autumn foliage season.",
-      "q4": "Q: Favorite shared ritual?",
-      "a4": "Making hand-poured pour-over coffee together every Sunday morning."
+      "title": "Getting to Know Us: Q&A",
+      "brideLabel": "Priw",
+      "groomLabel": "Win",
+      "qa": {
+        "firstMet": {
+          "question": "Where did you first meet, and how did you feel?",
+          "bride": "REDLAB. “Write better code, will you? All you ever make is bugs!”",
+          "groom": "Who is this PM? Why does she keep chasing work? So much fuss. She threatens people with a box cutter, kicks them, then asks when it will be done."
+        },
+        "gotCloser": {
+          "question": "How did your relationship grow?",
+          "bride": "Hiking, trekking into the forest, white-water rafting, getting dragged off to work out, and never-ending pick-ups and drop-offs (Uber).",
+          "groom": "Teasing her, getting on her nerves, and snapping unflattering candid photos."
+        },
+        "animal": {
+          "question": "If your partner were an animal, what would they be and why?",
+          "bride": "A bull: brawny and muscular, and ready to charge at a red cloth whenever a screw comes loose.",
+          "groom": "Godzilla, ready to breathe fire at any moment."
+        },
+        "theOne": {
+          "question": "When did you know this was the person you would marry?",
+          "bride": "-",
+          "groom": "-"
+        },
+        "future": {
+          "question": "What do you want to do together in the future?",
+          "bride": "Travel around the world",
+          "groom": "Climb every famous mountain"
+        },
+        "fear": {
+          "question": "Which animal scares you the most?",
+          "bride": "Wasps / geckos",
+          "groom": "Spiders"
+        },
+        "island": {
+          "question": "Stranded on an island with just one item: what would your partner take?",
+          "bride": "Dumbbells",
+          "groom": "A huge pile of books"
+        },
+        "otherJob": {
+          "question": "If not their current job, what would your partner be doing?",
+          "bride": "Personal trainer",
+          "groom": "Librarian"
+        },
+        "tools": {
+          "question": "Main tools for planning this wedding",
+          "bride": "Google Sheets / Photos / Calendar / Drive",
+          "groom": "Claude Code, GitHub, GitKraken, Google API"
+        },
+        "outfit": {
+          "question": "What do you want your partner to wear on the day?",
+          "bride": "A bridal gown",
+          "groom": "An inflatable dinosaur costume"
+        },
+        "message": {
+          "question": "A short message to the guests reading this",
+          "bride": "Thank you for the friendship, in every chapter of life, that brought us all together.",
+          "groom": "Well done for reading this far, because I probably would not have."
+        }
+      }
     },
     "backToOverview": "← Back to Overview"
   },

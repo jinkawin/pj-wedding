@@ -53,46 +53,98 @@
             "groom": "Mengenal Jinkawin (Mempelai Pria)",
             "story": "Kisah Kami & Tanya Jawab"
         },
+        "profile": {
+            "familyTitle": "Keluarga",
+            "bornTitle": "Lahir",
+            "educationTitle": "Pendidikan",
+            "workTitle": "Pekerjaan",
+            "hobbiesTitle": "Kegemaran",
+            "mottoTitle": "Moto Hidup"
+        },
         "bride": {
             "role": "Mempelai Wanita",
             "name": "Parima S. (Priw)",
-            "traits": "Hangat • Kreatif • Pencinta Kopi",
-            "parentsTitle": "Orang Tua & Keluarga",
-            "parentsText": "Putri dari Bapak Somchai & Ibu Wanida S., dibesarkan di Bangkok dengan kecintaan pada seni dan kebersamaan keluarga.",
-            "hobbiesTitle": "Hobi & Kegemaran",
-            "hobbiesText": "Membuat roti sourdough, melukis cat air bertema tumbuhan, dan berburu kafe tersembunyi di seluruh Thailand.",
-            "quoteTitle": "Parima di Mata Jinkawin",
-            "quoteText": "“Parima selalu membawa kehangatan dan tawa ke mana pun ia pergi. Kebaikan dan perhatiannya yang tak ada habisnya membuat saya ingin menjadi pribadi yang lebih baik setiap hari.”"
+            "traits": "ISTJ • Program Manager • Kutu Buku",
+            "family": "Putri sulung dari dua bersaudara\nAyah: Bapak Itsara (Ra) S.\nIbu: Ibu Siriporn (Nid) S.",
+            "born": "28 Juli 1990, Bangkok",
+            "education": "Sarjana Ilmu Komputer, Fakultas Sains, Universitas Kasetsart (predikat Second-Class Honours)",
+            "work": "Program Manager di TrueMoney",
+            "hobbies": "Membaca buku #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
+            "motto": "“Set your own future by yourself”"
         },
         "groom": {
             "role": "Mempelai Pria",
             "name": "Jinkawin P. (Win)",
-            "traits": "Penuh Perhatian • Pencinta Teknologi • Fotografer",
-            "parentsTitle": "Orang Tua & Keluarga",
-            "parentsText": "Putra dari Bapak Prasert & Ibu Chintana P., dikenal suka menolong dan gemar teknologi.",
-            "hobbiesTitle": "Hobi & Kegemaran",
-            "hobbiesText": "Fotografi lanskap, keyboard mekanik, mendaki jalur pegunungan, dan meracik espreso.",
-            "quoteTitle": "Jinkawin di Mata Parima",
-            "quoteText": "“Jinkawin adalah sandaran saya yang kokoh. Ia sabar, ternyata sangat lucu kalau sudah kenal dekat, dan selalu tahu cara membuat hari saya lebih cerah.”"
+            "traits": "INTJ • Tech Lead • Pencinta Olahraga",
+            "family": "Putra sulung dari dua bersaudara\nAyah: Bapak Thanatpong (Tong) P.\nIbu: Ibu Kanchisa (Oy) P.",
+            "born": "21 November 1993, Bangkok",
+            "education": "Sarjana Ilmu Komputer, Fakultas ICT, Universitas Mahidol\nMagister Ilmu Komputer, University of Glasgow, Skotlandia, Inggris (predikat Second-Class Honours)",
+            "work": "Tech Lead di KBTG (Kasikorn Business-Technology Group)",
+            "hobbies": "Berolahraga",
+            "motto": "“ช่างแม่x”"
         },
         "story": {
             "category": "Perjalanan Kami",
-            "title": "Awal Pertemuan & Tanya Jawab Seru",
-            "firstMetTitle": "Pertama Bertemu",
-            "firstMetText": "Di sebuah kafe yang nyaman di kawasan Ari, Bangkok, pada tahun 2021, sambil menikmati kopi cold brew.",
-            "proposalTitle": "Lamaran",
-            "proposalText": "Saat berjalan-jalan menikmati matahari terbenam berlatar pegunungan Chiang Mai, di penghujung tahun 2024.",
-            "sharedDreamTitle": "Impian Bersama",
-            "sharedDreamText": "Membangun rumah yang penuh seni, kenangan perjalanan, dan kehangatan keluarga.",
-            "triviaTitle": "Fakta Seru untuk Sahabat & Keluarga",
-            "q1": "T: Siapa yang lebih dulu mendekati?",
-            "a1": "Jinkawin! Ia mengajak Parima melihat pameran fotografi bersama.",
-            "q2": "T: Siapa yang lebih jago memasak?",
-            "a2": "Parima ahli membuat aneka kue dan pastri, sementara Jinkawin bertugas memasak pasta gurih di akhir pekan!",
-            "q3": "T: Perjalanan favorit bersama?",
-            "a3": "Menyusuri jalan-jalan bersejarah di Kyoto saat musim gugur, ketika daun-daun berganti warna.",
-            "q4": "T: Kebiasaan favorit bersama?",
-            "a4": "Menyeduh kopi pour-over bersama setiap Minggu pagi."
+            "title": "Tanya Jawab: Kenali Kami",
+            "brideLabel": "Priw",
+            "groomLabel": "Win",
+            "qa": {
+                "firstMet": {
+                    "question": "Di mana pertama kali bertemu, dan bagaimana perasaannya saat itu?",
+                    "bride": "REDLAB. “Tolong tulis kodenya yang benar! Bisanya bikin bug terus!”",
+                    "groom": "PM ini siapa sih? Kenapa suka mengejar-ngejar kerjaan, ribet banget. Suka bawa cutter untuk mengancam, menendang, lalu tanya kapan selesai."
+                },
+                "gotCloser": {
+                    "question": "Bagaimana hubungan kalian berkembang?",
+                    "bride": "Mendaki gunung, masuk hutan, arung jeram, diseret untuk olahraga, dan antar-jemput tanpa henti (Uber).",
+                    "groom": "Menjahili, bikin kesal, dan memotret foto candid yang konyol."
+                },
+                "animal": {
+                    "question": "Jika pasangan diibaratkan hewan, hewan apa dan mengapa?",
+                    "bride": "Banteng: kekar dan berotot, siap menyeruduk kain merah kalau sedang kumat.",
+                    "groom": "Godzilla, siap menyemburkan api kapan saja."
+                },
+                "theOne": {
+                    "question": "Kapan sadar bahwa dialah orang yang akan dinikahi?",
+                    "bride": "-",
+                    "groom": "-"
+                },
+                "future": {
+                    "question": "Ingin melakukan apa bersama di masa depan?",
+                    "bride": "Keliling dunia",
+                    "groom": "Mendaki semua gunung terkenal"
+                },
+                "fear": {
+                    "question": "Hewan yang paling ditakuti",
+                    "bride": "Tawon / tokek",
+                    "groom": "Laba-laba"
+                },
+                "island": {
+                    "question": "Jika terdampar di pulau dan hanya boleh membawa 1 barang, apa yang akan dibawa pasangan?",
+                    "bride": "Dumbel",
+                    "groom": "Banyak sekali buku"
+                },
+                "otherJob": {
+                    "question": "Jika tidak di pekerjaan sekarang, pasangan akan bekerja sebagai apa?",
+                    "bride": "Pelatih kebugaran",
+                    "groom": "Pustakawan"
+                },
+                "tools": {
+                    "question": "Alat utama untuk menyiapkan pernikahan ini",
+                    "bride": "Google Sheets / Photos / Calendar / Drive",
+                    "groom": "Claude Code, GitHub, GitKraken, Google API"
+                },
+                "outfit": {
+                    "question": "Ingin pasangan memakai baju apa di hari pernikahan?",
+                    "bride": "Gaun pengantin",
+                    "groom": "Kostum dinosaurus tiup"
+                },
+                "message": {
+                    "question": "Pesan singkat untuk tamu yang membaca",
+                    "bride": "Terima kasih atas persahabatan di setiap momen yang mempertemukan kita semua.",
+                    "groom": "Hebat sudah membaca sampai sini, karena saya sendiri mungkin tidak akan sampai."
+                }
+            }
         },
         "backToOverview": "← Kembali ke Informasi Pernikahan"
     },
