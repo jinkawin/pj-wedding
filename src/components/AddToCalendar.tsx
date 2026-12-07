@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
+import { getCalendarEventTimes } from '@/libs/calendarEvent'
 
 export default function AddToCalendar() {
   const { t } = useTranslation()
@@ -25,9 +26,9 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
   const description = 'Join us in celebrating the wedding of Parima & Jinkawin!'
   const location = `${weddingConfig.location.venueName}, Bangkok, Thailand`
 
-  // 2027-02-27 10:00:00 GMT+7 => 20270227T030000Z
-  const startTimeUtc = '20270227T030000Z'
-  const endTimeUtc = '20270227T070000Z' // 4 hours event
+  const { startUtc: startTimeUtc, endUtc: endTimeUtc, startIso, endIso } = getCalendarEventTimes(
+    new Date(weddingConfig.weddingDate),
+  )
 
   // Google Calendar URL
   const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
@@ -39,7 +40,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
   // Outlook Web URL
   const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(
     title,
-  )}&startdt=2027-02-27T10:00:00%2B07:00&enddt=2027-02-27T14:00:00%2B07:00&body=${encodeURIComponent(
+  )}&startdt=${encodeURIComponent(startIso)}&enddt=${encodeURIComponent(endIso)}&body=${encodeURIComponent(
     description,
   )}&location=${encodeURIComponent(location)}`
 
@@ -77,7 +78,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
     <div className="relative inline-block text-left" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#C4714A]/40 bg-white/80 hover:bg-[#FAF4EB] text-[#C4714A] font-lato text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C4714A]/50"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#C4714A]/40 bg-white/80 hover:bg-[#FAF4EB] text-[#C4714A] font-cormorant text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C4714A]/50"
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
@@ -110,7 +111,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
       </button>
 
       {isOpen && (
-        <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 rounded-md bg-white shadow-lg border border-[#E0D8C8] py-1 z-30 font-lato text-xs text-[#3B2A22] animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 rounded-md bg-white shadow-lg border border-[#E0D8C8] py-1 z-30 font-cormorant text-xs text-[#3B2A22] animate-in fade-in zoom-in-95 duration-150">
           <a
             href={googleUrl}
             target="_blank"

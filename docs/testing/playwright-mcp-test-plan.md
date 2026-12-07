@@ -59,9 +59,9 @@ Priority: P0 blocks release, P1 should pass, P2 nice to have.
 - Unknown route shows not-found.
 
 ### 4.3 i18n P0
-- Switch en, th, cn, jp. Heading text changes on overview and nav.
+- Switch en, th, cn, hi, ne, id, lo. Heading text changes on overview and nav.
 - Choice persists across reload and route change (`pj_wedding_locale`).
-- Key parity: every key in `en/translations.json` exists in th, cn, jp. Implement as a Vitest test, not Playwright.
+- Key parity: every key in `en/translations.json` exists in th, cn, hi, ne, id, lo. Implement as a Vitest test, not Playwright.
 - No raw key strings (pattern like `nav.overview`) visible on any page in any locale. Sweep all routes x 4 locales.
 
 ### 4.4 Agenda P1

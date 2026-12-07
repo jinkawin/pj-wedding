@@ -1,65 +1,72 @@
 'use client'
 
 import { useState } from 'react'
+import { submitRsvp } from '@/app/register/actions'
+import { MAX_CHILDREN, MAX_FOLLOWERS, type Attendance, type Party } from '@/app/register/usecase'
 import { useTranslation } from '@/locale/I18nContext'
-import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
+
+type SubmitStatus = 'editing' | 'sending' | 'failed' | 'submitted'
+
+const toCount = (typed: string, min: number, max: number) => Math.min(max, Math.max(min, parseInt(typed, 10) || min))
 
 export default function RegisterPage() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const [formData, setFormData] = useState({
     name: '',
     nickname: '',
     followersCount: 1,
-    party: 'groom' as 'groom' | 'bride',
-    attendance: 'attending' as 'attending' | 'declined' | '',
+    childrenCount: 0,
+    party: 'groom' as Party,
+    attendance: 'attending' as Attendance,
   })
 
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<SubmitStatus>('editing')
+  const isSending = status === 'sending'
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Do not submit to backend as requested; show client preview state
-    setSubmitted(true)
+    if (isSending) return
+    setStatus('sending')
+    try {
+      const result = await submitRsvp({ ...formData, locale })
+      setStatus(result.ok ? 'submitted' : 'failed')
+    } catch {
+      // The network dropped, or the site was redeployed while the page was open.
+      setStatus('failed')
+    }
   }
 
   return (
     <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-12 flex items-center justify-center relative overflow-hidden">
-      {/* Minimal Decorative Florals */}
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <FloatingPetals count={3} />
-
       <div className="w-full max-w-xl bg-white/70 backdrop-blur-md border border-[#E0D8C8] rounded-3xl p-6 sm:p-10 shadow-sm transition-all duration-300 z-20 relative">
 
         {/* Header */}
         <div className="text-center space-y-2 mb-8">
-          <span className="text-xs uppercase tracking-[0.25em] font-lato text-[#C4714A] font-medium">
+          <p className="font-cormorant italic tracking-[0.25em] uppercase text-[#A89070] text-xs sm:text-sm">
             {t('register.category')}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#3B2A22] font-semibold">
+          </p>
+          <h1 className="font-vibes text-[2.5rem] leading-tight sm:text-6xl text-[#3B2A22]">
             {t('register.title')}
           </h1>
-          <p className="font-lato text-xs sm:text-sm text-[#5C4033]/70 max-w-md mx-auto">
+          <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-md mx-auto">
             {t('register.subtitle')}
           </p>
         </div>
 
-        {submitted ? (
+        {status === 'submitted' ? (
           <div className="text-center py-8 space-y-4 animate-fade-in">
             <div className="w-16 h-16 bg-[#C4714A]/10 text-[#C4714A] rounded-full flex items-center justify-center mx-auto text-2xl">
               ✨
             </div>
-            <h2 className="font-serif text-2xl text-[#3B2A22] font-semibold">
+            <h2 className="font-cormorant font-bold text-2xl sm:text-3xl text-[#3B2A22]">
               {t('register.thankYou', { name: formData.nickname || formData.name || 'Guest' })}
             </h2>
-            <p className="font-lato text-sm text-[#5C4033]/80 max-w-sm mx-auto">
+            <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-sm mx-auto">
               {t('register.submittedMessage')}
             </p>
             <button
-              onClick={() => setSubmitted(false)}
-              className="mt-4 px-6 py-2.5 rounded-full border border-[#C4714A] text-[#C4714A] font-lato text-xs uppercase tracking-wider hover:bg-[#C4714A]/5 transition-colors"
+              onClick={() => setStatus('editing')}
+              className="mt-4 px-6 py-2.5 rounded-full border border-[#C4714A] text-[#C4714A] font-cormorant text-xs uppercase tracking-wider hover:bg-[#C4714A]/5 transition-colors"
             >
               {t('register.editResponse')}
             </button>
@@ -72,7 +79,7 @@ export default function RegisterPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="name"
-                  className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                  className="block font-cormorant text-lg font-semibold text-[#5C4033]"
                 >
                   {t('register.nameLabel')} <span className="text-[#C4714A]">*</span>
                 </label>
@@ -83,7 +90,7 @@ export default function RegisterPage() {
                   placeholder={t('register.namePlaceholder')}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-sm focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
                 />
               </div>
 
@@ -91,7 +98,7 @@ export default function RegisterPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="nickname"
-                  className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                  className="block font-cormorant text-lg font-semibold text-[#5C4033]"
                 >
                   {t('register.nicknameLabel')} <span className="text-[#C4714A]">*</span>
                 </label>
@@ -102,14 +109,14 @@ export default function RegisterPage() {
                   placeholder={t('register.nicknamePlaceholder')}
                   value={formData.nickname}
                   onChange={(e) => setFormData({ ...formData, nickname: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-sm focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
                 />
               </div>
             </div>
 
             {/* Groom Mate or Bride Mate Selection */}
             <div className="space-y-2">
-              <label className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider">
+              <label className="block font-cormorant text-lg font-semibold text-[#5C4033]">
                 {t('register.partyLabel')} <span className="text-[#C4714A]">*</span>
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -121,7 +128,7 @@ export default function RegisterPage() {
                       : 'border-[#E0D8C8] bg-white/80 text-[#5C4033]/80 hover:bg-white'
                     }`}
                 >
-                  <span className="font-lato text-xs sm:text-sm">{t('register.groomPartyOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.groomPartyOption')}</span>
                 </button>
 
                 <button
@@ -132,7 +139,7 @@ export default function RegisterPage() {
                       : 'border-[#E0D8C8] bg-white/80 text-[#5C4033]/80 hover:bg-white'
                     }`}
                 >
-                  <span className="font-lato text-xs sm:text-sm">{t('register.bridePartyOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.bridePartyOption')}</span>
                 </button>
               </div>
             </div>
@@ -141,7 +148,7 @@ export default function RegisterPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="followersCount"
-                className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider"
+                className="block font-cormorant text-lg font-semibold text-[#5C4033]"
               >
                 {t('register.followersLabel')} <span className="text-[#C4714A]">*</span>
               </label>
@@ -149,22 +156,39 @@ export default function RegisterPage() {
                 id="followersCount"
                 type="number"
                 min={1}
+                max={MAX_FOLLOWERS}
                 required
                 placeholder="1"
                 value={formData.followersCount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    followersCount: Math.max(1, parseInt(e.target.value, 10) || 1),
-                  })
-                }
-                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-lato text-sm focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+                onChange={(e) => setFormData({ ...formData, followersCount: toCount(e.target.value, 1, MAX_FOLLOWERS) })}
+                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
+              />
+            </div>
+
+            {/* Number of Children */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="childrenCount"
+                className="block font-cormorant text-lg font-semibold text-[#5C4033]"
+              >
+                {t('register.childrenLabel')}
+              </label>
+              <input
+                id="childrenCount"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={MAX_CHILDREN}
+                placeholder="0"
+                value={formData.childrenCount}
+                onChange={(e) => setFormData({ ...formData, childrenCount: toCount(e.target.value, 0, MAX_CHILDREN) })}
+                className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
               />
             </div>
 
             {/* Attendance Choice */}
             <div className="space-y-2 pt-2">
-              <label className="block font-lato text-xs font-semibold text-[#5C4033] uppercase tracking-wider">
+              <label className="block font-cormorant text-lg font-semibold text-[#5C4033]">
                 {t('register.attendanceLabel')} <span className="text-[#C4714A]">*</span>
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -177,7 +201,7 @@ export default function RegisterPage() {
                     }`}
                 >
                   <span>🎉</span>
-                  <span className="font-lato text-xs sm:text-sm">{t('register.acceptOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.acceptOption')}</span>
                 </button>
 
                 <button
@@ -189,18 +213,28 @@ export default function RegisterPage() {
                     }`}
                 >
                   <span>✉️</span>
-                  <span className="font-lato text-xs sm:text-sm">{t('register.declineOption')}</span>
+                  <span className="font-cormorant text-base sm:text-lg">{t('register.declineOption')}</span>
                 </button>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4">
+            <div className="pt-4 space-y-3">
+              {status === 'failed' && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-[#B5453A]/30 bg-[#B5453A]/5 px-4 py-3 font-cormorant text-lg text-[#8E2F25]"
+                >
+                  {t('register.submitError')}
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-lato font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99]"
+                disabled={isSending}
+                aria-busy={isSending}
+                className="w-full py-4 rounded-xl bg-[#C4714A] text-white font-cormorant font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-[#b05f3a] focus:ring-4 focus:ring-[#C4714A]/30 transition-all shadow-md active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
               >
-                {t('register.submitButton')}
+                {isSending ? t('register.sending') : t('register.submitButton')}
               </button>
             </div>
           </form>

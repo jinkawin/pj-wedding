@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss'
 import { defaultTheme } from './src/configs/themeConfigs'
+import { palette } from './src/configs/palette'
 
 const config: Config = {
   content: ['./src/components/**/*.{js,ts,jsx,tsx,mdx}', './src/app/**/*.{js,ts,jsx,tsx,mdx}'],
@@ -28,22 +29,36 @@ const config: Config = {
           400: '#031a18',
           500: '#9ca3af',
         },
-        // Earthy wedding palette
-        terracotta: '#C4714A',
+        ink: palette.ink,
+        'ink-soft': palette.inkSoft,
+        muted: palette.muted,
+        accent: palette.accent,
+        'accent-hover': palette.accentHover,
+        'on-accent': palette.onAccent,
+        paper: palette.paper,
+        line: palette.line,
+        // Earthy wedding palette, decorative use
+        terracotta: palette.terracotta,
         parchment: '#F5EDD6',
         sage: '#7A8C6E',
         mushroom: '#5C4033',
         'dusty-rose': '#C9A99A',
-        taupe: '#A89070',
+        taupe: palette.taupe,
         ivory: '#FAF6EE',
         espresso: '#3B2A22',
         linen: '#E8DFC8',
         kraft: '#D4B896',
       },
+      fontSize: {
+        caption: ['1rem', { lineHeight: '1.5' }],
+        body: ['1.125rem', { lineHeight: '1.6' }],
+        lead: ['1.3125rem', { lineHeight: '1.5' }],
+        title: ['1.875rem', { lineHeight: '1.25' }],
+        display: ['clamp(2.75rem, 10vw, 4rem)', { lineHeight: '1.15' }],
+      },
       fontFamily: {
-        cormorant: ['var(--font-cormorant)', 'serif'],
-        vibes: ['var(--font-vibes)', 'cursive'],
-        lato: ['var(--font-lato)', 'sans-serif'],
+        cormorant: ['var(--font-cormorant)', 'var(--font-local-scripts)', 'serif'],
+        vibes: ['var(--font-vibes)', 'var(--font-local-scripts)', 'cursive'],
       },
       keyframes: {
         flip: {
@@ -81,6 +96,10 @@ const config: Config = {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
+        sheetUp: {
+          '0%': { transform: 'translateY(100%)' },
+          '100%': { transform: 'translateY(0)' },
+        },
       },
       animation: {
         flip: 'flip 1s ease-in-out',
@@ -91,6 +110,7 @@ const config: Config = {
         cardRise: 'cardRise 600ms cubic-bezier(0.34, 1.3, 0.64, 1) forwards',
         fadeInUp: 'fadeInUp 500ms ease-out forwards',
         fadeIn: 'fadeIn 600ms ease-out forwards',
+        sheetUp: 'sheetUp 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both',
       },
       whiteSpace: {
         'pre-line': 'pre-line',

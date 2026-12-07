@@ -1,7 +1,8 @@
 import { test, expect } from './fixtures'
+import { weddingConfig } from '../src/configs/app'
 
 const DAY_MS = 86_400_000
-const WEDDING_DATE = new Date('2027-02-27T10:00:00+07:00')
+const WEDDING_DATE = new Date(weddingConfig.weddingDate)
 
 test.describe('landing', () => {
   test('hides the navbar and shows the closed envelope', async ({ page, errors }) => {

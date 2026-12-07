@@ -1,22 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-vibes: 'Great Vibes', cursive;
-  --font-lato: 'Lato', sans-serif;
-}
-
 @layer base {
+  :root {
+    /* Fonts for the scripts our Latin fonts lack. Listed after each Latin font, each one draws only its own script.
+       Thai: Google Sans (Text at body sizes), served by next/font, so every device gets it.
+       Devanagari (Hindi, Nepali) and Lao: Apple's system fonts, which other systems replace with their own. */
+    --font-local-scripts: var(--font-google-sans), 'Kohinoor Devanagari', 'Lao Sangam MN';
+  }
+
+  /* In Thai the whole page uses Google Sans, so the Latin letters and digits match the Thai.
+     The couple's script names (Great Vibes) stay as they are. */
+  html:lang(th) {
+    --font-cormorant: var(--font-google-sans);
+  }
+
   html,
   body {
-    font-family: var(--font-lato);
+    font-family: var(--font-cormorant), var(--font-local-scripts), serif;
     background-color: #F5EDD6;
     color: #5C4033;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* The site's letter-spaced headings suit Latin capitals only. In Hindi and Nepali spacing breaks the line that joins
+     Devanagari letters; in Thai and Lao it pulls apart letters that read as one word. !important beats inline styles. */
+  :lang(hi) *,
+  :lang(ne) *,
+  :lang(th) *,
+  :lang(lo) * {
+    letter-spacing: normal !important;
   }
 }
 
@@ -32,15 +46,6 @@
   }
   .backface-hidden {
     backface-visibility: hidden;
-  }
-  .font-cormorant {
-    font-family: var(--font-cormorant);
-  }
-  .font-vibes {
-    font-family: var(--font-vibes);
-  }
-  .font-lato {
-    font-family: var(--font-lato);
   }
 }
 
@@ -73,7 +78,8 @@
   .animate-sealCrack,
   .animate-flapOpen,
   .animate-cardRise,
-  .animate-fadeInUp {
+  .animate-fadeInUp,
+  .animate-sheetUp {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -1,0 +1,191 @@
+{
+    "nav": {
+        "home": "Beranda",
+        "schedule": "Acara",
+        "map": "Peta",
+        "rsvp": "RSVP",
+        "seating": "Denah Tempat Duduk",
+        "gallery": "Galeri",
+        "story": "Kisah Kami",
+        "photoBooth": "Photo Booth",
+        "more": "Lainnya",
+        "close": "Tutup"
+    },
+    "invitation": {
+        "dear": "Kepada Yth. {{name}}",
+        "together": "Bersama keluarga besar kedua mempelai",
+        "formalAttire": "Mohon Berbusana Formal",
+        "enterWebsite": "Masuk ke Situs",
+        "lookForward": "Kami menantikan kehadiran Anda untuk berbagi kebahagiaan bersama"
+    },
+    "countdown": {
+        "title": "Menghitung hari menuju hari bahagia kami",
+        "ariaLabel": "Waktu tersisa menuju hari pernikahan",
+        "days": "Hari",
+        "hours": "Jam",
+        "minutes": "Menit",
+        "seconds": "Detik",
+        "addToCalendar": "Tambahkan ke Kalender",
+        "googleCalendar": "Google Calendar",
+        "appleCalendar": "iCal / Apple Calendar"
+    },
+    "overview": {
+        "subtitle": "Informasi Pernikahan",
+        "title": "Parima & Jinkawin",
+        "description": "Selamat datang di halaman informasi pernikahan kami. Di sini Anda dapat menemukan seluruh detail mengenai susunan acara, lokasi, dan konfirmasi kehadiran.",
+        "backToInvitation": "← Kembali ke Undangan",
+        "registerNow": "Konfirmasi Kehadiran (RSVP)",
+        "noAlcohol": "Mohon diperhatikan: kami tidak menyajikan minuman beralkohol. Jika Anda menginginkannya, silakan membawa sendiri."
+    },
+    "location": {
+        "category": "Lokasi & Petunjuk Arah",
+        "title": "Lokasi Pernikahan",
+        "city": "Bangkok, Thailand",
+        "openMaps": "Buka di Google Maps ↗"
+    },
+    "about": {
+        "subtitle": "Mengenal Kedua Mempelai",
+        "title": "Tentang Parima & Jinkawin",
+        "welcome": "Selamat datang! Baik Anda keluarga maupun sahabat dari pihak mempelai pria atau wanita, berikut sekilas tentang kami dan perjalanan kami bersama.",
+        "tabs": {
+            "all": "Ringkasan",
+            "bride": "Mengenal Parima (Mempelai Wanita)",
+            "groom": "Mengenal Jinkawin (Mempelai Pria)",
+            "story": "Kisah Kami & Tanya Jawab"
+        },
+        "bride": {
+            "role": "Mempelai Wanita",
+            "name": "Parima S. (Priw)",
+            "traits": "Hangat • Kreatif • Pencinta Kopi",
+            "parentsTitle": "Orang Tua & Keluarga",
+            "parentsText": "Putri dari Bapak Somchai & Ibu Wanida S., dibesarkan di Bangkok dengan kecintaan pada seni dan kebersamaan keluarga.",
+            "hobbiesTitle": "Hobi & Kegemaran",
+            "hobbiesText": "Membuat roti sourdough, melukis cat air bertema tumbuhan, dan berburu kafe tersembunyi di seluruh Thailand.",
+            "quoteTitle": "Parima di Mata Jinkawin",
+            "quoteText": "“Parima selalu membawa kehangatan dan tawa ke mana pun ia pergi. Kebaikan dan perhatiannya yang tak ada habisnya membuat saya ingin menjadi pribadi yang lebih baik setiap hari.”"
+        },
+        "groom": {
+            "role": "Mempelai Pria",
+            "name": "Jinkawin P. (Win)",
+            "traits": "Penuh Perhatian • Pencinta Teknologi • Fotografer",
+            "parentsTitle": "Orang Tua & Keluarga",
+            "parentsText": "Putra dari Bapak Prasert & Ibu Chintana P., dikenal suka menolong dan gemar teknologi.",
+            "hobbiesTitle": "Hobi & Kegemaran",
+            "hobbiesText": "Fotografi lanskap, keyboard mekanik, mendaki jalur pegunungan, dan meracik espreso.",
+            "quoteTitle": "Jinkawin di Mata Parima",
+            "quoteText": "“Jinkawin adalah sandaran saya yang kokoh. Ia sabar, ternyata sangat lucu kalau sudah kenal dekat, dan selalu tahu cara membuat hari saya lebih cerah.”"
+        },
+        "story": {
+            "category": "Perjalanan Kami",
+            "title": "Awal Pertemuan & Tanya Jawab Seru",
+            "firstMetTitle": "Pertama Bertemu",
+            "firstMetText": "Di sebuah kafe yang nyaman di kawasan Ari, Bangkok, pada tahun 2021, sambil menikmati kopi cold brew.",
+            "proposalTitle": "Lamaran",
+            "proposalText": "Saat berjalan-jalan menikmati matahari terbenam berlatar pegunungan Chiang Mai, di penghujung tahun 2024.",
+            "sharedDreamTitle": "Impian Bersama",
+            "sharedDreamText": "Membangun rumah yang penuh seni, kenangan perjalanan, dan kehangatan keluarga.",
+            "triviaTitle": "Fakta Seru untuk Sahabat & Keluarga",
+            "q1": "T: Siapa yang lebih dulu mendekati?",
+            "a1": "Jinkawin! Ia mengajak Parima melihat pameran fotografi bersama.",
+            "q2": "T: Siapa yang lebih jago memasak?",
+            "a2": "Parima ahli membuat aneka kue dan pastri, sementara Jinkawin bertugas memasak pasta gurih di akhir pekan!",
+            "q3": "T: Perjalanan favorit bersama?",
+            "a3": "Menyusuri jalan-jalan bersejarah di Kyoto saat musim gugur, ketika daun-daun berganti warna.",
+            "q4": "T: Kebiasaan favorit bersama?",
+            "a4": "Menyeduh kopi pour-over bersama setiap Minggu pagi."
+        },
+        "backToOverview": "← Kembali ke Informasi Pernikahan"
+    },
+    "register": {
+        "category": "RSVP & Pendaftaran Tamu",
+        "title": "Rayakan Bersama Kami",
+        "subtitle": "Kami tak sabar berbagi hari istimewa ini bersama Anda. Mohon konfirmasi data Anda di bawah ini.",
+        "thankYou": "Terima kasih, {{name}}!",
+        "submittedMessage": "Tanggapan Anda telah tersimpan. Terima kasih telah memberi tahu kami.",
+        "editResponse": "Ubah Tanggapan",
+        "nameLabel": "Nama",
+        "namePlaceholder": "mis. Budi Santoso",
+        "nicknameLabel": "Nama Panggilan",
+        "nicknamePlaceholder": "mis. Budi",
+        "followersLabel": "Jumlah Pendamping",
+        "childrenLabel": "Jumlah Anak",
+        "partyLabel": "Tamu dari Pihak",
+        "groomPartyOption": "Mempelai Pria",
+        "bridePartyOption": "Mempelai Wanita",
+        "attendanceLabel": "Kehadiran",
+        "acceptOption": "Dengan Senang Hati Hadir",
+        "declineOption": "Mohon Maaf, Tidak Dapat Hadir",
+        "submitButton": "Kirim Tanggapan",
+        "sending": "Mengirim…",
+        "submitError": "Maaf, tanggapan Anda belum dapat disimpan. Silakan periksa koneksi internet Anda dan coba lagi."
+    },
+    "seating": {
+        "subtitle": "Denah Interaktif",
+        "title": "Denah Tempat Duduk Tamu",
+        "description": "Temukan meja dan kursi Anda di The Grand Ballroom. Cari berdasarkan nama, nama panggilan, atau nomor meja.",
+        "searchPlaceholder": "Cari nama tamu atau meja (mis. Win, Priw, Table 4)...",
+        "clearSearch": "Hapus pencarian",
+        "resultsCount": "{{count}} hasil ditemukan",
+        "noResults": "Tamu tidak ditemukan. Mohon periksa ejaan atau tanyakan kepada meja penerima tamu.",
+        "stage": "Panggung Utama & Gapura Bunga",
+        "entrance": "Pintu Masuk Grand Ballroom",
+        "walkway": "Jalur Masuk Pengantin",
+        "viewMap": "Denah",
+        "viewList": "Daftar Tamu",
+        "tableGuests": "Tamu di meja ini",
+        "seatLabel": "Kursi {{number}}",
+        "capacity": "Kursi {{current}}/{{max}}",
+        "yourSeat": "Kursi Anda",
+        "allCategories": "Semua Meja",
+        "closeDetails": "Tutup detail"
+    },
+    "agenda": {
+        "subtitle": "Susunan Acara",
+        "title": "Rangkaian Acara Hari Pernikahan",
+        "description": "Dengan hormat, kami mengundang Anda untuk merayakan setiap momen istimewa bersama kami sepanjang hari.",
+        "addToCalendar": "Tambahkan ke Kalender"
+    },
+    "gallery": {
+        "subtitle": "Kisah Cinta Kami • Sejak 2017",
+        "title": "Satu Dekade Perjalanan",
+        "description": "Telusuri kenangan kami sejak 2017 — dari pertemuan pertama di Bangkok, petualangan ke luar negeri, lamaran di pegunungan, hingga hari pernikahan kami.",
+        "allYears": "Semua Tahun",
+        "yearLabel": "Tahun {{year}}",
+        "photoCount": "{{current}} dari {{total}}",
+        "photoAlt": "Foto bulan {{date}}",
+        "close": "Tutup Pratinjau (Esc)",
+        "prev": "Foto Sebelumnya (←)",
+        "next": "Foto Berikutnya (→)"
+    },
+    "photoBooth": {
+        "subtitle": "Abadikan Momen",
+        "title": "Photo Booth Pernikahan",
+        "description": "Ambil foto instan, hias dengan bingkai pernikahan khusus, dan simpan kenangan dari pernikahan Parima & Jinkawin!",
+        "startCamera": "Nyalakan Kamera",
+        "stopCamera": "Matikan Kamera",
+        "switchCamera": "Balik Kamera",
+        "takePhoto": "Ambil Foto",
+        "countdownSnap": "Memotret dalam {{count}}...",
+        "permissionDenied": "Akses kamera ditolak atau tidak didukung di perangkat ini.",
+        "selectFrame": "Pilih Bingkai Pernikahan",
+        "modeStandard": "Kamera Biasa",
+        "modeHeartAi": "AI Heart Hands",
+        "galleryTitle": "Foto Sesi Anda",
+        "download": "Unduh Foto",
+        "delete": "Hapus",
+        "noPhotos": "Belum ada foto. Yuk, ambil foto di atas!",
+        "retake": "Foto Ulang",
+        "frames": {
+            "none": "Tanpa Bingkai",
+            "floralGold": "Bunga Emas (Floral Gold)",
+            "romanticRose": "Mawar Romantis (Romantic Rose)",
+            "classicMonogram": "Monogram Klasik (Classic Monogram)",
+            "modernWarm": "Modern Hangat (Modern Warm)"
+        },
+        "polaroidStyles": {
+            "tripleShots": "Triple Shots (3 foto)",
+            "doubleShots": "Double Shots (2 foto)",
+            "singleShot": "Single Shot (1 foto)"
+        }
+    }
+}

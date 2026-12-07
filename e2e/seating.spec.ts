@@ -1,9 +1,12 @@
 import { test, expect } from './fixtures'
+import { hiddenReason, isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 import { SEATING_TABLES } from '../src/data/seatingData'
 
 const firstTable = SEATING_TABLES[0]
 const firstSeat = firstTable.guests[0]
+
+test.skip(isHidden('/seating'), hiddenReason('/seating'))
 
 test.describe('seating', () => {
   test.beforeEach(async ({ page }) => {

@@ -1,21 +1,26 @@
 'use client'
 
-import React, { createContext, useContext, useEffect, useState, useTransition } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { DEFAULT_LOCALE, isLocale, type Locale } from '@/locale/locales'
 import en from '@/locale/en/translations.json'
 import th from '@/locale/th/translations.json'
 import cn from '@/locale/cn/translations.json'
-import jp from '@/locale/jp/translations.json'
-
-export type Locale = 'en' | 'th' | 'cn' | 'jp'
+import hi from '@/locale/hi/translations.json'
+import ne from '@/locale/ne/translations.json'
+import id from '@/locale/id/translations.json'
+import lo from '@/locale/lo/translations.json'
 
 type Translations = typeof en
 
-const dictionary: Record<Locale, Translations> = {
+const dictionary = {
   en,
   th: th as Translations,
   cn: cn as Translations,
-  jp: jp as Translations,
-}
+  hi: hi as Translations,
+  ne: ne as Translations,
+  id: id as Translations,
+  lo: lo as Translations,
+} satisfies Record<Locale, Translations>
 
 interface I18nContextType {
   locale: Locale
@@ -27,7 +32,7 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined)
 
 const STORAGE_KEY = 'pj_wedding_locale'
 
-const HTML_LANG: Record<Locale, string> = { en: 'en', th: 'th', cn: 'zh', jp: 'ja' }
+const HTML_LANG: Record<Locale, string> = { en: 'en', th: 'th', cn: 'zh', hi: 'hi', ne: 'ne', id: 'id', lo: 'lo' }
 
 function getNestedValue(obj: any, path: string): string | undefined {
   const keys = path.split('.')
@@ -44,12 +49,11 @@ return typeof current === 'string' ? current : undefined
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en')
-  const [, startTransition] = useTransition()
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE)
 
   useEffect(() => {
-    const savedLocale = localStorage.getItem(STORAGE_KEY) as Locale | null
-    if (savedLocale && (savedLocale === 'en' || savedLocale === 'th' || savedLocale === 'cn' || savedLocale === 'jp')) {
+    const savedLocale = localStorage.getItem(STORAGE_KEY)
+    if (isLocale(savedLocale)) {
       setLocaleState(savedLocale)
     }
   }, [])
@@ -58,14 +62,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = HTML_LANG[locale]
   }, [locale])
 
-  const setLocale = (newLocale: Locale) => {
-    startTransition(() => {
-      setLocaleState(newLocale)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_KEY, newLocale)
-      }
-    })
-  }
+  // Saved at once, so the restore above reads it back even when a page picks the language before it runs.
+  // Not a transition: an invite link's language must land before the guest can open the card.
+  const setLocale = useCallback((newLocale: Locale) => {
+    setLocaleState(newLocale)
+    localStorage.setItem(STORAGE_KEY, newLocale)
+  }, [])
 
   const t = (key: string, params?: Record<string, string | number>): string => {
     const currentDict = dictionary[locale]
@@ -75,7 +77,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
     if (params) {
       Object.entries(params).forEach(([paramKey, paramVal]) => {
-        value = value.replace(new RegExp(`{{\\s*${paramKey}\\s*}}`, 'g'), String(paramVal))
+        value = value.replace(new RegExp(`{{\\s*${paramKey}\\s*}}`, 'g'), () => String(paramVal))
       })
     }
 

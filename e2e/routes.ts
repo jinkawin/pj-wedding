@@ -13,5 +13,8 @@ export const LOCALES = [
   { code: 'en', label: 'English' },
   { code: 'th', label: 'ไทย' },
   { code: 'cn', label: '中文' },
-  { code: 'jp', label: '日本語' },
+  { code: 'hi', label: 'हिन्दी' },
+  { code: 'ne', label: 'नेपाली' },
+  { code: 'id', label: 'Bahasa Indonesia' },
+  { code: 'lo', label: 'ລາວ' },
 ] as const

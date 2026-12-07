@@ -1,22 +1,18 @@
 {
-  "common": {
-    "language": "Language",
-    "english": "English",
-    "thai": "ไทย",
-    "chinese": "中文",
-    "japanese": "日本語"
-  },
   "nav": {
-    "overview": "Overview",
-    "agenda": "Agenda",
+    "home": "Home",
+    "schedule": "Agenda",
+    "map": "Map",
+    "rsvp": "RSVP",
     "seating": "Seat Map",
     "gallery": "Gallery",
-    "location": "Location",
-    "about": "About Us",
-    "register": "Register",
-    "photoBooth": "Photo Booth"
+    "story": "Our Story",
+    "photoBooth": "Photo Booth",
+    "more": "More",
+    "close": "Close"
   },
   "invitation": {
+    "dear": "Dear {{name}}",
     "together": "Together with their families",
     "formalAttire": "Formal Attire Requested",
     "enterWebsite": "Enter Website",
@@ -38,7 +34,8 @@
     "title": "Parima & Jinkawin",
     "description": "Welcome to our wedding celebration overview. Here you will find all the details regarding our schedule, venue, and registry.",
     "backToInvitation": "← Back to Invitation",
-    "registerNow": "RSVP & Register Attendance"
+    "registerNow": "RSVP & Register Attendance",
+    "noAlcohol": "Please note: we will not be serving alcoholic drinks. If you would like some, you are welcome to bring your own."
   },
   "location": {
     "category": "Venue & Getting There",
@@ -104,20 +101,23 @@
     "title": "Celebrate With Us",
     "subtitle": "We look forward to sharing this magical day with you. Please confirm your details below.",
     "thankYou": "Thank You, {{name}}!",
-    "submittedMessage": "Your response preview has been recorded locally (Submission bypassed as requested).",
+    "submittedMessage": "Your response has been saved. Thank you for letting us know.",
     "editResponse": "Edit Response",
     "nameLabel": "Name",
     "namePlaceholder": "e.g. John Doe",
     "nicknameLabel": "Nickname",
     "nicknamePlaceholder": "e.g. Johnny",
     "followersLabel": "Number of Followers",
+    "childrenLabel": "Number of Children",
     "partyLabel": "Guest Side",
     "groomPartyOption": "Groom's Guest",
     "bridePartyOption": "Bride's Guest",
     "attendanceLabel": "Attendance",
     "acceptOption": "Joyfully Accepts",
     "declineOption": "Regretfully Declines",
-    "submitButton": "Submit Response (Preview)"
+    "submitButton": "Submit Response",
+    "sending": "Sending…",
+    "submitError": "Sorry, we couldn't save your response. Please check your internet connection and try again."
   },
   "seating": {
     "subtitle": "Interactive Floor Plan",
@@ -143,11 +143,6 @@
     "subtitle": "Order of Events",
     "title": "Wedding Day Agenda",
     "description": "We cordially invite you to celebrate each special milestone with us throughout the day.",
-    "allTab": "All Events",
-    "morningTab": "Morning Ceremony (08:30 - 12:30)",
-    "eveningTab": "Evening Reception (17:30 - 23:30)",
-    "morningNote": "Morning events are hosted in traditional Thai ceremonial setting.",
-    "eveningNote": "Evening celebration includes cocktails, seated banquet dinner, and afterparty.",
     "addToCalendar": "Add to Calendar"
   },
   "gallery": {
@@ -156,13 +151,8 @@
     "description": "Walk with us through our memories since 2017 — from our very first meeting in Bangkok, overseas adventures, the mountain proposal, to our wedding day.",
     "allYears": "All Years",
     "yearLabel": "Year {{year}}",
-    "filter": {
-      "all": "All Moments",
-      "prewedding": "Pre-Wedding",
-      "proposal": "The Proposal",
-      "moments": "Trips & Daily Life"
-    },
     "photoCount": "{{current}} of {{total}}",
+    "photoAlt": "Photo from {{date}}",
     "close": "Close Preview (Esc)",
     "prev": "Previous Photo (←)",
     "next": "Next Photo (→)"

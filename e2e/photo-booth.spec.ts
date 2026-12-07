@@ -1,8 +1,11 @@
 import { test, expect } from './fixtures'
+import { hiddenReason, isHidden } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 
 const pb = en.photoBooth
 const MODEL_HOSTS = ['**/cdn.jsdelivr.net/**', '**/storage.googleapis.com/**']
+
+test.skip(isHidden('/photo-booth'), hiddenReason('/photo-booth'))
 
 test.describe('photo booth', () => {
   test.beforeEach(async ({ page }) => {

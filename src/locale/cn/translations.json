@@ -1,22 +1,18 @@
 {
-    "common": {
-        "language": "语言",
-        "english": "English",
-        "thai": "ไทย",
-        "chinese": "中文",
-        "japanese": "日本語"
-    },
     "nav": {
-        "overview": "婚礼概览",
-        "agenda": "婚礼日程",
+        "home": "首页",
+        "schedule": "日程",
+        "map": "地图",
+        "rsvp": "回复",
         "seating": "座次表",
         "gallery": "相册",
-        "location": "婚礼地点",
-        "about": "关于我们",
-        "register": "出席回复",
-        "photoBooth": "照相馆 / 拍照亭"
+        "story": "我们的故事",
+        "photoBooth": "照相馆 / 拍照亭",
+        "more": "更多",
+        "close": "关闭"
     },
     "invitation": {
+        "dear": "致 {{name}}",
         "together": "诚挚邀请您参加我们的婚礼",
         "formalAttire": "着装要求：正装 / 正式礼服",
         "enterWebsite": "进入婚礼网站",
@@ -38,7 +34,8 @@
         "title": "Parima & Jinkawin",
         "description": "欢迎来到我们的婚礼概览。在这里您可以了解婚礼日程、地点及出席回复等详细信息。",
         "backToInvitation": "← 返回请柬",
-        "registerNow": "出席回复 & 提交登记"
+        "registerNow": "出席回复 & 提交登记",
+        "noAlcohol": "温馨提示：本次婚礼不提供含酒精饮品。如有需要，欢迎自带。"
     },
     "location": {
         "category": "婚礼地点与交通",
@@ -104,20 +101,23 @@
         "title": "与我们共同庆祝",
         "subtitle": "我们期待与您共享这一美好时光。请在下方确认您的出席信息。",
         "thankYou": "谢谢您，{{name}}！",
-        "submittedMessage": "您的回复已在本地记录（已跳过提交操作）。",
+        "submittedMessage": "我们已收到您的回复，感谢您告知我们。",
         "editResponse": "修改回复",
         "nameLabel": "姓名",
         "namePlaceholder": "例如：张三",
         "nicknameLabel": "昵称",
         "nicknamePlaceholder": "例如：小张",
         "followersLabel": "随行人数",
+        "childrenLabel": "儿童人数",
         "partyLabel": "宾客阵营",
         "groomPartyOption": "新郎亲友 / Groom Mate",
         "bridePartyOption": "新娘亲友 / Bride Mate",
         "attendanceLabel": "出席情况",
         "acceptOption": "欣然出席",
         "declineOption": "遗憾无法出席",
-        "submitButton": "提交回复（预览）"
+        "submitButton": "提交回复",
+        "sending": "正在提交…",
+        "submitError": "抱歉，未能保存您的回复。请检查网络连接后重试。"
     },
     "seating": {
         "subtitle": "交互式宴会平面图",
@@ -143,11 +143,6 @@
         "subtitle": "婚礼流程 & 仪式安排",
         "title": "婚礼日程表",
         "description": "诚邀您全天与我们共同见证每一个重要而幸福的时刻。",
-        "allTab": "完整日程",
-        "morningTab": "上午传统仪式 (08:30 - 12:30)",
-        "eveningTab": "晚间宴会与派对 (17:30 - 23:30)",
-        "morningNote": "上午仪式遵循泰式传统迎亲礼与滴水祈福礼。",
-        "eveningNote": "晚间包含迎宾鸡尾酒、正式婚宴晚宴及舞会派对。",
         "addToCalendar": "添加到日历"
     },
     "gallery": {
@@ -156,13 +151,8 @@
         "description": "重温我们自2017年以来的点滴足迹——从曼谷街头的初见到旅途山海，再到执手一生的求婚与婚礼。",
         "allYears": "全部年份",
         "yearLabel": "{{year}}年",
-        "filter": {
-            "all": "全部照片",
-            "prewedding": "婚纱写真",
-            "proposal": "求婚时刻",
-            "moments": "旅途与日常"
-        },
         "photoCount": "第 {{current}} 张 / 共 {{total}} 张",
+        "photoAlt": "{{date}}的照片",
         "close": "关闭预览 (Esc)",
         "prev": "上一张 (←)",
         "next": "下一张 (→)"

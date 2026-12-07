@@ -69,5 +69,5 @@
 - **Color Contrast**: Complies with WCAG 2.1 AA (all text `#3B2A22` or `#5C4033` on `#FAF7F1` background has > 7:1 ratio; `#C4714A` buttons with white text exceed 4.5:1).
 - **Touch Targets**: All table nodes, search results, tabs, and buttons have minimum touch target of 44x44px.
 - **Keyboard Navigation**: Search input supports keyboard selection; Lightbox modal handles `Escape`, `ArrowRight`, `ArrowLeft`.
-- **Multilingual Support**: All menu titles and section headings integrated with `useTranslation` (en, th, cn, jp).
+- **Multilingual Support**: All menu titles and section headings integrated with `useTranslation` (en, th, cn, hi, ne, id, lo).
 - **Mobile Responsive**: Fully adaptive from 360px mobile width up to 4K displays.

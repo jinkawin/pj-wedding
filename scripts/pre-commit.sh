@@ -24,6 +24,6 @@ info "Typecheck"
 yarn tsc --noEmit
 
 info "Unit tests"
-yarn vitest run --dir src --reporter=dot
+yarn vitest run --reporter=dot
 
 ok "Pre-commit checks passed"

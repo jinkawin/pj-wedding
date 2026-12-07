@@ -91,11 +91,9 @@ describe('agenda data', () => {
     }
   })
 
-  it('keeps events in chronological order and morning before evening', () => {
+  it('keeps events in chronological order', () => {
     const starts = AGENDA_EVENTS.map((e) => e.time.slice(0, 5))
     expect(starts).toEqual([...starts].sort())
-    const firstEvening = AGENDA_EVENTS.findIndex((e) => e.period === 'evening')
-    expect(AGENDA_EVENTS.slice(firstEvening).every((e) => e.period === 'evening')).toBe(true)
   })
 })
 
@@ -104,21 +102,27 @@ describe('gallery data', () => {
     expect(unique(GALLERY_ITEMS.map((i) => i.id))).toBe(true)
   })
 
-  it('has an https or existing public image source and complete copy', () => {
+  it('points every photo at a file in public/', () => {
     for (const item of GALLERY_ITEMS) {
-      const isRemote = item.src.startsWith('https://')
-      const isLocal = item.src.startsWith('/') && existsSync(join(process.cwd(), 'public', item.src))
-      expect(isRemote || isLocal, `${item.id} src ${item.src}`).toBe(true)
-      expect(item.title, item.id).not.toBe('')
-      expect(item.story, item.id).not.toBe('')
+      expect(existsSync(join(process.cwd(), 'public', item.src)), `${item.id} src ${item.src}`).toBe(true)
     }
+  })
+
+  it('has a real month and positive dimensions for every photo', () => {
+    for (const item of GALLERY_ITEMS) {
+      expect(item.month, item.id).toBeGreaterThanOrEqual(1)
+      expect(item.month, item.id).toBeLessThanOrEqual(12)
+      expect(item.width, item.id).toBeGreaterThan(0)
+      expect(item.height, item.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('keeps photos in date order', () => {
+    const keys = GALLERY_ITEMS.map((i) => i.year * 100 + i.month)
+    expect(keys).toEqual([...keys].sort((a, b) => a - b))
   })
 
   it('TIMELINE_YEARS is the sorted unique set of item years', () => {
     expect(TIMELINE_YEARS).toEqual([...new Set(GALLERY_ITEMS.map((i) => i.year))].sort((a, b) => a - b))
-  })
-
-  it('date text mentions the item year', () => {
-    for (const item of GALLERY_ITEMS) expect(item.date, item.id).toContain(String(item.year))
   })
 })

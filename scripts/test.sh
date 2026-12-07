@@ -12,7 +12,7 @@ SUITE="${1:-unit}"
 
 run_unit() {
   info "Unit tests (Vitest)"
-  yarn vitest run --dir src "$@"
+  yarn vitest run "$@"
 }
 
 run_e2e() {

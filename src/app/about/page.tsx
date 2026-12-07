@@ -47,7 +47,7 @@ export default function AboutUsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`font-lato uppercase text-xs tracking-[0.14em] px-3 sm:px-4 py-2 transition-colors rounded-sm ${
+              className={`font-cormorant uppercase text-xs tracking-[0.14em] px-3 sm:px-4 py-2 transition-colors rounded-sm ${
                 activeTab === tab.id
                   ? 'bg-[#C4714A] text-[#FAF4EB] font-medium shadow-sm'
                   : 'text-[#A89070] hover:text-[#3B2A22] hover:bg-[#EAE2D2]/50'
@@ -83,7 +83,7 @@ export default function AboutUsPage() {
                     <h2 className="font-vibes text-3xl sm:text-4xl text-[#3B2A22]">
                       {t('about.bride.name')}
                     </h2>
-                    <p className="font-lato text-xs text-[#A89070] uppercase tracking-wider">
+                    <p className="font-cormorant text-xs text-[#A89070] uppercase tracking-wider">
                       {t('about.bride.traits')}
                     </p>
                   </div>
@@ -141,7 +141,7 @@ export default function AboutUsPage() {
                     <h2 className="font-vibes text-3xl sm:text-4xl text-[#3B2A22]">
                       {t('about.groom.name')}
                     </h2>
-                    <p className="font-lato text-xs text-[#A89070] uppercase tracking-wider">
+                    <p className="font-cormorant text-xs text-[#A89070] uppercase tracking-wider">
                       {t('about.groom.traits')}
                     </p>
                   </div>
@@ -247,7 +247,7 @@ export default function AboutUsPage() {
         <div className="text-center pt-4">
           <Link
             href="/overview"
-            className="inline-block font-lato uppercase text-xs tracking-[0.18em] px-6 py-3 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-colors shadow-sm"
+            className="inline-block font-cormorant uppercase text-xs tracking-[0.18em] px-6 py-3 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-colors shadow-sm"
           >
             {t('about.backToOverview')}
           </Link>

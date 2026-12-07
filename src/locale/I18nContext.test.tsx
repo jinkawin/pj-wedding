@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import React, { act, useEffect } from 'react'
+import React, { act, useEffect, useLayoutEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { I18nProvider, useTranslation } from './I18nContext'
 import en from './en/translations.json'
 import th from './th/translations.json'
+import lo from './lo/translations.json'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -49,7 +50,7 @@ describe('I18nProvider', () => {
   it('defaults to English', () => {
     mount()
     expect(api.locale).toBe('en')
-    expect(api.t('nav.overview')).toBe(en.nav.overview)
+    expect(api.t('nav.home')).toBe(en.nav.home)
     expect(document.documentElement.lang).toBe('en')
   })
 
@@ -57,19 +58,39 @@ describe('I18nProvider', () => {
     localStorage.setItem(STORAGE_KEY, 'th')
     mount()
     expect(api.locale).toBe('th')
-    expect(api.t('nav.overview')).toBe(th.nav.overview)
+    expect(api.t('nav.home')).toBe(th.nav.home)
   })
 
-  it('ignores an unknown saved locale', () => {
-    localStorage.setItem(STORAGE_KEY, 'xx')
+  it('restores a saved new locale such as Lao', () => {
+    localStorage.setItem(STORAGE_KEY, 'lo')
+    mount()
+    expect(api.locale).toBe('lo')
+    expect(api.t('nav.home')).toBe(lo.nav.home)
+    expect(document.documentElement.lang).toBe('lo')
+  })
+
+  it('falls back to English for a guest who saved Japanese, which the site no longer offers', () => {
+    localStorage.setItem(STORAGE_KEY, 'jp')
     mount()
     expect(api.locale).toBe('en')
+    expect(api.t('nav.home')).toBe(en.nav.home)
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it.each(['xx', '', 'constructor'])('ignores an unknown saved locale %j', (saved) => {
+    localStorage.setItem(STORAGE_KEY, saved)
+    mount()
+    expect(api.locale).toBe('en')
+    expect(api.t('nav.home')).toBe(en.nav.home)
   })
 
   it.each([
     ['th', 'th'],
     ['cn', 'zh'],
-    ['jp', 'ja'],
+    ['hi', 'hi'],
+    ['ne', 'ne'],
+    ['id', 'id'],
+    ['lo', 'lo'],
     ['en', 'en'],
   ] as const)('setLocale(%s) saves it and sets html lang to %s', (locale, lang) => {
     mount()
@@ -77,6 +98,28 @@ describe('I18nProvider', () => {
     expect(api.locale).toBe(locale)
     expect(localStorage.getItem(STORAGE_KEY)).toBe(locale)
     expect(document.documentElement.lang).toBe(lang)
+  })
+
+  it('lets a page that picks a language when it mounts, as an invite link does, win over the saved one', () => {
+    function PicksLao() {
+      const { setLocale } = useTranslation()
+      useLayoutEffect(() => setLocale('lo'), [setLocale])
+
+      return null
+    }
+    localStorage.setItem(STORAGE_KEY, 'th')
+    act(() => {
+      root.render(
+        <I18nProvider>
+          <PicksLao />
+          <Probe />
+        </I18nProvider>,
+      )
+    })
+    expect(api.locale).toBe('lo')
+    expect(api.t('nav.home')).toBe(lo.nav.home)
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('lo')
+    expect(document.documentElement.lang).toBe('lo')
   })
 
   it('returns the key itself when it is missing everywhere', () => {
@@ -93,6 +136,11 @@ describe('I18nProvider', () => {
     mount()
     expect(api.t('register.thankYou', { name: 'Johnny' })).toBe('Thank You, Johnny!')
     expect(api.t('seating.capacity', { current: 3, max: 8 })).toContain('3')
+  })
+
+  it('inserts a param literally, even when it contains $ patterns', () => {
+    mount()
+    expect(api.t('invitation.dear', { name: "Ke$ha $& $' $1" })).toBe("Dear Ke$ha $& $' $1")
   })
 
   it('leaves unmatched placeholders untouched', () => {

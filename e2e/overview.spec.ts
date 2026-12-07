@@ -1,12 +1,22 @@
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
+import { weddingConfig } from '../src/configs/app'
+import { getCalendarEventTimes } from '../src/libs/calendarEvent'
+
+const EVENT = getCalendarEventTimes(new Date(weddingConfig.weddingDate))
 
 test.describe('overview', () => {
-  test('shows the heading, countdown and calendar menu', async ({ page }) => {
+  test('shows the heading, venue, countdown and calendar menu', async ({ page }) => {
     await page.goto('/overview')
     await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+    await expect(page.getByText(weddingConfig.location.venueName, { exact: true })).toBeVisible()
     await expect(page.getByLabel(en.countdown.ariaLabel)).toBeVisible()
     await expect(page.getByRole('button', { name: en.countdown.addToCalendar })).toBeVisible()
+  })
+
+  test('tells guests no alcohol will be served', async ({ page }) => {
+    await page.goto('/overview')
+    await expect(page.getByRole('note')).toHaveText(en.overview.noAlcohol)
   })
 
   test('the register call-to-action goes to /register', async ({ page }) => {
@@ -25,8 +35,11 @@ test.describe('overview', () => {
     const google = page.getByRole('link', { name: en.countdown.googleCalendar })
     await expect(google).toHaveAttribute('target', '_blank')
     await expect(google).toHaveAttribute('rel', /noopener/)
-    await expect(google).toHaveAttribute('href', /dates=20270227T030000Z\/20270227T070000Z/)
-    await expect(page.getByRole('link', { name: /Outlook/ })).toHaveAttribute('href', /startdt=2027-02-27T10:00:00/)
+    await expect(google).toHaveAttribute('href', new RegExp(`dates=${EVENT.startUtc}/${EVENT.endUtc}`))
+    await expect(page.getByRole('link', { name: /Outlook/ })).toHaveAttribute(
+      'href',
+      new RegExp(`startdt=${encodeURIComponent(EVENT.startIso)}&enddt=${encodeURIComponent(EVENT.endIso)}`),
+    )
   })
 
   test('ical download is a valid event on the wedding date', async ({ page }) => {
@@ -41,8 +54,8 @@ test.describe('overview', () => {
     const { readFileSync } = await import('node:fs')
     const ics = readFileSync(path, 'utf8')
     expect(ics).toContain('BEGIN:VCALENDAR')
-    expect(ics).toContain('DTSTART:20270227T030000Z')
-    expect(ics).toContain('DTEND:20270227T070000Z')
+    expect(ics).toContain(`DTSTART:${EVENT.startUtc}`)
+    expect(ics).toContain(`DTEND:${EVENT.endUtc}`)
     expect(ics).toContain('END:VCALENDAR')
   })
 

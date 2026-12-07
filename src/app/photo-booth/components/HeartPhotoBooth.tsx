@@ -196,7 +196,7 @@ export default function HeartPhotoBooth({ onPhotoCaptured }: HeartPhotoBoothProp
         {isLoading && (
           <div className="absolute inset-0 bg-[#3B2A22] z-50 flex flex-col items-center justify-center space-y-4 p-6 text-center text-white">
             <div className="w-12 h-12 border-4 border-[#D4AF37] border-t-transparent rounded-full animate-spin" />
-            <p className="font-lato text-sm tracking-wider uppercase text-[#FAF7F1]/90">
+            <p className="font-cormorant text-sm tracking-wider uppercase text-[#FAF7F1]/90">
               {loadingText}
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function HeartPhotoBooth({ onPhotoCaptured }: HeartPhotoBoothProp
         {/* Error State */}
         {permissionError && (
           <div className="absolute inset-0 bg-[#3B2A22] z-40 flex flex-col items-center justify-center p-6 text-center text-white space-y-3">
-            <p className="text-sm font-lato text-red-300">{permissionError}</p>
+            <p className="text-sm font-cormorant text-red-300">{permissionError}</p>
           </div>
         )}
 

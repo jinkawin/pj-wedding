@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import Countdown from './Countdown'
 import { I18nProvider } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
+import { formatWeddingDateText } from '@/libs/weddingDateText'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -83,8 +84,10 @@ describe('Countdown', () => {
     root = createRoot(container)
   })
 
-  it('shows the date text from config', () => {
+  it('shows the wedding date and time in English', () => {
     render(WEDDING - DAY)
-    expect(container.textContent).toContain(weddingConfig.location.dateTimeText)
+    const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en')
+    expect(container.textContent).toContain(dateText)
+    expect(container.textContent).toContain(timeText)
   })
 })

@@ -5,6 +5,7 @@ import { WreathTopSVG, CardDividerSVG } from '@/assets/svg'
 import { weddingConfig } from '@/configs/app'
 import LanguageSwitcher from '@/components/navigation/LanguageSwitcher'
 import { useTranslation } from '@/locale/I18nContext'
+import { useWeddingDateText } from '@/hooks/useWeddingDateText'
 
 type TimeLeft = {
   days: number
@@ -40,7 +41,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
         {String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-lato uppercase"
+        className="font-cormorant uppercase"
         style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: '#A89070' }}
       >
         {label}
@@ -51,11 +52,13 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 type InvitationCardProps = {
   isVisible: boolean
+  guestName: string | null
   onEnterWebsite: () => void
 }
 
-export default function InvitationCard({ isVisible, onEnterWebsite }: InvitationCardProps) {
+export default function InvitationCard({ isVisible, guestName, onEnterWebsite }: InvitationCardProps) {
   const { t } = useTranslation()
+  const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
   useEffect(() => {
@@ -93,6 +96,15 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
 
       {/* ── Card content ── */}
       <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col items-center text-center gap-2.5 sm:gap-3">
+        {guestName && (
+          <p
+            className="w-full font-cormorant font-semibold italic break-words"
+            style={{ color: '#5C4033', fontSize: '1rem', lineHeight: 1.25, animation: delay(450) }}
+          >
+            {t('invitation.dear', { name: guestName })}
+          </p>
+        )}
+
         {/* Together line */}
         <p
           className="font-cormorant italic"
@@ -154,7 +166,8 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
             className="font-cormorant font-semibold"
             style={{ color: '#5C4033', fontSize: '0.96rem' }}
           >
-            {weddingConfig.location.dateTimeText}
+            <span className="block">{dateText}</span>
+            <span className="block">{timeText}</span>
           </p>
         </div>
 
@@ -167,7 +180,7 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
             Bangkok, Thailand
           </p>
           <p
-            className="font-lato uppercase"
+            className="font-cormorant uppercase"
             style={{ color: '#A89070', fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
           >
             {t('invitation.formalAttire')}
@@ -189,7 +202,7 @@ export default function InvitationCard({ isVisible, onEnterWebsite }: Invitation
 
         {/* RSVP */}
         <button
-          className="w-full font-lato uppercase transition-opacity hover:opacity-80 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="w-full font-cormorant uppercase transition-opacity hover:opacity-80 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           style={{
             background: 'linear-gradient(135deg, #C4714A, #A85E38)',
             color: '#FAF4EB',
