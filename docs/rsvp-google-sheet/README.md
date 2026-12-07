@@ -47,6 +47,42 @@ A script from before the **Elder friendly** column still saves the links, but
 leaves that column out. Deploy the new `Code.gs` to get it; the column is added
 at the end, so links saved earlier stay under the right headers.
 
+## Short invite links (bride-list and groom-list tabs)
+
+Short links such as `https://pj-wedding-kappa.vercel.app/i/k7Qm2xPa` come from
+two tabs you fill in yourself, `bride-list` and `groom-list`. Row 1 of each is
+the header row; every row below it is one guest:
+
+| A | B | C | D | E |
+|---|---|---|---|---|
+| Name (only for you) | Name on card | Language | Elder flag | Link |
+
+- **Name on card** is what the card says after "Dear". Column A is never shown.
+- **Language** is `EN` or `TH`; anything else opens in English.
+- **Elder flag** is `TRUE` for the elder-friendly site, `FALSE` (or empty) for
+  the normal one. A checkbox works too.
+- **Link** is filled in by the script; leave it empty.
+
+To make links: after deploying the new script, reload the sheet, then use the
+**Wedding → Make invite links** menu. Google asks for permission the first time.
+Every row with a name on card and no link gets its own link; existing links are
+never changed. Run it again whenever you add guests.
+
+When a guest opens their link, the website looks the ID up in these two tabs,
+so:
+
+- Fixing a name on card, language or elder flag takes effect the next time the
+  guest opens their link. A guest who already opened it keeps the old name on
+  later visits without the link, until they open it again.
+- Deleting a row, or clearing its link, stops that link greeting the guest;
+  they see the normal invitation instead.
+- Don't rename the tabs, and keep the columns in this order.
+
+The website needs `INVITE_TOKEN_SECRET` set, as for the admin page's links
+([docs/guest-invite-links](../guest-invite-links/README.md#set-up)), on top of
+the two RSVP settings. If the script's `SITE_URL` is not the address guests use,
+change it before making links.
+
 ## Set up (about 5 minutes)
 
 1. **Make a secret.** Any long random text, for example the output of

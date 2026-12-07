@@ -30,6 +30,14 @@ show.
    Then redeploy. For local development, put the same two lines in `.env.local`
    (it is ignored by git).
 
+## Short links from the guest-list tabs
+
+Instead of the admin page, you can list guests in the `bride-list` and
+`groom-list` tabs of the RSVP sheet and get short links such as
+`/i/k7Qm2xPa`, which stay about 45 characters long whatever the name. See
+[docs/rsvp-google-sheet](../rsvp-google-sheet/README.md#short-invite-links-bride-list-and-groom-list-tabs).
+Links from the admin page keep working.
+
 ## Make links
 
 1. Open `/admin` on the site (for example `https://<your-site>/admin`).

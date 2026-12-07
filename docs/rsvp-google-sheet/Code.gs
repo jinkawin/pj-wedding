@@ -20,6 +20,16 @@ const MAX_TEXT_LENGTH = 200
 // Links carry the signed name, so a long Thai name makes a link of 500+ characters.
 const MAX_LINK_LENGTH = 2000
 
+// Short invite links (/i/<id>) come from the guest-list tabs. Row 1 of each is the header row.
+// Columns: A name (only for you), B name on the card, C language (EN or TH), D elder flag (TRUE/FALSE), E link.
+const SITE_URL = 'https://pj-wedding-kappa.vercel.app'
+const GUEST_SHEET_NAMES = ['bride-list', 'groom-list']
+const GUEST_COLUMNS = { nameOnCard: 2, language: 3, elder: 4, link: 5 }
+// No look-alike characters (0/O, 1/l/I), so an ID read aloud cannot be mistaken.
+const INVITE_ID_ALPHABET = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const INVITE_ID_LENGTH = 8
+const INVITE_ID_PATTERN = /\/i\/([A-Za-z0-9]+)\s*$/
+
 function doPost(e) {
   let body
   try {
@@ -31,6 +41,9 @@ function doPost(e) {
   if (SECRET === 'PASTE_THE_SECRET_HERE' || body.secret !== SECRET) {
     return reply({ ok: false, error: 'unauthorized' })
   }
+
+  // Lookups only read, so they never wait for a save to finish.
+  if (body.type === 'invite-lookup') return reply(lookupInvite(body.id))
 
   const lock = LockService.getScriptLock()
   lock.waitLock(10000)
@@ -70,6 +83,83 @@ function saveInviteLinks(links) {
   }
 
   return { ok: true, saved: rows.length }
+}
+
+// Adds a Wedding menu to the sheet, to fill in links for new guests.
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Wedding').addItem('Make invite links', 'makeInviteLinks').addToUi()
+}
+
+// Gives every guest row that has a name on the card but no link yet its own short link.
+function makeInviteLinks() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  const sheets = GUEST_SHEET_NAMES.map((name) => spreadsheet.getSheetByName(name)).filter(Boolean)
+  const usedIds = new Set()
+  sheets.forEach((sheet) => guestRows(sheet).forEach((row) => row.id && usedIds.add(row.id)))
+
+  let made = 0
+  sheets.forEach((sheet) => {
+    guestRows(sheet).forEach((row) => {
+      if (!row.nameOnCard || row.link) return
+      let id = newInviteId()
+      while (usedIds.has(id)) id = newInviteId()
+      usedIds.add(id)
+      sheet.getRange(row.rowNumber, GUEST_COLUMNS.link).setValue(SITE_URL + '/i/' + id)
+      made++
+    })
+  })
+  const missing = GUEST_SHEET_NAMES.filter((name) => !spreadsheet.getSheetByName(name))
+  const note = missing.length ? '\nTabs not found: ' + missing.join(', ') : ''
+  SpreadsheetApp.getUi().alert(made === 1 ? '1 new link made.' + note : made + ' new links made.' + note)
+}
+
+// The guest behind a short link's ID, as the website asks for it on the guest's visit.
+function lookupInvite(id) {
+  if (typeof id !== 'string' || !/^[A-Za-z0-9]{1,32}$/.test(id)) return { ok: true, found: false }
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  for (const name of GUEST_SHEET_NAMES) {
+    const sheet = spreadsheet.getSheetByName(name)
+    const row = sheet && guestRows(sheet).find((guest) => guest.id === id)
+    if (row) {
+      return { ok: true, found: true, nameOnCard: row.nameOnCard, language: row.language, elder: row.elder }
+    }
+  }
+
+  return { ok: true, found: false }
+}
+
+function guestRows(sheet) {
+  const lastRow = sheet.getLastRow()
+  if (lastRow < 2) return []
+
+  return sheet
+    .getRange(2, 1, lastRow - 1, GUEST_COLUMNS.link)
+    .getValues()
+    .map((values, index) => {
+      const link = String(values[GUEST_COLUMNS.link - 1]).trim()
+      const match = link.match(INVITE_ID_PATTERN)
+      const elder = values[GUEST_COLUMNS.elder - 1]
+
+      return {
+        rowNumber: index + 2,
+        nameOnCard: String(values[GUEST_COLUMNS.nameOnCard - 1]).trim(),
+        language: String(values[GUEST_COLUMNS.language - 1]).trim().toLowerCase(),
+        elder: elder === true || String(elder).trim().toLowerCase() === 'true',
+        link,
+        id: match ? match[1] : '',
+      }
+    })
+}
+
+// Random bytes come from Google's UUIDs, which are made for being unguessable.
+function newInviteId() {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid())
+  let id = ''
+  for (let i = 0; i < INVITE_ID_LENGTH; i++) {
+    id += INVITE_ID_ALPHABET[(bytes[i] + 256) % INVITE_ID_ALPHABET.length]
+  }
+
+  return id
 }
 
 function getSheet(name, headerNames) {
