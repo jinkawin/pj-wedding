@@ -14,6 +14,16 @@ test.describe('about', () => {
     await expect(page.getByRole('heading', { level: 2, name: en.about.groom.name })).toBeVisible()
   })
 
+  test('each profile shows its family as bullets, work and motto', async ({ page }) => {
+    for (const person of [en.about.bride, en.about.groom]) {
+      for (const line of person.family.split('\n')) {
+        await expect(page.getByRole('listitem').filter({ hasText: line })).toBeVisible()
+      }
+      await expect(page.getByRole('listitem').filter({ hasText: person.work })).toBeVisible()
+      await expect(page.getByText(person.motto)).toBeVisible()
+    }
+  })
+
   test('bride tab shows only the bride', async ({ page }) => {
     await page.getByRole('button', { name: en.about.tabs.bride }).click()
     await expect(page.getByRole('heading', { level: 2, name: en.about.bride.name })).toBeVisible()
@@ -30,6 +40,17 @@ test.describe('about', () => {
     await page.getByRole('button', { name: en.about.tabs.story }).click()
     await expect(page.getByRole('heading', { level: 2, name: en.about.story.title })).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: en.about.bride.name })).toHaveCount(0)
+  })
+
+  test('story tab lists every question with both answers', async ({ page }) => {
+    await page.getByRole('button', { name: en.about.tabs.story }).click()
+    const questions = Object.values(en.about.story.qa)
+    await expect(page.getByRole('heading', { level: 3 })).toHaveCount(questions.length)
+    for (const { question, bride, groom } of questions) {
+      const item = page.getByRole('listitem').filter({ hasText: question })
+      await expect(item).toContainText(bride)
+      await expect(item).toContainText(groom)
+    }
   })
 
   test('profile images load', async ({ page }) => {

@@ -53,46 +53,98 @@
             "groom": "认识新郎 (Jinkawin)",
             "story": "我们的故事 & 问答"
         },
+        "profile": {
+            "familyTitle": "家庭",
+            "bornTitle": "出生",
+            "educationTitle": "教育背景",
+            "workTitle": "工作",
+            "hobbiesTitle": "爱好",
+            "mottoTitle": "人生格言"
+        },
         "bride": {
             "role": "新娘",
             "name": "Parima S. (Priw)",
-            "traits": "热心 • 富有创意 • 咖啡爱好者",
-            "parentsTitle": "家庭与父母",
-            "parentsText": "Somchai 与 Wanida S. 之女，在曼谷长大，热爱艺术与家庭聚会。",
-            "hobbiesTitle": "兴趣与爱好",
-            "hobbiesText": "烘焙酸种面包、植物水彩画，以及探索泰国各地的宝藏咖啡馆。",
-            "quoteTitle": "新郎眼中的她",
-            "quoteText": "“Parima 为她走进的每一个房间带来温暖与欢笑。她的善良与贴心让我每天都想成为更好的人。”"
+            "traits": "ISTJ • 项目经理 • 书虫",
+            "family": "家中两个孩子中的长女\n父亲：Itsara（Ra）S. 先生\n母亲：Siriporn（Nid）S. 女士",
+            "born": "1990年7月28日，生于曼谷",
+            "education": "泰国农业大学理学院计算机科学学士（二等荣誉）",
+            "work": "TrueMoney 项目经理",
+            "hobbies": "阅读 #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
+            "motto": "“Set your own future by yourself”"
         },
         "groom": {
             "role": "新郎",
             "name": "Jinkawin P. (Win)",
-            "traits": "沉稳细心 • 科技爱好者 • 摄影师",
-            "parentsTitle": "家庭与父母",
-            "parentsText": "Prasert 与 Chintana P. 之子，热心助人，热爱科技。",
-            "hobbiesTitle": "兴趣与爱好",
-            "hobbiesText": "风光摄影、客制化机械键盘、户外登山，以及手冲咖啡。",
-            "quoteTitle": "新娘眼中的他",
-            "quoteText": "“Jinkawin 是我坚实的依靠。他很有耐心，了解后会发现他非常幽默，总是知道如何让我的心情变得明朗。”"
+            "traits": "INTJ • 技术主管 • 健身爱好者",
+            "family": "家中两个孩子中的长子\n父亲：Thanatpong（Tong）P. 先生\n母亲：Kanchisa（Oy）P. 女士",
+            "born": "1993年11月21日，生于曼谷",
+            "education": "玛希隆大学信息与通信技术学院（ICT）计算机科学学士\n英国苏格兰格拉斯哥大学计算机科学硕士（二等荣誉）",
+            "work": "KBTG（开泰商业科技集团）技术主管",
+            "hobbies": "健身",
+            "motto": "“ช่างแม่x”"
         },
         "story": {
             "category": "爱情之旅",
-            "title": "相识故事 & 趣味问答",
-            "firstMetTitle": "初次相遇",
-            "firstMetText": "2021年在曼谷阿里区一家温馨的咖啡馆，因冷萃咖啡而结缘。",
-            "proposalTitle": "求婚时刻",
-            "proposalText": "2024年底在清迈山间漫步赏落日时。",
-            "sharedDreamTitle": "共同梦想",
-            "sharedDreamText": "建设一个充满艺术、旅行回忆与家庭温暖的家。",
-            "triviaTitle": "亲友趣味问答",
-            "q1": "问：谁先主动的？",
-            "a1": "Jinkawin！他第一次主动邀请 Parima 一起去看摄影展。",
-            "q2": "问：谁厨艺更好？",
-            "a2": "Parima 精通各种甜点与烘焙，而 Jinkawin 则负责周末美味的意面！",
-            "q3": "问：最喜欢的共同旅行？",
-            "a3": "秋季赏枫时节探索京都的历史街区。",
-            "q4": "问：最喜欢的日常仪式？",
-            "a4": "每个周日早晨一起手冲咖啡。"
+            "title": "问答：认识我们",
+            "brideLabel": "Priw",
+            "groomLabel": "Win",
+            "qa": {
+                "firstMet": {
+                    "question": "第一次在哪里见面？当时是什么感觉？",
+                    "bride": "REDLAB。“代码能不能写好一点？整天就会制造 bug！”",
+                    "groom": "这个 PM 是谁？为什么总追着要进度，好烦。还喜欢拿着美工刀威胁人，踢一脚再问什么时候做完。"
+                },
+                "gotCloser": {
+                    "question": "感情是怎么发展起来的？",
+                    "bride": "爬山、进林子、漂流，被拖去健身，还有风雨无阻的接送（Uber）。",
+                    "groom": "捉弄她、故意惹她、偷拍她的丑照。"
+                },
+                "animal": {
+                    "question": "如果把对方比作一种动物，会是什么？为什么？",
+                    "bride": "公牛，肌肉结实，一旦脱线就会冲向红布。",
+                    "groom": "哥斯拉，随时准备喷火。"
+                },
+                "theOne": {
+                    "question": "什么时候确定对方就是要结婚的人？",
+                    "bride": "-",
+                    "groom": "-"
+                },
+                "future": {
+                    "question": "未来想一起做什么？",
+                    "bride": "环游世界",
+                    "groom": "爬遍所有著名的山"
+                },
+                "fear": {
+                    "question": "最害怕的动物是什么？",
+                    "bride": "马蜂 / 壁虎",
+                    "groom": "蜘蛛"
+                },
+                "island": {
+                    "question": "如果流落荒岛只能带一样东西，你觉得对方会带什么？",
+                    "bride": "哑铃",
+                    "groom": "一大堆书"
+                },
+                "otherJob": {
+                    "question": "如果不做现在的工作，你觉得对方会做什么？",
+                    "bride": "健身教练",
+                    "groom": "图书管理员"
+                },
+                "tools": {
+                    "question": "筹备这场婚礼的主要工具",
+                    "bride": "Google Sheets / Photos / Calendar / Drive",
+                    "groom": "Claude Code, GitHub, GitKraken, Google API"
+                },
+                "outfit": {
+                    "question": "希望对方在婚礼当天穿什么？",
+                    "bride": "新娘婚纱",
+                    "groom": "充气恐龙服"
+                },
+                "message": {
+                    "question": "给正在阅读的宾客的一句话",
+                    "bride": "感谢每一段让我们相识的友谊时光。",
+                    "groom": "能读到这里真厉害，换我大概读不到这儿。"
+                }
+            }
         },
         "backToOverview": "← 返回概览"
     },
