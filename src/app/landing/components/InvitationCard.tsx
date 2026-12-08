@@ -41,8 +41,8 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
         {String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-cormorant uppercase"
-        style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: '#A89070' }}
+        className="font-cormorant uppercase text-[#A89070]"
+        style={{ fontSize: '0.6rem', letterSpacing: '0.15em' }}
       >
         {label}
       </span>
@@ -52,11 +52,13 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 type InvitationCardProps = {
   isVisible: boolean
+  /** Added to every line's fade-in, so the lines wait for the card to come out of the envelope. */
+  revealDelayMs?: number
   guestName: string | null
   onEnterWebsite: () => void
 }
 
-export default function InvitationCard({ isVisible, guestName, onEnterWebsite }: InvitationCardProps) {
+export default function InvitationCard({ isVisible, revealDelayMs = 0, guestName, onEnterWebsite }: InvitationCardProps) {
   const { t } = useTranslation()
   const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
@@ -72,20 +74,14 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
   }, [isVisible])
 
   const delay = (ms: number) =>
-    isVisible ? `fadeInUp 450ms ease-out ${ms}ms both` : undefined
+    isVisible ? `fadeInUp 450ms ease-out ${revealDelayMs + ms}ms both` : undefined
 
   return (
-    <div
-      className="relative w-full"
-      style={{
-        background: '#FAF7F1',
-        border: '1px solid #DDD5C0',
-        borderRadius: '2px',
-        boxShadow: '0 4px 32px rgba(0,0,0,0.18)',
-      }}
-    >
+    // The envelope's card is the paper; this lays the words out on it. Not positioned, so the language switcher
+    // sits in the corner of the whole card.
+    <div className="w-full">
       {/* ── Top bar: Language switcher ── */}
-      <div className="absolute top-3 right-4 z-20" style={{ animation: delay(400) }}>
+      <div className="absolute top-6 right-6 z-20" style={{ animation: delay(400) }}>
         <LanguageSwitcher />
       </div>
 
@@ -107,9 +103,8 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
 
         {/* Together line */}
         <p
-          className="font-cormorant italic"
+          className="font-cormorant italic text-[#A89070]"
           style={{
-            color: '#A89070',
             fontSize: '0.68rem',
             lineHeight: 1.2,
             letterSpacing: '0.25em',
@@ -177,11 +172,11 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
             className="font-cormorant font-semibold italic"
             style={{ color: '#5C4033', fontSize: '1.02rem' }}
           >
-            Bangkok, Thailand
+            {weddingConfig.location.venueName}
           </p>
           <p
-            className="font-cormorant uppercase"
-            style={{ color: '#A89070', fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
+            className="font-cormorant uppercase text-[#A89070]"
+            style={{ fontSize: '0.58rem', letterSpacing: '0.16em', marginTop: '2px' }}
           >
             {t('invitation.formalAttire')}
           </p>
@@ -223,9 +218,8 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
 
         {/* Footer */}
         <p
-          className="font-cormorant italic"
+          className="font-cormorant italic text-[#A89070]"
           style={{
-            color: '#A89070',
             fontSize: '0.72rem',
             animation: delay(1220),
           }}

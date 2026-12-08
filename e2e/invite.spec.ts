@@ -22,7 +22,8 @@ const inviteSecret = () => {
   return secret
 }
 
-const signForTest = (guestName: string, locale: Locale = 'en') => signInviteToken({ guestName, locale }, inviteSecret())
+const signForTest = (guestName: string, locale: Locale = 'en', elder = false) =>
+  signInviteToken({ guestName, locale, elder }, inviteSecret())
 
 /** A link made before links carried a language: the token holds only the name. */
 const signWithoutLanguage = (guestName: string) =>
@@ -32,9 +33,9 @@ const inviteUrl = (token: string) => `/?invite=${encodeURIComponent(token)}`
 
 const dear = (dictionary: typeof en, guestName: string) => dictionary.invitation.dear.replace('{{name}}', guestName)
 
-/** Opens the envelope and waits for the card, whose button is labelled in the card's language. */
+/** Breaks the seal and waits for the card; the seal and the card's button are both labelled in the card's language. */
 const openEnvelope = async (page: Page, dictionary: typeof en = en) => {
-  await page.getByRole('button', { name: 'Open the wedding invitation' }).click()
+  await page.getByRole('button', { name: dictionary.invitation.openAria }).click()
   await expect(page.getByRole('button', { name: dictionary.invitation.enterWebsite })).toBeVisible({ timeout: 10_000 })
 }
 
@@ -50,30 +51,33 @@ type Invite = Guest & { token: string }
 const nameFields = (page: Page) => page.getByRole('textbox', { name: /^Guest name \d+$/ })
 const guestNameField = (page: Page, row: number) => page.getByRole('textbox', { name: `Guest name ${row}`, exact: true })
 const languageField = (page: Page, row: number) => page.getByRole('combobox', { name: `Language for guest ${row}`, exact: true })
+const elderField = (page: Page, row: number) => page.getByRole('checkbox', { name: `Elder-friendly for guest ${row}`, exact: true })
 
-/** Types each name in its own row, adding rows as it goes, and picks each language that is given. */
-async function typeGuests(page: Page, guests: { name: string; language?: string }[]) {
-  for (const [index, { name, language }] of guests.entries()) {
+/** Types each name in its own row, adding rows as it goes, and picks each language and elder choice that is given. */
+async function typeGuests(page: Page, guests: { name: string; language?: string; elder?: boolean }[]) {
+  for (const [index, { name, language, elder }] of guests.entries()) {
     if (index > 0) {
       await page.getByRole('button', { name: 'Add another name' }).click()
       await expect(guestNameField(page, index + 1)).toBeFocused()
     }
     await guestNameField(page, index + 1).fill(name)
     if (language) await languageField(page, index + 1).selectOption({ label: language })
+    if (elder) await elderField(page, index + 1).check()
   }
 }
 
 const menuLabel = (locale: Locale) => LOCALES.find(({ code }) => code === locale)!.label
 
 const typeInvites = (page: Page, guests: Guest[]) =>
-  typeGuests(page, guests.map(({ guestName, locale }) => ({ name: guestName, language: menuLabel(locale) })))
+  typeGuests(page, guests.map(({ guestName, locale, elder }) => ({ name: guestName, language: menuLabel(locale), elder })))
 
 const signInvites = (guests: Guest[]) =>
   Promise.all(guests.map(async (guest): Promise<Invite> => ({ ...guest, token: await signForTest(guest.guestName, guest.locale) })))
 
-const toLink = ({ guestName, locale, token }: Invite) => ({
+const toLink = ({ guestName, locale, elder, token }: Invite) => ({
   guestName,
   locale,
+  elder,
   url: `http://localhost:3000/?invite=${encodeURIComponent(token)}`,
 })
 
@@ -150,12 +154,17 @@ test.describe('guest invite links', () => {
     errors,
   }) => {
     await saveLanguageBeforeLoad(page, 'th')
-    // Every frame, note the language of the card's button whenever the opened card is showing.
+    // Every frame, note the language of the seal while the envelope is shut, and of the card's button once it opens.
     await page.addInitScript(() => {
+      const sealLabels = new Set<string>()
       const labels = new Set<string>()
-      Object.assign(window, { openCardLabels: labels })
+      Object.assign(window, { openCardLabels: labels, sealLabels })
       const note = () => {
-        const button = document.querySelector('[aria-hidden="false"] button[aria-label]:not([aria-label^="Open the"])')
+        const seal = document.querySelector('[data-phase="sealed"] > button[aria-label]')
+        if (seal) sealLabels.add(seal.getAttribute('aria-label') ?? '')
+        const button = document.querySelector(
+          '[data-phase]:not([data-phase="sealed"]) [data-testid="invitation-card"] button[aria-label]',
+        )
         if (button) labels.add(button.getAttribute('aria-label') ?? '')
         requestAnimationFrame(note)
       }
@@ -167,8 +176,12 @@ test.describe('guest invite links', () => {
     await expect(page.getByText(dear(lo, 'Khun Noy'), { exact: true })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'lo')
     expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBe('lo')
-    const openCardLabels = await page.evaluate(() => [...(window as unknown as { openCardLabels: Set<string> }).openCardLabels])
-    expect(openCardLabels).toEqual([lo.invitation.enterWebsite])
+    const seen = await page.evaluate(() => {
+      const { openCardLabels, sealLabels } = window as unknown as Record<'openCardLabels' | 'sealLabels', Set<string>>
+
+      return { card: [...openCardLabels], seal: [...sealLabels] }
+    })
+    expect(seen).toEqual({ seal: [lo.invitation.openAria], card: [lo.invitation.enterWebsite] })
     expect(errors).toEqual([])
   })
 
@@ -280,6 +293,36 @@ test.describe('guest invite links', () => {
     expect(errors).toEqual([])
   })
 
+  test('an elder-friendly link opens the whole site in larger, plainer text from the first paint', async ({ page, errors }) => {
+    const response = await page.goto(inviteUrl(await signForTest('Grandma Mali', 'en', true)))
+    // On the server's very first answer, so the guest never sees the small-text site first.
+    expect(await response!.text()).toMatch(/<html[^>]* data-elder=""/)
+    await expect(page.locator('html')).toHaveCSS('font-size', '20px')
+    await openEnvelope(page)
+    await page.getByRole('button', { name: en.invitation.enterWebsite }).click()
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByText('Dear Grandma Mali', { exact: true })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('data-elder', '')
+    await expect(page.getByText(en.overview.description)).toHaveCSS('font-family', /Google Sans/)
+
+    await page.goto('/location')
+    await expect(page.locator('html')).toHaveAttribute('data-elder', '')
+    expect(errors).toEqual([])
+  })
+
+  test('other links keep the site as it is, and a newer one turns elder-friendly off', async ({ page, errors }) => {
+    await page.goto(inviteUrl(await signForTest('Khun Napat')))
+    await expect(page.locator('html')).not.toHaveAttribute('data-elder')
+    await expect(page.locator('html')).toHaveCSS('font-size', '16px')
+
+    await page.goto(inviteUrl(await signForTest('Grandma Mali', 'en', true)))
+    await expect(page.locator('html')).toHaveAttribute('data-elder', '')
+    await page.goto(inviteUrl(await signForTest('Khun Napat')))
+    await page.goto('/overview')
+    await expect(page.locator('html')).not.toHaveAttribute('data-elder')
+    expect(errors).toEqual([])
+  })
+
   const SMALL_PHONES = [
     { width: 375, height: 667 },
     { width: 360, height: 640 },
@@ -287,10 +330,11 @@ test.describe('guest invite links', () => {
   const LONG_NAME = 'Khun Somchai Jaidee and Family of Bangkok'
 
   for (const viewport of SMALL_PHONES) {
-    for (const guestName of [null, LONG_NAME]) {
-      test(`the whole card fits a ${viewport.width}x${viewport.height} phone ${guestName ? 'with a long name' : 'without a name'}`, async ({ page, errors }) => {
+    for (const [guestName, elder] of [[null, false], [LONG_NAME, false], [LONG_NAME, true]] as const) {
+      const who = guestName ? `with a long name${elder ? ', elder-friendly' : ''}` : 'without a name'
+      test(`the whole card fits a ${viewport.width}x${viewport.height} phone ${who}`, async ({ page, errors }) => {
         await page.setViewportSize(viewport)
-        await page.goto(guestName ? inviteUrl(await signForTest(guestName)) : '/')
+        await page.goto(guestName ? inviteUrl(await signForTest(guestName, 'en', elder)) : '/')
         await openEnvelope(page)
         if (guestName) await expect(page.getByText(`Dear ${guestName}`, { exact: true })).toBeVisible()
         // The footer fades in last, after the card has finished rising, so the layout is final once it is opaque.
@@ -314,7 +358,7 @@ test.describe('guest invite links', () => {
     await page.getByLabel('Password').fill(process.env.ADMIN_PASSWORD ?? '')
     await typeGuests(page, [
       { name: '  Khun Malee  ' },
-      { name: 'คุณสมหญิง ใจดี', language: 'ไทย' },
+      { name: 'คุณสมหญิง ใจดี', language: 'ไทย', elder: true },
       { name: 'Khun Napat', language: 'ລາວ' },
     ])
     await page.getByRole('button', { name: 'Generate links' }).click()
@@ -331,6 +375,9 @@ test.describe('guest invite links', () => {
       await expect(item.getByText(name, { exact: true })).toBeVisible()
       await expect(item.getByText(language, { exact: true })).toBeVisible()
     }
+    await expect(newest.getByText('Elder-friendly', { exact: true })).toHaveCount(1)
+    await expect(newest.getByRole('listitem').nth(1).getByText('Elder-friendly', { exact: true })).toBeVisible()
+    await expect(elderField(page, 1)).not.toBeChecked()
     await expect(nameFields(page)).toHaveCount(1)
     await expect(guestNameField(page, 1)).toHaveValue('')
     await expect(guestNameField(page, 1)).toBeFocused()
@@ -355,6 +402,7 @@ test.describe('guest invite links', () => {
     await openEnvelope(page, th)
     await expect(page.getByText(dear(th, 'คุณสมหญิง ใจดี'), { exact: true })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'th')
+    await expect(page.locator('html')).toHaveAttribute('data-elder', '')
     expect(errors).toEqual([])
   })
 
@@ -416,11 +464,11 @@ test.describe('guest invite links', () => {
 
   test('admin saves the new links to the Google Sheet, and later only the unsaved ones', async ({ page, errors }) => {
     const firstBatch = await signInvites([
-      { guestName: 'Khun Malee', locale: 'en' },
-      { guestName: 'คุณสมหญิง ใจดี', locale: 'th' },
-      { guestName: 'Khun Napat', locale: 'lo' },
+      { guestName: 'Khun Malee', locale: 'en', elder: false },
+      { guestName: 'คุณสมหญิง ใจดี', locale: 'th', elder: true },
+      { guestName: 'Khun Napat', locale: 'lo', elder: false },
     ])
-    const secondBatch = await signInvites([{ guestName: 'Khun Dao', locale: 'hi' }])
+    const secondBatch = await signInvites([{ guestName: 'Khun Dao', locale: 'hi', elder: true }])
     const sent = await answerAdminActions(page, {
       generate: [firstBatch, secondBatch],
       save: ['{"ok":true,"saved":3}', '{"ok":true,"saved":1}'],
@@ -431,7 +479,7 @@ test.describe('guest invite links', () => {
     await page.getByRole('button', { name: 'Generate links' }).click()
     await expect(page.getByRole('group', { name: 'Newest links' }).getByRole('listitem')).toHaveCount(3)
     expect(sent.generate).toEqual([
-      { password: WRONG_PASSWORD, guests: firstBatch.map(({ guestName, locale }) => ({ guestName, locale })) },
+      { password: WRONG_PASSWORD, guests: firstBatch.map(({ guestName, locale, elder }) => ({ guestName, locale, elder })) },
     ])
     await expect(page.getByText('Saved', { exact: true })).toHaveCount(0)
 
@@ -453,9 +501,9 @@ test.describe('guest invite links', () => {
 
   test('admin says when the Google Sheet script is out of date', async ({ page, errors }) => {
     const invites = await signInvites([
-      { guestName: 'Khun Malee', locale: 'en' },
-      { guestName: 'Khun Napat', locale: 'en' },
-      { guestName: 'Khun Dao', locale: 'en' },
+      { guestName: 'Khun Malee', locale: 'en', elder: false },
+      { guestName: 'Khun Napat', locale: 'en', elder: false },
+      { guestName: 'Khun Dao', locale: 'en', elder: false },
     ])
     const sent = await answerAdminActions(page, {
       generate: [invites],

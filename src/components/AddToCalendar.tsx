@@ -24,7 +24,7 @@ return () => document.removeEventListener('mousedown', handleClickOutside)
 
   const title = 'Parima & Jinkawin Wedding'
   const description = 'Join us in celebrating the wedding of Parima & Jinkawin!'
-  const location = `${weddingConfig.location.venueName}, Bangkok, Thailand`
+  const location = `${weddingConfig.location.venueName}, ${weddingConfig.location.area}`
 
   const { startUtc: startTimeUtc, endUtc: endTimeUtc, startIso, endIso } = getCalendarEventTimes(
     new Date(weddingConfig.weddingDate),

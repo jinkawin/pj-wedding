@@ -8,6 +8,7 @@
         "gallery": "Galeri",
         "story": "Kisah Kami",
         "photoBooth": "Photo Booth",
+        "guestPhotos": "Foto Tamu",
         "more": "Lainnya",
         "close": "Tutup"
     },
@@ -16,7 +17,10 @@
         "together": "Bersama keluarga besar kedua mempelai",
         "formalAttire": "Mohon Berbusana Formal",
         "enterWebsite": "Masuk ke Situs",
-        "lookForward": "Kami menantikan kehadiran Anda untuk berbagi kebahagiaan bersama"
+        "lookForward": "Kami menantikan kehadiran Anda untuk berbagi kebahagiaan bersama",
+        "loveLetterFrom": "Sepucuk surat cinta dari",
+        "tapToOpen": "Ketuk segel untuk membuka",
+        "openAria": "Buka undangan pernikahan"
     },
     "countdown": {
         "title": "Menghitung hari menuju hari bahagia kami",
@@ -40,7 +44,6 @@
     "location": {
         "category": "Lokasi & Petunjuk Arah",
         "title": "Lokasi Pernikahan",
-        "city": "Bangkok, Thailand",
         "openMaps": "Buka di Google Maps ↗"
     },
     "about": {
@@ -239,5 +242,33 @@
             "doubleShots": "Double Shots (2 foto)",
             "singleShot": "Single Shot (1 foto)"
         }
+    },
+    "guestPhotos": {
+        "subtitle": "Dibagikan oleh Anda",
+        "title": "Foto Tamu",
+        "description": "Abadikan momen hari ini. Fotonya langsung terkirim ke kami, dan akan kami pasang di dinding foto untuk dinikmati semua.",
+        "nicknameLabel": "Nama panggilan Anda",
+        "nicknameHint": "Foto Anda disimpan dengan nama ini.",
+        "openCamera": "Buka kamera",
+        "snappingAs": "Memotret sebagai {{name}}.",
+        "changeName": "Ganti nama",
+        "cameraPreview": "Pratinjau kamera",
+        "yourPhoto": "Foto yang baru Anda ambil",
+        "snap": "Ambil foto",
+        "flip": "Ganti kamera",
+        "sending": "Mengirim…",
+        "sent": "Terkirim! Foto akan muncul di dinding setelah kami melihatnya.",
+        "failed": "Gagal mengirim. Silakan coba lagi.",
+        "retry": "Coba lagi",
+        "retake": "Foto ulang",
+        "another": "Ambil lagi",
+        "snapsLeft": "Sisa {{count}} foto",
+        "limitReached": "Anda sudah membagikan {{count}} foto. Terima kasih!",
+        "cameraBlocked": "Kamera tidak bisa dibuka. Izinkan situs ini memakai kamera, lalu coba lagi.",
+        "viewWall": "Dinding",
+        "viewSlideshow": "Tayangan slide",
+        "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
+        "fullscreen": "Layar penuh",
+        "photoAlt": "Foto yang dibagikan oleh tamu"
     }
 }

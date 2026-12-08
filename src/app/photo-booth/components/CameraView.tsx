@@ -144,7 +144,7 @@ export default function CameraView({ selectedFrame, onPhotoCaptured }: CameraVie
       ctx.fillText('PARIMA × JINKAWIN', width / 2, padding * 2)
 
       ctx.font = `${Math.round(height * 0.028)}px sans-serif`
-      ctx.fillText('BANGKOK • THAILAND', width / 2, height - padding * 1.2)
+      ctx.fillText('SAMUT SAKHON • THAILAND', width / 2, height - padding * 1.2)
     }
 
     ctx.restore()

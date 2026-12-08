@@ -7,6 +7,7 @@ export const NAV_ROUTES = [
   { path: '/about', key: 'about' },
   { path: '/register', key: 'register' },
   { path: '/photo-booth', key: 'photoBooth' },
+  { path: '/guest-photos', key: 'guestPhotos' },
 ] as const
 
 export const LOCALES = [

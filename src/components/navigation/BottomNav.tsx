@@ -13,7 +13,7 @@ import type { Locale } from '@/locale/locales'
 const SMALL_TAB_TEXT_LOCALES: ReadonlySet<Locale> = new Set(['th', 'lo'])
 
 const tabClassName = (isActive: boolean, locale: Locale) =>
-  `flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 font-cormorant leading-tight whitespace-nowrap transition-colors ${
+  `bottom-tab flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-2 font-cormorant leading-tight whitespace-nowrap transition-colors ${
     SMALL_TAB_TEXT_LOCALES.has(locale) ? 'text-caption' : 'text-body'
   } ${isActive ? 'font-semibold text-accent' : 'text-ink-soft'}`
 

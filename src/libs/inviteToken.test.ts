@@ -9,7 +9,8 @@ const otherSecret = readInviteSecret({ INVITE_TOKEN_SECRET: 'a-different-secret-
 
 const base64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
 
-const signGuest = (guestName: string, signingSecret = secret) => signInviteToken({ guestName, locale: 'en' }, signingSecret)
+const signGuest = (guestName: string, signingSecret = secret) =>
+  signInviteToken({ guestName, locale: 'en', elder: false }, signingSecret)
 
 /** The guest name the token shows, or null when it shows none. */
 const readName = async (token: string) => (await readInvite(token, secret))?.guestName ?? null
@@ -31,24 +32,51 @@ describe('readInviteSecret', () => {
 
 describe('invite tokens', () => {
   it('reads back the guest name and language it signed', async () => {
-    const token = await signInviteToken({ guestName: 'Somchai Jaidee', locale: 'lo' }, secret)
+    const token = await signInviteToken({ guestName: 'Somchai Jaidee', locale: 'lo', elder: false }, secret)
 
-    expect(await readInvite(token, secret)).toEqual({ guestName: 'Somchai Jaidee', locale: 'lo' })
+    expect(await readInvite(token, secret)).toEqual({ guestName: 'Somchai Jaidee', locale: 'lo', elder: false })
+  })
+
+  it('reads back an elder-friendly link as elder', async () => {
+    const token = await signInviteToken({ guestName: 'Grandma Mali', locale: 'th', elder: true }, secret)
+
+    expect(await readInvite(token, secret)).toEqual({ guestName: 'Grandma Mali', locale: 'th', elder: true })
+  })
+
+  it('leaves the elder claim out of other links, so they stay as short as before', async () => {
+    const token = await signGuest('Somchai')
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString())
+
+    expect(payload).not.toHaveProperty('elder')
+  })
+
+  it('reads anything but a true elder claim as not elder', async () => {
+    for (const elder of ['true', 1, 'yes', null]) {
+      expect((await readInvite(await signClaims({ name: 'Somchai', lang: 'en', elder }), secret))?.elder).toBe(false)
+    }
   })
 
   it('round-trips a Thai name', async () => {
-    const token = await signInviteToken({ guestName: 'คุณสมหญิง ใจดี', locale: 'th' }, secret)
+    const token = await signInviteToken({ guestName: 'คุณสมหญิง ใจดี', locale: 'th', elder: false }, secret)
 
-    expect(await readInvite(token, secret)).toEqual({ guestName: 'คุณสมหญิง ใจดี', locale: 'th' })
+    expect(await readInvite(token, secret)).toEqual({ guestName: 'คุณสมหญิง ใจดี', locale: 'th', elder: false })
   })
 
   it('reads a link made before links carried a language as having no language', async () => {
-    expect(await readInvite(await signClaims({ name: 'Somchai' }), secret)).toEqual({ guestName: 'Somchai', locale: null })
+    expect(await readInvite(await signClaims({ name: 'Somchai' }), secret)).toEqual({
+      guestName: 'Somchai',
+      locale: null,
+      elder: false,
+    })
   })
 
   it('keeps the name but drops a language the site no longer offers, or one that is not a language', async () => {
     for (const lang of ['jp', 'constructor', '', 42, null]) {
-      expect(await readInvite(await signClaims({ name: 'Somchai', lang }), secret)).toEqual({ guestName: 'Somchai', locale: null })
+      expect(await readInvite(await signClaims({ name: 'Somchai', lang }), secret)).toEqual({
+        guestName: 'Somchai',
+        locale: null,
+        elder: false,
+      })
     }
   })
 
@@ -56,9 +84,11 @@ describe('invite tokens', () => {
     const [header, , signature] = (await signGuest('Somchai')).split('.')
     const forgedName = [header, base64url({ name: 'Mallory', lang: 'en', iat: 1 }), signature].join('.')
     const forgedLanguage = [header, base64url({ name: 'Somchai', lang: 'lo', iat: 1 }), signature].join('.')
+    const forgedElder = [header, base64url({ name: 'Somchai', lang: 'en', elder: true, iat: 1 }), signature].join('.')
 
     expect(await readInvite(forgedName, secret)).toBeNull()
     expect(await readInvite(forgedLanguage, secret)).toBeNull()
+    expect(await readInvite(forgedElder, secret)).toBeNull()
   })
 
   it('rejects a token signed with another secret', async () => {

@@ -6,10 +6,10 @@ import en from '../src/locale/en/translations.json'
 const hiddenItems = NAV_ITEMS.filter((item) => HIDDEN_PAGES.includes(item.href))
 
 test.describe('page flags', () => {
-  test.skip(hiddenItems.length === 0, 'no DISABLE_PAGE_* flag is "true" in the env files')
+  test.skip(hiddenItems.length === 0, 'no page is turned off by a DISABLE_PAGE_* or ENABLE_PAGE_* flag in the env files')
 
   for (const item of hiddenItems) {
-    test(`${item.href} shows not found while its flag is on`, async ({ page, errors }) => {
+    test(`${item.href} shows not found while its flag turns it off`, async ({ page, errors }) => {
       const response = await page.goto(item.href)
       expect(response?.status()).toBe(404)
       errors.length = 0

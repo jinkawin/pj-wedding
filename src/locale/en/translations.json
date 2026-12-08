@@ -8,6 +8,7 @@
     "gallery": "Gallery",
     "story": "Our Story",
     "photoBooth": "Photo Booth",
+    "guestPhotos": "Guest Photos",
     "more": "More",
     "close": "Close"
   },
@@ -16,7 +17,10 @@
     "together": "Together with their families",
     "formalAttire": "Formal Attire Requested",
     "enterWebsite": "Enter Website",
-    "lookForward": "We look forward to celebrating with you"
+    "lookForward": "We look forward to celebrating with you",
+    "loveLetterFrom": "A love letter from",
+    "tapToOpen": "Tap the seal to open",
+    "openAria": "Open the wedding invitation"
   },
   "countdown": {
     "title": "Counting down to our big day",
@@ -40,7 +44,6 @@
   "location": {
     "category": "Venue & Getting There",
     "title": "Wedding Location",
-    "city": "Bangkok, Thailand",
     "openMaps": "Open in Google Maps ↗"
   },
   "about": {
@@ -239,5 +242,33 @@
       "doubleShots": "Double Shots",
       "singleShot": "Single Shot"
     }
+  },
+  "guestPhotos": {
+    "subtitle": "Shared by You",
+    "title": "Guest Photos",
+    "description": "Snap a moment from the day. It comes straight to us, and we'll add it to the wall for everyone to enjoy.",
+    "nicknameLabel": "Your nickname",
+    "nicknameHint": "Your photos are saved under this name.",
+    "openCamera": "Open camera",
+    "snappingAs": "Snapping as {{name}}.",
+    "changeName": "Change name",
+    "cameraPreview": "Camera preview",
+    "yourPhoto": "The photo you just took",
+    "snap": "Take photo",
+    "flip": "Switch camera",
+    "sending": "Sending…",
+    "sent": "Sent! It will appear on the wall once we've seen it.",
+    "failed": "Could not send. Please try again.",
+    "retry": "Try again",
+    "retake": "Retake",
+    "another": "Take another",
+    "snapsLeft": "{{count}} photos left",
+    "limitReached": "You've shared {{count}} photos. Thank you!",
+    "cameraBlocked": "We couldn't open your camera. Allow camera access for this site, then try again.",
+    "viewWall": "Wall",
+    "viewSlideshow": "Slideshow",
+    "empty": "No photos on the wall yet. Be the first to snap one!",
+    "fullscreen": "Full screen",
+    "photoAlt": "A photo shared by a guest"
   }
 }

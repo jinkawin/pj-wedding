@@ -24,7 +24,7 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
 
         <div className="flex items-center gap-3 sm:gap-5">
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-5">
+            <ul className="flex items-center gap-3 xl:gap-5">
               {visibleNavItems(hiddenPages).all.map((item) => {
                 const isActive = pathname === item.href
 

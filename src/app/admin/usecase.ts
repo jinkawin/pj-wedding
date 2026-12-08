@@ -37,10 +37,10 @@ function parseList<T>(value: unknown, max: number, parseItem: (item: unknown) =>
 function parseGuest(raw: unknown): Guest | null {
   if (!isRecord(raw)) return null
   const guestName = cleanGuestName(raw.guestName)
-  const { locale } = raw
-  if (!guestName || !isLocale(locale)) return null
+  const { locale, elder } = raw
+  if (!guestName || !isLocale(locale) || typeof elder !== 'boolean') return null
 
-  return { guestName, locale }
+  return { guestName, locale, elder }
 }
 
 function parseInviteLink(raw: unknown): InviteLink | null {
@@ -81,13 +81,13 @@ const parseUrl = (text: string): URL | null => {
   }
 }
 
-/** Whether the link is an http(s) URL whose invite token this server signed for exactly that guest name and language. */
+/** Whether the link is an http(s) URL whose invite token this server signed for exactly that guest, language and mode. */
 export async function isGenuineInviteLink(link: InviteLink, secret: Uint8Array): Promise<boolean> {
   const url = parseUrl(link.url)
   if (!url || (url.protocol !== 'http:' && url.protocol !== 'https:')) return false
   const invite = await readInvite(url.searchParams.get('invite') ?? undefined, secret)
 
-  return invite?.guestName === link.guestName && invite.locale === link.locale
+  return invite?.guestName === link.guestName && invite.locale === link.locale && invite.elder === link.elder
 }
 
 /** Appends the links to the `Invite links` tab of the RSVP sheet (docs/rsvp-google-sheet). */
@@ -96,8 +96,13 @@ export async function sendInviteLinksToSheet(
   config: SheetConfig,
   fetchImpl: typeof fetch = fetch,
 ): Promise<SaveLinksResult> {
-  // The sheet is read by people, so it gets the language as a word rather than a code.
-  const rows = links.map(({ guestName, locale, url }) => ({ guestName, language: ENGLISH_LANGUAGE_NAMES[locale], url }))
+  // The sheet is read by people, so it gets words rather than codes.
+  const rows = links.map(({ guestName, locale, elder, url }) => ({
+    guestName,
+    language: ENGLISH_LANGUAGE_NAMES[locale],
+    elderFriendly: elder ? 'Yes' : 'No',
+    url,
+  }))
   const reply = await postToSheet({ type: 'invite-links', links: rows }, config, 'admin', fetchImpl)
   if (!reply) return { ok: false, reason: 'unavailable' }
   // A script deployed before invite links existed adds an empty RSVP row instead and answers without `saved`.
