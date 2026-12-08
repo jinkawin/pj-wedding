@@ -33,9 +33,9 @@ const inviteUrl = (token: string) => `/?invite=${encodeURIComponent(token)}`
 
 const dear = (dictionary: typeof en, guestName: string) => dictionary.invitation.dear.replace('{{name}}', guestName)
 
-/** Opens the envelope and waits for the card, whose button is labelled in the card's language. */
+/** Breaks the seal and waits for the card; the seal and the card's button are both labelled in the card's language. */
 const openEnvelope = async (page: Page, dictionary: typeof en = en) => {
-  await page.getByRole('button', { name: 'Open the wedding invitation' }).click()
+  await page.getByRole('button', { name: dictionary.invitation.openAria }).click()
   await expect(page.getByRole('button', { name: dictionary.invitation.enterWebsite })).toBeVisible({ timeout: 10_000 })
 }
 
@@ -154,12 +154,17 @@ test.describe('guest invite links', () => {
     errors,
   }) => {
     await saveLanguageBeforeLoad(page, 'th')
-    // Every frame, note the language of the card's button whenever the opened card is showing.
+    // Every frame, note the language of the seal while the envelope is shut, and of the card's button once it opens.
     await page.addInitScript(() => {
+      const sealLabels = new Set<string>()
       const labels = new Set<string>()
-      Object.assign(window, { openCardLabels: labels })
+      Object.assign(window, { openCardLabels: labels, sealLabels })
       const note = () => {
-        const button = document.querySelector('[aria-hidden="false"] button[aria-label]:not([aria-label^="Open the"])')
+        const seal = document.querySelector('[data-phase="sealed"] > button[aria-label]')
+        if (seal) sealLabels.add(seal.getAttribute('aria-label') ?? '')
+        const button = document.querySelector(
+          '[data-phase]:not([data-phase="sealed"]) [data-testid="invitation-card"] button[aria-label]',
+        )
         if (button) labels.add(button.getAttribute('aria-label') ?? '')
         requestAnimationFrame(note)
       }
@@ -171,8 +176,12 @@ test.describe('guest invite links', () => {
     await expect(page.getByText(dear(lo, 'Khun Noy'), { exact: true })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'lo')
     expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBe('lo')
-    const openCardLabels = await page.evaluate(() => [...(window as unknown as { openCardLabels: Set<string> }).openCardLabels])
-    expect(openCardLabels).toEqual([lo.invitation.enterWebsite])
+    const seen = await page.evaluate(() => {
+      const { openCardLabels, sealLabels } = window as unknown as Record<'openCardLabels' | 'sealLabels', Set<string>>
+
+      return { card: [...openCardLabels], seal: [...sealLabels] }
+    })
+    expect(seen).toEqual({ seal: [lo.invitation.openAria], card: [lo.invitation.enterWebsite] })
     expect(errors).toEqual([])
   })
 

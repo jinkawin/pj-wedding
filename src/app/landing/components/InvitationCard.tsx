@@ -52,11 +52,13 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 type InvitationCardProps = {
   isVisible: boolean
+  /** Added to every line's fade-in, so the lines wait for the card to come out of the envelope. */
+  revealDelayMs?: number
   guestName: string | null
   onEnterWebsite: () => void
 }
 
-export default function InvitationCard({ isVisible, guestName, onEnterWebsite }: InvitationCardProps) {
+export default function InvitationCard({ isVisible, revealDelayMs = 0, guestName, onEnterWebsite }: InvitationCardProps) {
   const { t } = useTranslation()
   const { dateText, timeText } = useWeddingDateText()
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
@@ -72,20 +74,14 @@ export default function InvitationCard({ isVisible, guestName, onEnterWebsite }:
   }, [isVisible])
 
   const delay = (ms: number) =>
-    isVisible ? `fadeInUp 450ms ease-out ${ms}ms both` : undefined
+    isVisible ? `fadeInUp 450ms ease-out ${revealDelayMs + ms}ms both` : undefined
 
   return (
-    <div
-      className="relative w-full"
-      style={{
-        background: '#FAF7F1',
-        border: '1px solid #DDD5C0',
-        borderRadius: '2px',
-        boxShadow: '0 4px 32px rgba(0,0,0,0.18)',
-      }}
-    >
+    // The envelope's card is the paper; this lays the words out on it. Not positioned, so the language switcher
+    // sits in the corner of the whole card.
+    <div className="w-full">
       {/* ── Top bar: Language switcher ── */}
-      <div className="absolute top-3 right-4 z-20" style={{ animation: delay(400) }}>
+      <div className="absolute top-6 right-6 z-20" style={{ animation: delay(400) }}>
         <LanguageSwitcher />
       </div>
 
