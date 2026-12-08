@@ -8,6 +8,7 @@
         "gallery": "Galeri",
         "story": "Kisah Kami",
         "photoBooth": "Photo Booth",
+        "guestPhotos": "Foto Tamu",
         "more": "Lainnya",
         "close": "Tutup"
     },
@@ -238,6 +239,23 @@
             "tripleShots": "Triple Shots (3 foto)",
             "doubleShots": "Double Shots (2 foto)",
             "singleShot": "Single Shot (1 foto)"
-        }
+        },
+        "shareToWall": "Bagikan ke dinding",
+        "shared": "Terkirim! Akan muncul setelah kami melihatnya.",
+        "shareFailed": "Gagal mengirim. Coba lagi."
+    },
+    "guestPhotos": {
+        "subtitle": "Dibagikan oleh Anda",
+        "title": "Foto Tamu",
+        "description": "Bagikan foto Anda dari hari ini. Kami akan memasangnya di dinding foto agar semua bisa menikmatinya.",
+        "share": "Bagikan foto Anda",
+        "sending": "Mengirim {{done}} dari {{total}}…",
+        "thanks": "Terima kasih! Foto Anda akan muncul di dinding setelah kami melihatnya.",
+        "failed": "Beberapa foto gagal dikirim. Silakan coba lagi.",
+        "viewWall": "Dinding",
+        "viewSlideshow": "Tayangan slide",
+        "empty": "Belum ada foto di dinding. Jadilah yang pertama berbagi!",
+        "fullscreen": "Layar penuh",
+        "photoAlt": "Foto yang dibagikan oleh tamu"
     }
 }

@@ -4,6 +4,7 @@ When a guest submits the RSVP form, the website's server sends one row to a
 Google Sheet through a small Apps Script web app. The same script also saves
 guest invite links from the admin page (see [Invite links tab](#invite-links-tab)).
 The script URL and the secret stay on the server; guests' browsers never see them.
+It also saves guest photos to Google Drive (see [Guest photos](#guest-photos-guest-photos)).
 
 Each submission adds a new row, so if a guest edits their response, use their
 latest row.
@@ -82,6 +83,64 @@ The website needs `INVITE_TOKEN_SECRET` set, as for the admin page's links
 ([docs/guest-invite-links](../guest-invite-links/README.md#set-up)), on top of
 the two RSVP settings. If the script's `SITE_URL` is not the address guests use,
 change it before making links.
+
+## Guest photos (`/guest-photos`)
+
+Guests can share photos from the **Guest Photos** page, or with **Share to wall**
+under a photo-booth snapshot. The browser shrinks each photo to a JPEG of at most
+1600px (about 300 KB) and the same script saves it to your Google Drive. Nothing
+shows on the site until you approve it:
+
+- Uploads land in an **inbox** folder that only you can see.
+- The page shows, in random order, only the photos in a **wall** folder.
+- To approve a photo, move it from the inbox to the wall folder in Google Drive.
+  To take one down, move it out or delete it. The site catches up within about
+  two minutes.
+
+Each file is named with the time and the guest's name from their invite link
+(`Guest` when they came without one).
+
+The page has two views: **Wall**, a grid of polaroids where one photo changes
+every few seconds, and **Slideshow**, one photo at a time for a TV or projector
+at the reception (press **Full screen**).
+
+### Turning it on
+
+The page is off until you set it up. Do these steps in order: a script deployed
+before the photo code takes a photo request for an RSVP and adds an empty row to
+the `RSVP` tab.
+
+1. **Make two folders** in Google Drive, for example `Wedding photos – inbox`
+   and `Wedding photos – wall`. Leave both private; the script makes each photo
+   in the wall folder viewable by link when it shows it.
+2. **Copy each folder's ID**: open the folder; the ID is the last part of the
+   address, after `/folders/`.
+3. **Update the script.** Paste the new [`Code.gs`](./Code.gs), keep your
+   `SECRET`, and set `PHOTO_INBOX_FOLDER_ID` and `PHOTO_WALL_FOLDER_ID`. Save.
+4. **Allow Drive.** The script now needs Drive as well as the sheet. In the
+   Apps Script editor pick `listWallPhotos` in the function menu and press
+   **Run**; Google asks for the new permission.
+5. **Deploy a new version** (see [Changing the script later](#changing-the-script-later)),
+   so the URL stays the same.
+6. **Turn the page on.** In Vercel add `ENABLE_PAGE_GUEST_PHOTOS` = `true`, then
+   redeploy. For local development put the same line in `.env.local`.
+
+Upload a test photo on `/guest-photos`, check it appears in the inbox folder,
+move it to the wall folder, and reload the page after a minute or two.
+
+### Good to know
+
+- **Storage.** Photos count against your Google Drive storage; 1,000 photos is
+  about 300 MB.
+- **Who can upload.** Anyone who opens the page can upload; that is why
+  nothing shows until you approve it.
+- **How the site shows photos.** It uses Google's thumbnail addresses for files
+  shared by link. They are not an official API, so if Google changes them,
+  photos stop appearing; uploads keep working, and the files stay in Drive.
+- **Many guests at once.** Apps Script runs about 30 requests at a time for one
+  account, so at a busy moment a guest may see "could not be sent" and need to
+  try again. The wall list is cached for a minute, so walls left open on many
+  phones do not add up.
 
 ## Set up (about 5 minutes)
 

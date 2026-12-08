@@ -8,6 +8,7 @@
         "gallery": "相册",
         "story": "我们的故事",
         "photoBooth": "照相馆 / 拍照亭",
+        "guestPhotos": "宾客照片",
         "more": "更多",
         "close": "关闭"
     },
@@ -238,6 +239,23 @@
             "tripleShots": "Triple Shots (3张)",
             "doubleShots": "Double Shots (2张)",
             "singleShot": "Single Shot (1张)"
-        }
+        },
+        "shareToWall": "分享到照片墙",
+        "shared": "已发送！我们查看后就会显示。",
+        "shareFailed": "发送失败，请重试。"
+    },
+    "guestPhotos": {
+        "subtitle": "由您分享",
+        "title": "宾客照片",
+        "description": "分享您当天拍的照片，我们会把它们放上照片墙，与大家一起欣赏。",
+        "share": "分享您的照片",
+        "sending": "正在发送第 {{done}} 张，共 {{total}} 张…",
+        "thanks": "谢谢！我们查看后，您的照片就会出现在照片墙上。",
+        "failed": "部分照片发送失败，请重试。",
+        "viewWall": "照片墙",
+        "viewSlideshow": "幻灯片",
+        "empty": "照片墙上还没有照片，快来分享第一张吧！",
+        "fullscreen": "全屏",
+        "photoAlt": "宾客分享的照片"
     }
 }

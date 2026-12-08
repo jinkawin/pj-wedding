@@ -30,6 +30,13 @@ const INVITE_ID_ALPHABET = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ2345
 const INVITE_ID_LENGTH = 8
 const INVITE_ID_PATTERN = /\/i\/([A-Za-z0-9]+)\s*$/
 
+// Guest photos (/guest-photos). Uploads land in the private inbox folder; the wall shows only the photos you
+// move into the wall folder. The IDs are the last part of each folder's Drive URL.
+const PHOTO_INBOX_FOLDER_ID = 'PASTE_INBOX_FOLDER_ID'
+const PHOTO_WALL_FOLDER_ID = 'PASTE_WALL_FOLDER_ID'
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024
+const MAX_WALL_PHOTOS = 500
+
 function doPost(e) {
   let body
   try {
@@ -44,6 +51,9 @@ function doPost(e) {
 
   // Lookups only read, so they never wait for a save to finish.
   if (body.type === 'invite-lookup') return reply(lookupInvite(body.id))
+  // Photos never touch the sheet, so they skip the lock and many guests can upload at once.
+  if (body.type === 'photo-upload') return reply(savePhoto(body))
+  if (body.type === 'photo-list') return reply(listWallPhotos())
 
   const lock = LockService.getScriptLock()
   lock.waitLock(10000)
@@ -160,6 +170,43 @@ function newInviteId() {
   }
 
   return id
+}
+
+// Saves one guest photo, already shrunk to a JPEG by the website, in the inbox folder.
+function savePhoto(body) {
+  if (PHOTO_INBOX_FOLDER_ID.indexOf('PASTE_') === 0) return { ok: false, error: 'photos-not-set-up' }
+  let bytes
+  try {
+    bytes = Utilities.base64Decode(String(body.image || ''))
+  } catch (error) {
+    return { ok: false, error: 'bad-request' }
+  }
+  const isJpeg = bytes.length > 3 && bytes[0] === -1 && bytes[1] === -40 && bytes[2] === -1
+  if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'bad-request' }
+
+  const uploader = text(body.uploader, 60).replace(/[\\/:*?"<>|]/g, '')
+  const name = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH-mm-ss') + ' ' + uploader + '.jpg'
+  const file = DriveApp.getFolderById(PHOTO_INBOX_FOLDER_ID).createFile(Utilities.newBlob(bytes, 'image/jpeg', name))
+  file.setDescription('Uploaded by ' + uploader)
+
+  return { ok: true }
+}
+
+// The IDs of the photos in the wall folder. Each is made viewable by link, so moving a photo in is all approval takes.
+function listWallPhotos() {
+  if (PHOTO_WALL_FOLDER_ID.indexOf('PASTE_') === 0) return { ok: true, photos: [] }
+  const files = DriveApp.getFolderById(PHOTO_WALL_FOLDER_ID).getFiles()
+  const photos = []
+  while (files.hasNext() && photos.length < MAX_WALL_PHOTOS) {
+    const file = files.next()
+    if (file.getMimeType().indexOf('image/') !== 0) continue
+    if (file.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW)
+    }
+    photos.push(file.getId())
+  }
+
+  return { ok: true, photos: photos }
 }
 
 function getSheet(name, headerNames) {
