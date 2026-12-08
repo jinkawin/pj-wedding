@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import GuestSnap from '@/app/guest-photos/components/GuestSnap'
 import PhotoSlideshow from '@/app/guest-photos/components/PhotoSlideshow'
-import PhotoUploader from '@/app/guest-photos/components/PhotoUploader'
 import PhotoWall from '@/app/guest-photos/components/PhotoWall'
 import { useWallPhotos } from '@/app/guest-photos/components/useWallPhotos'
 import { useTranslation } from '@/locale/I18nContext'
@@ -30,7 +30,7 @@ export default function GuestPhotosPage() {
         <p className="mx-auto max-w-md font-cormorant text-lg text-[#5C4033]">{t('guestPhotos.description')}</p>
       </div>
 
-      <PhotoUploader />
+      <GuestSnap />
 
       <section className="mt-10 flex w-full max-w-5xl flex-col items-center gap-6">
         {photos && photos.length > 0 && (

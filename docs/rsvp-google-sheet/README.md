@@ -86,10 +86,12 @@ change it before making links.
 
 ## Guest photos (`/guest-photos`)
 
-Guests can share photos from the **Guest Photos** page, or with **Share to wall**
-under a photo-booth snapshot. The browser shrinks each photo to a JPEG of at most
-1600px (about 300 KB) and the same script saves it to your Google Drive. Nothing
-shows on the site until you approve it:
+Guests take photos with the camera on the **Guest Photos** page. They type a
+nickname first, then the camera opens in 4:3. Each tap of the shutter takes a
+1600×1200 JPEG (about 300 KB) and sends it straight away; the same script saves
+it to your Google Drive. There is no way to pick photos from the phone's
+gallery, and each phone can send at most 10. Nothing shows on the site until you
+approve it:
 
 - Uploads land in an **inbox** folder that only you can see.
 - The page shows, in random order, only the photos in a **wall** folder.
@@ -97,8 +99,8 @@ shows on the site until you approve it:
   To take one down, move it out or delete it. The site catches up within about
   two minutes.
 
-Each file is named with the time and the guest's name from their invite link
-(`Guest` when they came without one).
+Each file is named `[nickname]_[timestamp].jpg` in Bangkok time, for example
+`Ploy_20261208-204150.jpg`, so sorting the inbox by name groups each guest.
 
 The page has two views: **Wall**, a grid of polaroids where one photo changes
 every few seconds, and **Slideshow**, one photo at a time for a TV or projector
@@ -118,22 +120,25 @@ the `RSVP` tab.
 3. **Update the script.** Paste the new [`Code.gs`](./Code.gs), keep your
    `SECRET`, and set `PHOTO_INBOX_FOLDER_ID` and `PHOTO_WALL_FOLDER_ID`. Save.
 4. **Allow Drive.** The script now needs Drive as well as the sheet. In the
-   Apps Script editor pick `listWallPhotos` in the function menu and press
-   **Run**; Google asks for the new permission.
+   Apps Script editor pick `authorizePhotos` in the function menu and press
+   **Run**. When Google asks for permission, tick **Select all**, so the script
+   may add files and not only read them. The log should end with
+   `Drive access works for both photo folders.`
 5. **Deploy a new version** (see [Changing the script later](#changing-the-script-later)),
    so the URL stays the same.
 6. **Turn the page on.** In Vercel add `ENABLE_PAGE_GUEST_PHOTOS` = `true`, then
    redeploy. For local development put the same line in `.env.local`.
 
-Upload a test photo on `/guest-photos`, check it appears in the inbox folder,
+Take a test photo on `/guest-photos`, check it appears in the inbox folder,
 move it to the wall folder, and reload the page after a minute or two.
 
 ### Good to know
 
 - **Storage.** Photos count against your Google Drive storage; 1,000 photos is
   about 300 MB.
-- **Who can upload.** Anyone who opens the page can upload; that is why
-  nothing shows until you approve it.
+- **Who can upload.** Anyone who opens the page can take photos. The 10-photo
+  limit is kept on the phone, so clearing the browser's data resets it. That is
+  why nothing shows until you approve it.
 - **How the site shows photos.** It uses Google's thumbnail addresses for files
   shared by link. They are not an official API, so if Google changes them,
   photos stop appearing; uploads keep working, and the files stay in Drive.

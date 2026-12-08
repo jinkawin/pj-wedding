@@ -1,12 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
-import { GUEST_PHOTOS_HREF } from '@/app/guest-photos/flag'
-import { shareGuestPhoto } from '@/app/guest-photos/sharePhoto'
-import { usePageShown } from '@/components/navigation/HiddenPagesContext'
+import React from 'react'
 import { useTranslation } from '@/locale/I18nContext'
-
-type ShareState = 'sending' | 'sent' | 'failed'
 
 export interface CapturedPhoto {
   id: string
@@ -21,8 +16,6 @@ interface CapturedGalleryProps {
 
 export default function CapturedGallery({ photos, onDeletePhoto }: CapturedGalleryProps) {
   const { t } = useTranslation()
-  const [shareStates, setShareStates] = useState<Record<string, ShareState>>({})
-  const canShare = usePageShown(GUEST_PHOTOS_HREF)
 
   if (photos.length === 0) {
     return (
@@ -39,20 +32,6 @@ export default function CapturedGallery({ photos, onDeletePhoto }: CapturedGalle
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
-  }
-
-  const handleShare = async (photo: CapturedPhoto) => {
-    setShareStates((current) => ({ ...current, [photo.id]: 'sending' }))
-    const blob = await (await fetch(photo.dataUrl)).blob()
-    const result = await shareGuestPhoto(blob)
-    setShareStates((current) => ({ ...current, [photo.id]: result.ok ? 'sent' : 'failed' }))
-  }
-
-  const shareLabel = (state: ShareState | undefined) => {
-    if (state === 'sent') return t('photoBooth.shared')
-    if (state === 'failed') return t('photoBooth.shareFailed')
-
-    return t('photoBooth.shareToWall')
   }
 
   return (
@@ -111,17 +90,6 @@ export default function CapturedGallery({ photos, onDeletePhoto }: CapturedGalle
                 </svg>
               </button>
             </div>
-
-            {canShare && (
-              <button
-                type="button"
-                disabled={shareStates[photo.id] === 'sending' || shareStates[photo.id] === 'sent'}
-                onClick={() => void handleShare(photo)}
-                className="mt-2 w-full rounded-lg border border-[#C4714A] px-3 py-1.5 text-xs font-medium text-[#A85834] transition-colors hover:bg-[#C4714A]/10 disabled:opacity-60"
-              >
-                {shareStates[photo.id] === 'sending' ? '…' : shareLabel(shareStates[photo.id])}
-              </button>
-            )}
           </div>
         ))}
       </div>

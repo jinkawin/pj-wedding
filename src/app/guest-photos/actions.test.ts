@@ -1,11 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const readSheetConfig = vi.fn()
-const readInviteCookie = vi.fn()
 const sendPhotoToDrive = vi.fn()
 
 vi.mock('@/libs/googleSheet', () => ({ readSheetConfig }))
-vi.mock('@/libs/inviteCookie', () => ({ readInviteCookie }))
 vi.mock('@/app/guest-photos/usecase', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/app/guest-photos/usecase')>()),
   sendPhotoToDrive,
@@ -16,16 +14,16 @@ const { uploadGuestPhoto } = await import('./actions')
 const CONFIG = { url: 'https://script.example/exec', secret: 's3cret' }
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 9, 9])
 
-const formWith = (value: Blob | string | null) => {
+const formWith = (photo: Blob | string | null, nickname: string | null = 'Ploy') => {
   const formData = new FormData()
-  if (value !== null) formData.append('photo', value)
+  if (photo !== null) formData.append('photo', photo)
+  if (nickname !== null) formData.append('nickname', nickname)
 
   return formData
 }
 
 beforeEach(() => {
   readSheetConfig.mockReset().mockReturnValue(CONFIG)
-  readInviteCookie.mockReset().mockResolvedValue(null)
   sendPhotoToDrive.mockReset().mockResolvedValue(true)
   vi.stubEnv('ENABLE_PAGE_GUEST_PHOTOS', 'true')
 })
@@ -35,25 +33,26 @@ afterEach(() => {
 })
 
 describe('uploadGuestPhoto', () => {
-  it('saves a JPEG under the invited guest’s name', async () => {
-    readInviteCookie.mockResolvedValue({ guestName: 'Khun Somchai', locale: 'th' })
-
-    expect(await uploadGuestPhoto(formWith(new Blob([JPEG])))).toEqual({ ok: true })
-    expect(sendPhotoToDrive).toHaveBeenCalledWith(JPEG, 'Khun Somchai', CONFIG)
-  })
-
-  it('saves a photo from a guest without an invite link as "Guest"', async () => {
-    await uploadGuestPhoto(formWith(new Blob([JPEG])))
-
-    expect(sendPhotoToDrive).toHaveBeenCalledWith(JPEG, 'Guest', CONFIG)
+  it('saves a JPEG under the nickname the guest typed', async () => {
+    expect(await uploadGuestPhoto(formWith(new Blob([JPEG]), '  Ploy  ไพลิน '))).toEqual({ ok: true })
+    expect(sendPhotoToDrive).toHaveBeenCalledWith(JPEG, 'Ploy ไพลิน', CONFIG)
   })
 
   it.each([
     ['no photo', null],
     ['text instead of a file', 'hello'],
     ['a file that is not a JPEG', new Blob(['GIF89a'])],
-  ])('refuses %s without calling the script', async (_label, value) => {
-    expect(await uploadGuestPhoto(formWith(value))).toEqual({ ok: false, reason: 'invalid' })
+  ])('refuses %s without calling the script', async (_label, photo) => {
+    expect(await uploadGuestPhoto(formWith(photo))).toEqual({ ok: false, reason: 'invalid' })
+    expect(sendPhotoToDrive).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['no nickname', null],
+    ['a blank nickname', '   '],
+    ['a nickname over 30 characters', 'x'.repeat(31)],
+  ])('refuses a photo with %s', async (_label, nickname) => {
+    expect(await uploadGuestPhoto(formWith(new Blob([JPEG]), nickname))).toEqual({ ok: false, reason: 'invalid' })
     expect(sendPhotoToDrive).not.toHaveBeenCalled()
   })
 

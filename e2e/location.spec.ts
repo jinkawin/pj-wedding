@@ -14,12 +14,12 @@ test.describe('location', () => {
     await page.goto('/location')
   })
 
-  test('shows the venue name, date and city', async ({ page }) => {
+  test('shows the venue name under the title and on the map card, with the date', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: en.location.title })).toBeVisible()
     await expect(page.getByRole('heading', { level: 3, name: venueName })).toBeVisible()
     await expect(page.getByText(dateText, { exact: true })).toBeVisible()
     await expect(page.getByText(timeText, { exact: true })).toBeVisible()
-    await expect(page.getByText(en.location.city)).toBeVisible()
+    await expect(page.getByText(venueName, { exact: true })).toHaveCount(2)
   })
 
   test('embeds the configured map', async ({ page }) => {

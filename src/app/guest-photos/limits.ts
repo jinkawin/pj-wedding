@@ -1,5 +1,7 @@
-/**
- * Server actions accept at most 1 MB per request (the Next.js default), so a photo stays under this,
- * leaving room for the rest of the form. The browser shrinks photos to fit; the server refuses anything bigger.
- */
+// A server action takes at most 1 MB, so each photo stays under this with room for the rest of the form.
 export const MAX_PHOTO_BYTES = 900 * 1024
+
+export const MAX_NICKNAME_LENGTH = 30
+
+// Each phone may send this many photos, so one guest cannot flood the inbox.
+export const MAX_SNAPS_PER_DEVICE = 10

@@ -44,7 +44,6 @@
     "location": {
         "category": "Lokasi & Petunjuk Arah",
         "title": "Lokasi Pernikahan",
-        "city": "Bangkok, Thailand",
         "openMaps": "Buka di Google Maps ↗"
     },
     "about": {
@@ -242,22 +241,33 @@
             "tripleShots": "Triple Shots (3 foto)",
             "doubleShots": "Double Shots (2 foto)",
             "singleShot": "Single Shot (1 foto)"
-        },
-        "shareToWall": "Bagikan ke dinding",
-        "shared": "Terkirim! Akan muncul setelah kami melihatnya.",
-        "shareFailed": "Gagal mengirim. Coba lagi."
+        }
     },
     "guestPhotos": {
         "subtitle": "Dibagikan oleh Anda",
         "title": "Foto Tamu",
-        "description": "Bagikan foto Anda dari hari ini. Kami akan memasangnya di dinding foto agar semua bisa menikmatinya.",
-        "share": "Bagikan foto Anda",
-        "sending": "Mengirim {{done}} dari {{total}}…",
-        "thanks": "Terima kasih! Foto Anda akan muncul di dinding setelah kami melihatnya.",
-        "failed": "Beberapa foto gagal dikirim. Silakan coba lagi.",
+        "description": "Abadikan momen hari ini. Fotonya langsung terkirim ke kami, dan akan kami pasang di dinding foto untuk dinikmati semua.",
+        "nicknameLabel": "Nama panggilan Anda",
+        "nicknameHint": "Foto Anda disimpan dengan nama ini.",
+        "openCamera": "Buka kamera",
+        "snappingAs": "Memotret sebagai {{name}}.",
+        "changeName": "Ganti nama",
+        "cameraPreview": "Pratinjau kamera",
+        "yourPhoto": "Foto yang baru Anda ambil",
+        "snap": "Ambil foto",
+        "flip": "Ganti kamera",
+        "sending": "Mengirim…",
+        "sent": "Terkirim! Foto akan muncul di dinding setelah kami melihatnya.",
+        "failed": "Gagal mengirim. Silakan coba lagi.",
+        "retry": "Coba lagi",
+        "retake": "Foto ulang",
+        "another": "Ambil lagi",
+        "snapsLeft": "Sisa {{count}} foto",
+        "limitReached": "Anda sudah membagikan {{count}} foto. Terima kasih!",
+        "cameraBlocked": "Kamera tidak bisa dibuka. Izinkan situs ini memakai kamera, lalu coba lagi.",
         "viewWall": "Dinding",
         "viewSlideshow": "Tayangan slide",
-        "empty": "Belum ada foto di dinding. Jadilah yang pertama berbagi!",
+        "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
         "fullscreen": "Layar penuh",
         "photoAlt": "Foto yang dibagikan oleh tamu"
     }

@@ -44,7 +44,6 @@
     "location": {
         "category": "婚礼地点与交通",
         "title": "婚礼举办地点",
-        "city": "泰国曼谷",
         "openMaps": "在谷歌地图中打开 ↗"
     },
     "about": {
@@ -242,22 +241,33 @@
             "tripleShots": "Triple Shots (3张)",
             "doubleShots": "Double Shots (2张)",
             "singleShot": "Single Shot (1张)"
-        },
-        "shareToWall": "分享到照片墙",
-        "shared": "已发送！我们查看后就会显示。",
-        "shareFailed": "发送失败，请重试。"
+        }
     },
     "guestPhotos": {
         "subtitle": "由您分享",
         "title": "宾客照片",
-        "description": "分享您当天拍的照片，我们会把它们放上照片墙，与大家一起欣赏。",
-        "share": "分享您的照片",
-        "sending": "正在发送第 {{done}} 张，共 {{total}} 张…",
-        "thanks": "谢谢！我们查看后，您的照片就会出现在照片墙上。",
-        "failed": "部分照片发送失败，请重试。",
+        "description": "拍下今天的美好瞬间。照片会直接发送给我们，我们会把它放上照片墙，与大家分享。",
+        "nicknameLabel": "你的昵称",
+        "nicknameHint": "你的照片会以这个名字保存。",
+        "openCamera": "打开相机",
+        "snappingAs": "以 {{name}} 的名义拍摄。",
+        "changeName": "更改名字",
+        "cameraPreview": "相机预览",
+        "yourPhoto": "你刚拍的照片",
+        "snap": "拍照",
+        "flip": "切换镜头",
+        "sending": "正在发送…",
+        "sent": "已发送！我们看过后就会出现在照片墙上。",
+        "failed": "发送失败，请重试。",
+        "retry": "重试",
+        "retake": "重拍",
+        "another": "再拍一张",
+        "snapsLeft": "还可以拍 {{count}} 张",
+        "limitReached": "你已分享了 {{count}} 张照片，谢谢！",
+        "cameraBlocked": "无法打开相机。请允许本网站使用相机，然后重试。",
         "viewWall": "照片墙",
         "viewSlideshow": "幻灯片",
-        "empty": "照片墙上还没有照片，快来分享第一张吧！",
+        "empty": "照片墙上还没有照片。快来拍第一张吧！",
         "fullscreen": "全屏",
         "photoAlt": "宾客分享的照片"
     }

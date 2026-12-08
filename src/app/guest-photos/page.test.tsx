@@ -5,7 +5,7 @@ import { buttonNamed, flush, renderWithI18n, type Rendered } from '@/test/render
 import { REFRESH_MS } from './components/useWallPhotos'
 import { NEXT_EVERY_MS } from './components/PhotoSlideshow'
 
-vi.mock('@/app/guest-photos/sharePhoto', () => ({ shareGuestPhoto: vi.fn() }))
+vi.mock('@/app/guest-photos/actions', () => ({ uploadGuestPhoto: vi.fn() }))
 
 const { default: GuestPhotosPage } = await import('./page')
 
@@ -19,6 +19,7 @@ describe('guest photos page', () => {
   const fetchMock = vi.fn<typeof fetch>()
 
   beforeEach(() => {
+    localStorage.clear()
     vi.useFakeTimers()
     fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)
@@ -35,12 +36,13 @@ describe('guest photos page', () => {
     await flush()
   }
 
-  it('shows the title and the share button', async () => {
+  it('shows the title and asks the guest their nickname', async () => {
     fetchMock.mockResolvedValue(listReply([]))
     await open()
 
     expect(rendered.container.querySelector('h1')?.textContent).toBe(text.title)
-    expect(buttonNamed(rendered.container, text.share)).toBeTruthy()
+    expect(rendered.container.querySelector('label[for="guest-nickname"]')?.textContent).toBe(text.nicknameLabel)
+    expect(buttonNamed(rendered.container, text.openCamera)).toBeTruthy()
   })
 
   it('invites the first photo when the wall is empty, without the view switch', async () => {

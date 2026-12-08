@@ -1,8 +1,6 @@
 import { MAX_PHOTO_BYTES } from '@/app/guest-photos/limits'
 import { postToSheet, type SheetConfig } from '@/libs/googleSheet'
 
-const MAX_UPLOADER_LENGTH = 100
-
 // Drive file IDs are URL-safe base64-like strings.
 const DRIVE_ID_PATTERN = /^[A-Za-z0-9_-]{10,128}$/
 
@@ -21,10 +19,10 @@ export async function readPhotoBytes(value: FormDataEntryValue | null): Promise<
   return isJpeg(bytes) ? bytes : null
 }
 
-/** Sends one photo to the Apps Script, which saves it in the private inbox folder. */
+/** Sends one photo to the Apps Script, which saves it in the private inbox folder as [nickname]_[time].jpg. */
 export async function sendPhotoToDrive(
   bytes: Uint8Array,
-  uploader: string,
+  nickname: string,
   config: SheetConfig,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
@@ -32,7 +30,7 @@ export async function sendPhotoToDrive(
     {
       type: 'photo-upload',
       image: Buffer.from(bytes).toString('base64'),
-      uploader: uploader.trim().slice(0, MAX_UPLOADER_LENGTH),
+      uploader: nickname,
     },
     config,
     'guest-photos',

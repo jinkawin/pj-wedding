@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Google_Sans, Great_Vibes } from 'next/font/google'
 import Navbar from '@/components/navigation/Navbar'
 import BottomNav from '@/components/navigation/BottomNav'
-import { HiddenPagesProvider } from '@/components/navigation/HiddenPagesContext'
 import { I18nProvider } from '@/locale/I18nContext'
 import { readHiddenPages } from '@/components/navigation/navItems'
 import { readInviteCookie } from '@/libs/inviteCookie'
@@ -59,7 +58,7 @@ export default async function RootLayout({
       <body>
         <I18nProvider>
           <Navbar hiddenPages={hiddenPages} />
-          <HiddenPagesProvider hiddenPages={hiddenPages}>{children}</HiddenPagesProvider>
+          {children}
           <BottomNav hiddenPages={hiddenPages} />
         </I18nProvider>
       </body>

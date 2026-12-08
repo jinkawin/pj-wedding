@@ -4,6 +4,7 @@ import { weddingConfig } from '../src/configs/app'
 import { getCalendarEventTimes } from '../src/libs/calendarEvent'
 
 const EVENT = getCalendarEventTimes(new Date(weddingConfig.weddingDate))
+const VENUE_ADDRESS = 'Vanessa Magic love house, Krathum Baen, Samut Sakhon, Thailand'
 
 test.describe('overview', () => {
   test('shows the heading, venue, countdown and calendar menu', async ({ page }) => {
@@ -36,6 +37,7 @@ test.describe('overview', () => {
     await expect(google).toHaveAttribute('target', '_blank')
     await expect(google).toHaveAttribute('rel', /noopener/)
     await expect(google).toHaveAttribute('href', new RegExp(`dates=${EVENT.startUtc}/${EVENT.endUtc}`))
+    await expect(google).toHaveAttribute('href', new RegExp(`location=${encodeURIComponent(VENUE_ADDRESS)}`))
     await expect(page.getByRole('link', { name: /Outlook/ })).toHaveAttribute(
       'href',
       new RegExp(`startdt=${encodeURIComponent(EVENT.startIso)}&enddt=${encodeURIComponent(EVENT.endIso)}`),
@@ -56,6 +58,7 @@ test.describe('overview', () => {
     expect(ics).toContain('BEGIN:VCALENDAR')
     expect(ics).toContain(`DTSTART:${EVENT.startUtc}`)
     expect(ics).toContain(`DTEND:${EVENT.endUtc}`)
+    expect(ics).toContain(`LOCATION:${VENUE_ADDRESS}`)
     expect(ics).toContain('END:VCALENDAR')
   })
 

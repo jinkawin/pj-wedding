@@ -35,10 +35,10 @@ describe('readPhotoBytes', () => {
 })
 
 describe('sendPhotoToDrive', () => {
-  it('sends the photo as base64 with the uploader and the secret', async () => {
+  it('sends the photo as base64 with the nickname and the secret', async () => {
     const fetchImpl = replyWith({ ok: true })
 
-    expect(await sendPhotoToDrive(jpegBytes, '  Somchai  ', config, fetchImpl)).toBe(true)
+    expect(await sendPhotoToDrive(jpegBytes, 'Somchai', config, fetchImpl)).toBe(true)
     const body = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body))
     expect(body).toEqual({
       type: 'photo-upload',
@@ -46,13 +46,6 @@ describe('sendPhotoToDrive', () => {
       uploader: 'Somchai',
       secret: 's3cret',
     })
-  })
-
-  it('cuts a very long uploader name', async () => {
-    const fetchImpl = replyWith({ ok: true })
-    await sendPhotoToDrive(jpegBytes, 'x'.repeat(500), config, fetchImpl)
-
-    expect(JSON.parse(String(fetchImpl.mock.calls[0][1]?.body)).uploader).toHaveLength(100)
   })
 
   it('reports a refusal from the script', async () => {

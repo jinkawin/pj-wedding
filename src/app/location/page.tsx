@@ -20,7 +20,7 @@ export default function LocationPage() {
         </h1>
         <div className="w-16 h-[1px] bg-[#E0D8C8] mx-auto" />
         <p className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto">
-          {t('location.city')}
+          {venueName}
         </p>
       </div>
 

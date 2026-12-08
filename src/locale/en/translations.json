@@ -44,7 +44,6 @@
   "location": {
     "category": "Venue & Getting There",
     "title": "Wedding Location",
-    "city": "Bangkok, Thailand",
     "openMaps": "Open in Google Maps ↗"
   },
   "about": {
@@ -242,22 +241,33 @@
       "tripleShots": "Triple Shots",
       "doubleShots": "Double Shots",
       "singleShot": "Single Shot"
-    },
-    "shareToWall": "Share to wall",
-    "shared": "Sent! It will appear after we see it.",
-    "shareFailed": "Could not send. Try again."
+    }
   },
   "guestPhotos": {
     "subtitle": "Shared by You",
     "title": "Guest Photos",
-    "description": "Share your photos from the day. We'll add them to the wall for everyone to enjoy.",
-    "share": "Share your photos",
-    "sending": "Sending {{done}} of {{total}}…",
-    "thanks": "Thank you! Your photos will appear on the wall once we've seen them.",
-    "failed": "Some photos could not be sent. Please try again.",
+    "description": "Snap a moment from the day. It comes straight to us, and we'll add it to the wall for everyone to enjoy.",
+    "nicknameLabel": "Your nickname",
+    "nicknameHint": "Your photos are saved under this name.",
+    "openCamera": "Open camera",
+    "snappingAs": "Snapping as {{name}}.",
+    "changeName": "Change name",
+    "cameraPreview": "Camera preview",
+    "yourPhoto": "The photo you just took",
+    "snap": "Take photo",
+    "flip": "Switch camera",
+    "sending": "Sending…",
+    "sent": "Sent! It will appear on the wall once we've seen it.",
+    "failed": "Could not send. Please try again.",
+    "retry": "Try again",
+    "retake": "Retake",
+    "another": "Take another",
+    "snapsLeft": "{{count}} photos left",
+    "limitReached": "You've shared {{count}} photos. Thank you!",
+    "cameraBlocked": "We couldn't open your camera. Allow camera access for this site, then try again.",
     "viewWall": "Wall",
     "viewSlideshow": "Slideshow",
-    "empty": "No photos on the wall yet. Be the first to share one!",
+    "empty": "No photos on the wall yet. Be the first to snap one!",
     "fullscreen": "Full screen",
     "photoAlt": "A photo shared by a guest"
   }

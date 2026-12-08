@@ -184,12 +184,21 @@ function savePhoto(body) {
   const isJpeg = bytes.length > 3 && bytes[0] === -1 && bytes[1] === -40 && bytes[2] === -1
   if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'bad-request' }
 
-  const uploader = text(body.uploader, 60).replace(/[\\/:*?"<>|]/g, '')
-  const name = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH-mm-ss') + ' ' + uploader + '.jpg'
+  // Saved as [nickname]_[timestamp].jpg, such as Ploy_20261208-204150.jpg, so a folder sorted by name groups each guest.
+  const uploader = text(body.uploader, 30).replace(/[\\/:*?"<>|]/g, '').trim() || 'Guest'
+  const name = uploader + '_' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd-HHmmss') + '.jpg'
   const file = DriveApp.getFolderById(PHOTO_INBOX_FOLDER_ID).createFile(Utilities.newBlob(bytes, 'image/jpeg', name))
   file.setDescription('Uploaded by ' + uploader)
 
   return { ok: true }
+}
+
+// Run once from the editor: asks Google for full Drive access, then proves it by saving and binning a test file.
+function authorizePhotos() {
+  const test = DriveApp.getFolderById(PHOTO_INBOX_FOLDER_ID).createFile('permission test.txt', 'safe to delete')
+  test.setTrashed(true)
+  DriveApp.getFolderById(PHOTO_WALL_FOLDER_ID).getName()
+  Logger.log('Drive access works for both photo folders.')
 }
 
 // The IDs of the photos in the wall folder. Each is made viewable by link, so moving a photo in is all approval takes.
