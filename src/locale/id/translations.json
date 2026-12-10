@@ -2,7 +2,6 @@
     "nav": {
         "home": "Beranda",
         "schedule": "Acara",
-        "map": "Peta",
         "rsvp": "RSVP",
         "seating": "Denah Tempat Duduk",
         "gallery": "Galeri",
@@ -39,7 +38,8 @@
         "description": "Selamat datang di halaman informasi pernikahan kami. Di sini Anda dapat menemukan seluruh detail mengenai susunan acara, lokasi, dan konfirmasi kehadiran.",
         "backToInvitation": "← Kembali ke Undangan",
         "registerNow": "Konfirmasi Kehadiran (RSVP)",
-        "noAlcohol": "Mohon diperhatikan: kami tidak menyajikan minuman beralkohol. Jika Anda menginginkannya, silakan membawa sendiri."
+        "noAlcohol": "Mohon diperhatikan: kami tidak menyajikan minuman beralkohol. Jika Anda menginginkannya, silakan membawa sendiri.",
+        "map": "Peta"
     },
     "location": {
         "category": "Lokasi & Petunjuk Arah",
@@ -270,5 +270,9 @@
         "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
         "fullscreen": "Layar penuh",
         "photoAlt": "Foto yang dibagikan oleh tamu"
+    },
+    "music": {
+        "mute": "Matikan musik",
+        "unmute": "Putar musik"
     }
 }

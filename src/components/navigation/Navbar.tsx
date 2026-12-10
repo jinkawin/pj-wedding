@@ -1,19 +1,58 @@
 'use client'
 
+import { useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { MuteButton } from '@/components/BackgroundMusic'
 import LanguageSwitcher from '@/components/navigation/LanguageSwitcher'
+import { releaseMenus, useReleaseHeldMenus } from '@/components/navigation/menuHold'
 import { showsNavigation, visibleNavItems } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
+
+/** Below Tailwind's lg, where a held bar leaves the page; desktops always keep theirs. */
+const HOLDS_BAR_QUERY = '(max-width: 1023.98px)'
+
+/**
+ * A held bar floats out of the page, so the overview starts at the very top. Coming in, it takes its place above the
+ * page again; scrolling on by its height keeps what the guest is reading where it was.
+ */
+function useKeepPageStillWhenBarReturns(isHeld: boolean) {
+  const headerRef = useRef<HTMLElement>(null)
+  const wasHeld = useRef(isHeld)
+
+  useLayoutEffect(() => {
+    const returned = wasHeld.current && !isHeld
+    wasHeld.current = isHeld
+    const header = headerRef.current
+    if (!returned || !header || window.scrollY === 0 || !window.matchMedia(HOLDS_BAR_QUERY).matches) return
+
+    window.scrollBy(0, header.offsetHeight)
+  }, [isHeld])
+
+  return headerRef
+}
 
 export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[] }) {
   const pathname = usePathname()
   const { t } = useTranslation()
+  const isHeld = useReleaseHeldMenus(pathname)
+  const headerRef = useKeepPageStillWhenBarReturns(isHeld)
 
   if (!showsNavigation(pathname)) return null
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md sm:px-6">
+    // Held back on a phone or tablet, the bar floats out of sight and out of the page, so nothing sits above the
+    // overview card. Screen readers still find it, and tabbing into it brings it back.
+    <header
+      ref={headerRef}
+      data-held={isHeld ? '' : undefined}
+      onFocus={releaseMenus}
+      className={`sticky top-0 z-50 border-b border-line bg-paper/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out motion-reduce:duration-200 sm:px-6 ${
+        isHeld
+          ? 'max-lg:pointer-events-none max-lg:fixed max-lg:inset-x-0 max-lg:-translate-y-full max-lg:opacity-0 motion-reduce:max-lg:translate-y-0'
+          : ''
+      }`}
+    >
       <div className="mx-auto flex min-h-[64px] max-w-6xl items-center justify-between gap-4">
         <Link
           href="/"
@@ -47,7 +86,10 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
             </ul>
           </nav>
 
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <MuteButton />
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
     </header>

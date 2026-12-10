@@ -1,15 +1,14 @@
 'use server'
 
 import {
+  fillGuestListLinks,
   isAdminPassword,
-  isGenuineInviteLink,
   logAdminProblem,
+  parseFillLinksRequest,
   parseInviteBatchRequest,
-  parseSaveLinksRequest,
   readAdminPassword,
-  sendInviteLinksToSheet,
+  type FillLinksResult,
   type InviteBatchResult,
-  type SaveLinksResult,
 } from '@/app/admin/usecase'
 import { readSheetConfig } from '@/libs/googleSheet'
 import { readInviteSecret, signInviteToken } from '@/libs/inviteToken'
@@ -43,8 +42,8 @@ export async function createInviteTokens(raw: unknown): Promise<InviteBatchResul
   return { ok: true, invites }
 }
 
-export async function saveInviteLinks(raw: unknown): Promise<SaveLinksResult> {
-  const request = parseSaveLinksRequest(raw)
+export async function makeGuestListLinks(raw: unknown): Promise<FillLinksResult> {
+  const request = parseFillLinksRequest(raw)
   if (!request) return { ok: false, reason: 'invalid' }
   const access = unlock(request.password)
   if (!access.ok) return access
@@ -55,8 +54,6 @@ export async function saveInviteLinks(raw: unknown): Promise<SaveLinksResult> {
 
     return { ok: false, reason: 'unavailable' }
   }
-  const genuine = await Promise.all(request.links.map((link) => isGenuineInviteLink(link, access.secret)))
-  if (genuine.includes(false)) return { ok: false, reason: 'invalid' }
 
-  return sendInviteLinksToSheet(request.links, sheet)
+  return await fillGuestListLinks(sheet)
 }

@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { createInviteTokens, saveInviteLinks } from '@/app/admin/actions'
-import { MAX_INVITES_PER_BATCH, MAX_LINKS_PER_SAVE } from '@/app/admin/limits'
-import type { InviteBatchResult, SaveLinksResult } from '@/app/admin/usecase'
+import { createInviteTokens, makeGuestListLinks } from '@/app/admin/actions'
+import { MAX_INVITES_PER_BATCH } from '@/app/admin/limits'
+import type { FillLinksResult, InviteBatchResult } from '@/app/admin/usecase'
 import { MAX_GUEST_NAME_LENGTH } from '@/libs/guestName'
 import { DEFAULT_LOCALE, ENGLISH_LANGUAGE_NAMES, LOCALES, NATIVE_LANGUAGE_NAMES, type Locale } from '@/locale/locales'
 
 type GenerateFailure = Extract<InviteBatchResult, { ok: false }>['reason'] | 'network'
-type SaveFailure = Extract<SaveLinksResult, { ok: false }>['reason'] | 'network'
+type FillFailure = Extract<FillLinksResult, { ok: false }>['reason'] | 'network'
 
 /** One request runs at a time, and the latest outcome is the only message shown. */
 type Activity =
@@ -17,13 +17,13 @@ type Activity =
   | { kind: 'generating' }
   | { kind: 'generated'; count: number }
   | { kind: 'generate-failed'; reason: GenerateFailure }
-  | { kind: 'saving' }
-  | { kind: 'saved'; count: number; left: number }
-  | { kind: 'save-failed'; reason: SaveFailure }
+  | { kind: 'making' }
+  | { kind: 'made'; made: number; missingTabs: string[] }
+  | { kind: 'make-failed'; reason: FillFailure }
 
 type NameRow = { id: number; name: string; locale: Locale; elder: boolean }
 /** `id` grows in the order links were made; `batch` groups the links of one Generate press. */
-type SessionLink = { id: number; batch: number; guestName: string; locale: Locale; elder: boolean; url: string; saved: boolean }
+type SessionLink = { id: number; batch: number; guestName: string; locale: Locale; elder: boolean; url: string }
 type CopyFeedback = { id: number; copied: boolean }
 
 const COPY_FEEDBACK_MS = 2000
@@ -38,13 +38,13 @@ const GENERATE_FAILURES: Record<GenerateFailure, string> = {
   network: NETWORK_MESSAGE,
 }
 
-const SAVE_FAILURES: Record<SaveFailure, string> = {
-  invalid: 'These links no longer check out, so nothing was saved. Generate them again, then save.',
+const FILL_FAILURES: Record<FillFailure, string> = {
+  invalid: 'Type the password first.',
   unauthorized: PASSWORD_MESSAGE,
   unavailable:
-    'The Google Sheet did not save the links. Check that RSVP_SHEET_SCRIPT_URL and RSVP_SHEET_SECRET are set up (docs/rsvp-google-sheet), then try again.',
+    'The Google Sheet did not make the links. Check that RSVP_SHEET_SCRIPT_URL and RSVP_SHEET_SECRET are set up (docs/rsvp-google-sheet), then try again.',
   'outdated-script':
-    'The Google Sheet script is out of date. Paste the new Code.gs and deploy a new version (docs/rsvp-google-sheet), then try again.',
+    'The Google Sheet script is out of date, so it did not make the links. Paste the new Code.gs and deploy a new version (docs/rsvp-google-sheet), then try again.',
   network: NETWORK_MESSAGE,
 }
 
@@ -66,6 +66,12 @@ const buildInviteUrl = (token: string) =>
 
 const countLinks = (count: number) => `${count} ${count === 1 ? 'link' : 'links'}`
 
+const madeMessage = (made: number, missingTabs: string[]) => {
+  const summary = made === 0 ? 'Every guest already has a link.' : `Made ${made} new ${made === 1 ? 'link' : 'links'} in the guest lists.`
+
+  return missingTabs.length > 0 ? `${summary} Tabs not found: ${missingTabs.join(', ')}.` : summary
+}
+
 export default function InviteLinkForm() {
   const [password, setPassword] = useState('')
   const [rows, setRows] = useState<NameRow[]>([{ id: 0, name: '', locale: DEFAULT_LOCALE, elder: false }])
@@ -76,11 +82,10 @@ export default function InviteLinkForm() {
   const rowInputs = useRef(new Map<number, HTMLInputElement>())
   const passwordInputRef = useRef<HTMLInputElement>(null)
 
-  const isBusy = activity.kind === 'generating' || activity.kind === 'saving'
+  const isBusy = activity.kind === 'generating' || activity.kind === 'making'
   const newestBatch = links[0]?.batch
   const newest = links.filter((link) => link.batch === newestBatch)
   const earlier = links.filter((link) => link.batch !== newestBatch)
-  const unsaved = links.filter((link) => !link.saved)
 
   useEffect(() => {
     if (!copyFeedback) return
@@ -141,7 +146,6 @@ export default function InviteLinkForm() {
             locale: invite.locale,
             elder: invite.elder,
             url: buildInviteUrl(invite.token),
-            saved: false,
           })),
           ...current,
         ])
@@ -155,27 +159,19 @@ export default function InviteLinkForm() {
     }
   }
 
-  const handleSave = async () => {
-    if (isBusy || unsaved.length === 0) return
+  const handleMakeGuestListLinks = async () => {
+    if (isBusy) return
     if (!passwordInputRef.current?.reportValidity()) return
-    // Oldest first, so the sheet lists links in the order they were made.
-    const toSave = [...unsaved].sort((a, b) => a.id - b.id).slice(0, MAX_LINKS_PER_SAVE)
-    setActivity({ kind: 'saving' })
+    setActivity({ kind: 'making' })
     try {
-      const result = await saveInviteLinks({
-        password,
-        links: toSave.map(({ guestName, locale, elder, url }) => ({ guestName, locale, elder, url })),
-      })
-      if (!result.ok) {
-        setActivity({ kind: 'save-failed', reason: result.reason })
-
-        return
-      }
-      const savedIds = new Set(toSave.map((link) => link.id))
-      setLinks((current) => current.map((link) => (savedIds.has(link.id) ? { ...link, saved: true } : link)))
-      setActivity({ kind: 'saved', count: result.saved, left: unsaved.length - toSave.length })
+      const result = await makeGuestListLinks({ password })
+      setActivity(
+        result.ok
+          ? { kind: 'made', made: result.made, missingTabs: result.missingTabs }
+          : { kind: 'make-failed', reason: result.reason },
+      )
     } catch {
-      setActivity({ kind: 'save-failed', reason: 'network' })
+      setActivity({ kind: 'make-failed', reason: 'network' })
     }
   }
 
@@ -200,7 +196,6 @@ export default function InviteLinkForm() {
         <span>{link.guestName}</span>
         <span className="ml-2 font-cormorant text-sm font-normal text-ink-soft">{ENGLISH_LANGUAGE_NAMES[link.locale]}</span>
         {link.elder && <span className={TAG_CLASS}>Elder-friendly</span>}
-        {link.saved && <span className={TAG_CLASS}>Saved</span>}
       </p>
       <p className="select-all break-all font-cormorant text-sm text-ink-soft">{link.url}</p>
       <div className="flex flex-wrap gap-3">
@@ -243,6 +238,36 @@ export default function InviteLinkForm() {
             onChange={(event) => setPassword(event.target.value)}
             className={INPUT_CLASS}
           />
+        </div>
+
+        <div role="group" aria-labelledby="guest-lists-title" className="space-y-3 rounded-2xl border border-line bg-paper p-5">
+          <h3 id="guest-lists-title" className={LABEL_CLASS}>
+            Guest lists
+          </h3>
+          <p className="font-cormorant text-body text-ink-soft">
+            Fills the Link column for every guest in the <span className="whitespace-nowrap">bride-list</span> and{' '}
+            <span className="whitespace-nowrap">groom-list</span> tabs of the Google Sheet who has a name on the card.
+            Rows with &quot;-&quot; as the name are skipped, and existing links never change.
+          </p>
+          {activity.kind === 'make-failed' && (
+            <p role="alert" className={ALERT_CLASS}>
+              {FILL_FAILURES[activity.reason]}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={handleMakeGuestListLinks}
+            disabled={isBusy}
+            aria-busy={activity.kind === 'making'}
+            className={PRIMARY_ACTION_CLASS}
+          >
+            {activity.kind === 'making' ? 'Making…' : 'Make guest-list links'}
+          </button>
+          {activity.kind === 'made' && (
+            <p role="status" className={STATUS_CLASS}>
+              {madeMessage(activity.made, activity.missingTabs)}
+            </p>
+          )}
         </div>
 
         <fieldset className="space-y-4 sm:space-y-2">
@@ -354,31 +379,6 @@ export default function InviteLinkForm() {
         <div className="mt-8 space-y-3">
           <h3 className="font-cormorant text-lead font-semibold text-ink">Earlier this session</h3>
           <ul className="divide-y divide-line">{earlier.map(linkItem)}</ul>
-        </div>
-      )}
-
-      {links.length > 0 && (
-        <div className="mt-8 space-y-4 border-t border-line pt-6">
-          {activity.kind === 'save-failed' && (
-            <p role="alert" className={ALERT_CLASS}>
-              {SAVE_FAILURES[activity.reason]}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={isBusy || unsaved.length === 0}
-            aria-busy={activity.kind === 'saving'}
-            className={PRIMARY_ACTION_CLASS}
-          >
-            {activity.kind === 'saving' ? 'Saving…' : 'Save to Google Sheet'}
-          </button>
-          {activity.kind === 'saved' && (
-            <p role="status" className={STATUS_CLASS}>
-              Saved {countLinks(activity.count)} to the Invite links tab.
-              {activity.left > 0 && ` Press Save again for the other ${countLinks(activity.left)}.`}
-            </p>
-          )}
         </div>
       )}
     </section>

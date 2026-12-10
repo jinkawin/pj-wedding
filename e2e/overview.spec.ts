@@ -26,6 +26,13 @@ test.describe('overview', () => {
     await expect(page).toHaveURL(/\/register$/)
   })
 
+  test('the map button is the only way to the map page', async ({ page }) => {
+    await page.goto('/overview')
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: en.overview.map })).toHaveCount(0)
+    await page.getByRole('main').getByRole('link', { name: en.overview.map }).click()
+    await expect(page).toHaveURL(/\/location$/)
+  })
+
   test('add to calendar menu offers google, ical and outlook', async ({ page }) => {
     await page.goto('/overview')
     const trigger = page.getByRole('button', { name: en.countdown.addToCalendar })

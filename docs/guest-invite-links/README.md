@@ -32,11 +32,12 @@ show.
 
 ## Short links from the guest-list tabs
 
-Instead of the admin page, you can list guests in the `bride-list` and
-`groom-list` tabs of the RSVP sheet and get short links such as
-`/i/k7Qm2xPa`, which stay about 45 characters long whatever the name. See
+You can also list guests in the `bride-list` and `groom-list` tabs of the RSVP
+sheet and get short links such as `/i/k7Qm2xPa`, which stay about 45 characters
+long whatever the name. Press **Make guest-list links** on `/admin` to fill in
+the links. See
 [docs/rsvp-google-sheet](../rsvp-google-sheet/README.md#short-invite-links-bride-list-and-groom-list-tabs).
-Links from the admin page keep working.
+Links from **Generate links** keep working.
 
 ## Make links
 
@@ -55,16 +56,11 @@ Links from the admin page keep working.
 3. Press **Generate links**. Each guest gets their own link.
 4. Press **Copy** and paste a link into your message to that guest, or press
    **Open** to see what they will see.
-5. Press **Save to Google Sheet** to keep the names, languages, elder-friendly
-   choices and links in the
-   `Invite links` tab of the RSVP sheet. Each link shows **Saved** once it is
-   there, and the button saves only links that are not saved yet. This needs
-   the RSVP sheet set up and its script up to date
-   ([docs/rsvp-google-sheet](../rsvp-google-sheet/README.md#invite-links-tab)).
 
 The password stays filled in, so you can make more batches in a row. The page
 lists every link made since it was opened; reloading clears the list, but the
-links themselves keep working. Save them to the sheet first if you want a copy.
+links themselves keep working. Copy them somewhere first if you want to keep a
+list.
 
 ## Good to know
 

@@ -1,8 +1,9 @@
 # RSVP → Google Sheet
 
 When a guest submits the RSVP form, the website's server sends one row to a
-Google Sheet through a small Apps Script web app. The same script also saves
-guest invite links from the admin page (see [Invite links tab](#invite-links-tab)).
+Google Sheet through a small Apps Script web app. The same script also fills in
+short invite links for the guest lists (see
+[Short invite links](#short-invite-links-bride-list-and-groom-list-tabs)).
 The script URL and the secret stay on the server; guests' browsers never see them.
 It also saves guest photos to Google Drive (see [Guest photos](#guest-photos-guest-photos)).
 
@@ -22,32 +23,6 @@ If the sheet was set up before the **Children** column existed, paste the new
 [`Code.gs`](./Code.gs) and deploy a new version (see below). Until then RSVPs
 still save, but without the number of children.
 
-## Invite links tab
-
-The admin page (`/admin`) can save the guest invite links it makes to the same
-sheet. The script adds them to a tab named `Invite links`, one row per link:
-
-| Saved at | Guest name | Language | Link | Elder friendly |
-|---|---|---|---|---|
-
-**Language** is the language the link opens in, as a word such as `Thai` or
-`Lao`, the same words as the RSVP **Language** column. **Elder friendly** is
-`Yes` for links that open the site in larger, plainer text, and `No` for the
-rest.
-
-The script creates the tab on the first save. It uses the same script URL and
-secret as the RSVPs, so there is nothing new to set up on the website.
-
-If the sheet was set up before invite links existed, paste the new
-[`Code.gs`](./Code.gs) and deploy a new version (see below) **before** pressing
-**Save to Google Sheet**. The old script does not know about invite links: it
-adds one empty row to the `RSVP` tab, and the admin page says the script is out
-of date. Delete that empty row if it appears.
-
-A script from before the **Elder friendly** column still saves the links, but
-leaves that column out. Deploy the new `Code.gs` to get it; the column is added
-at the end, so links saved earlier stay under the right headers.
-
 ## Short invite links (bride-list and groom-list tabs)
 
 Short links such as `https://pj-wedding-kappa.vercel.app/i/k7Qm2xPa` come from
@@ -63,11 +38,21 @@ the header row; every row below it is one guest:
 - **Elder flag** is `TRUE` for the elder-friendly site, `FALSE` (or empty) for
   the normal one. A checkbox works too.
 - **Link** is filled in by the script; leave it empty.
+- Put `-` as the name on card for a row that gets no link. The script skips
+  that row. A link typed into it by hand greets nobody.
 
-To make links: after deploying the new script, reload the sheet, then use the
-**Wedding → Make invite links** menu. Google asks for permission the first time.
-Every row with a name on card and no link gets its own link; existing links are
-never changed. Run it again whenever you add guests.
+To make links, open `/admin`, type the password, and press **Make guest-list
+links**. Every row with a name on card and no link gets its own link. Existing
+links never change, so press the button again whenever you add guests. The page
+says how many links it made, and names any tab it could not find.
+
+The **Wedding → Make invite links** menu in the sheet does the same. Reload the
+sheet to see the menu. Google asks for permission the first time you use it.
+
+Before the first use, paste the new [`Code.gs`](./Code.gs) and deploy a new
+version (see [Changing the script later](#changing-the-script-later)). A script
+from before the button saves the request as an empty row in the `RSVP` tab, and
+the admin page says that the script is out of date. Delete that empty row.
 
 When a guest opens their link, the website looks the ID up in these two tabs,
 so:
@@ -83,6 +68,10 @@ The website needs `INVITE_TOKEN_SECRET` set, as for the admin page's links
 ([docs/guest-invite-links](../guest-invite-links/README.md#set-up)), on top of
 the two RSVP settings. If the script's `SITE_URL` is not the address guests use,
 change it before making links.
+
+Older versions of the script saved links from the admin page to an
+`Invite links` tab. The script no longer writes to that tab, so you can delete
+it.
 
 ## Guest photos (`/guest-photos`)
 

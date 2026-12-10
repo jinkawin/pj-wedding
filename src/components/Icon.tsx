@@ -17,6 +17,8 @@ export type IconName =
   | 'directions'
   | 'chevron'
   | 'external'
+  | 'sound'
+  | 'soundOff'
 
 const GLYPHS: Record<IconName, ReactNode> = {
   home: <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5" />,
@@ -83,6 +85,8 @@ const GLYPHS: Record<IconName, ReactNode> = {
   directions: <path d="m3.5 11 17-7.5L13 20.5l-2-7.5-7.5-2Z" />,
   chevron: <path d="m9 5 7 7-7 7" />,
   external: <path d="M8 16 16 8M9.5 8H16v6.5" />,
+  sound: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />,
+  soundOff: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5ZM16 9.5l5 5M21 9.5l-5 5" />,
 }
 
 type IconProps = { name: IconName; className?: string }

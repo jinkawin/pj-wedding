@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Google_Sans, Great_Vibes } from 'next/font/google'
 import Navbar from '@/components/navigation/Navbar'
 import BottomNav from '@/components/navigation/BottomNav'
 import { I18nProvider } from '@/locale/I18nContext'
+import { BackgroundMusicProvider } from '@/components/BackgroundMusic'
 import { readHiddenPages } from '@/components/navigation/navItems'
 import { readInviteCookie } from '@/libs/inviteCookie'
 import { palette } from '@/configs/palette'
@@ -57,9 +58,11 @@ export default async function RootLayout({
     >
       <body>
         <I18nProvider>
-          <Navbar hiddenPages={hiddenPages} />
-          {children}
-          <BottomNav hiddenPages={hiddenPages} />
+          <BackgroundMusicProvider>
+            <Navbar hiddenPages={hiddenPages} />
+            {children}
+            <BottomNav hiddenPages={hiddenPages} />
+          </BackgroundMusicProvider>
         </I18nProvider>
       </body>
     </html>

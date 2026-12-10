@@ -2,7 +2,6 @@
   "nav": {
     "home": "Home",
     "schedule": "Agenda",
-    "map": "Map",
     "rsvp": "RSVP",
     "seating": "Seat Map",
     "gallery": "Gallery",
@@ -39,7 +38,8 @@
     "description": "Welcome to our wedding celebration overview. Here you will find all the details regarding our schedule, venue, and registry.",
     "backToInvitation": "← Back to Invitation",
     "registerNow": "RSVP & Register Attendance",
-    "noAlcohol": "Please note: we will not be serving alcoholic drinks. If you would like some, you are welcome to bring your own."
+    "noAlcohol": "Please note: we will not be serving alcoholic drinks. If you would like some, you are welcome to bring your own.",
+    "map": "Map"
   },
   "location": {
     "category": "Venue & Getting There",
@@ -270,5 +270,9 @@
     "empty": "No photos on the wall yet. Be the first to snap one!",
     "fullscreen": "Full screen",
     "photoAlt": "A photo shared by a guest"
+  },
+  "music": {
+    "mute": "Mute music",
+    "unmute": "Play music"
   }
 }

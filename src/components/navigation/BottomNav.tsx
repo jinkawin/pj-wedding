@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Icon, { type IconName } from '@/components/Icon'
+import { releaseMenus, useReleaseHeldMenus } from '@/components/navigation/menuHold'
 import { showsNavigation, visibleNavItems, type NavItem } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 import type { Locale } from '@/locale/locales'
@@ -32,6 +33,7 @@ export default function BottomNav({ hiddenPages }: { hiddenPages: readonly strin
   const { t, locale } = useTranslation()
   const [moreOpenedOn, setMoreOpenedOn] = useState<string | null>(null)
   const closeMore = useCallback(() => setMoreOpenedOn(null), [])
+  const isHeld = useReleaseHeldMenus(pathname)
 
   if (!showsNavigation(pathname)) return null
 
@@ -44,9 +46,14 @@ export default function BottomNav({ hiddenPages }: { hiddenPages: readonly strin
   return (
     <>
       <div aria-hidden="true" className="h-[calc(5rem+env(safe-area-inset-bottom))] lg:hidden" />
+      {/* Held back, it is only moved out of sight: screen readers still find it, and tabbing into it brings it in. */}
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(59,42,34,0.06)] backdrop-blur-md lg:hidden"
+        data-held={isHeld ? '' : undefined}
+        onFocus={releaseMenus}
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(59,42,34,0.06)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out motion-reduce:duration-200 lg:hidden ${
+          isHeld ? 'pointer-events-none translate-y-full opacity-0 motion-reduce:translate-y-0' : ''
+        }`}
       >
         <ul className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${tabCount}, minmax(0, 1fr))` }}>
           {primary.map((item) => {

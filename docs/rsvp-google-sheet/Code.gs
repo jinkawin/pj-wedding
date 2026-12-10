@@ -12,19 +12,21 @@ const SECRET = 'PASTE_THE_SECRET_HERE'
 const SHEET_NAME = 'RSVP'
 // New columns go at the end, so rows saved before a column existed stay lined up.
 const HEADERS = ['Submitted at', 'Name', 'Nickname', 'Guest side', 'Followers', 'Attendance', 'Language', 'Children']
-const INVITE_SHEET_NAME = 'Invite links'
-// New columns go last, so rows saved before them keep lining up with their headers.
-const INVITE_HEADERS = ['Saved at', 'Guest name', 'Language', 'Link', 'Elder friendly']
-const MAX_INVITE_ROWS = 200
 const MAX_TEXT_LENGTH = 200
-// Links carry the signed name, so a long Thai name makes a link of 500+ characters.
-const MAX_LINK_LENGTH = 2000
 
 // Short invite links (/i/<id>) come from the guest-list tabs. Row 1 of each is the header row.
-// Columns: A name (only for you), B name on the card, C language (EN or TH), D elder flag (TRUE/FALSE), E link.
+// Columns: A name (only for you), B name on the card, C language (EN, TH or another site language code),
+// D elder flag (TRUE/FALSE), E link.
 const SITE_URL = 'https://pj-wedding-kappa.vercel.app'
-const GUEST_SHEET_NAMES = ['bride-list', 'groom-list']
+// The admin page names a tab by its side of the family.
+const GUEST_SHEETS_BY_SIDE = new Map([
+  ['bride', 'bride-list'],
+  ['groom', 'groom-list'],
+])
+const GUEST_SHEET_NAMES = [...GUEST_SHEETS_BY_SIDE.values()]
 const GUEST_COLUMNS = { nameOnCard: 2, language: 3, elder: 4, link: 5 }
+// Same limit as MAX_INVITES_PER_BATCH on the website.
+const MAX_GUESTS_PER_ADD = 50
 // No look-alike characters (0/O, 1/l/I), so an ID read aloud cannot be mistaken.
 const INVITE_ID_ALPHABET = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const INVITE_ID_LENGTH = 8
@@ -58,7 +60,9 @@ function doPost(e) {
   const lock = LockService.getScriptLock()
   lock.waitLock(10000)
   try {
-    return reply(body.type === 'invite-links' ? saveInviteLinks(body.links) : saveRsvp(body))
+    if (body.type === 'add-guests') return reply(addGuests(body))
+    if (body.type === 'make-invite-links') return reply({ ok: true, ...fillInviteLinks() })
+    return reply(saveRsvp(body))
   } finally {
     lock.releaseLock()
   }
@@ -79,48 +83,93 @@ function saveRsvp(body) {
   return { ok: true }
 }
 
-// One row per link, written in a single call. The website checks each link before sending it.
-function saveInviteLinks(links) {
-  const savedAt = new Date()
-  const rows = (Array.isArray(links) ? links : []).slice(0, MAX_INVITE_ROWS).map((link) => {
-    const { guestName, language, url, elderFriendly } = link || {}
-
-    return [savedAt, text(guestName), text(language), text(url, MAX_LINK_LENGTH), text(elderFriendly)]
-  })
-  if (rows.length > 0) {
-    const sheet = getSheet(INVITE_SHEET_NAME, INVITE_HEADERS)
-    sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, INVITE_HEADERS.length).setValues(rows)
-  }
-
-  return { ok: true, saved: rows.length }
-}
-
 // Adds a Wedding menu to the sheet, to fill in links for new guests.
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Wedding').addItem('Make invite links', 'makeInviteLinks').addToUi()
 }
 
-// Gives every guest row that has a name on the card but no link yet its own short link.
+// The menu's way to fill in links. The admin page's Make guest-list links button runs the same fillInviteLinks.
 function makeInviteLinks() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
-  const sheets = GUEST_SHEET_NAMES.map((name) => spreadsheet.getSheetByName(name)).filter(Boolean)
-  const usedIds = new Set()
-  sheets.forEach((sheet) => guestRows(sheet).forEach((row) => row.id && usedIds.add(row.id)))
+  const { made, missingTabs } = fillInviteLinks()
+  const note = missingTabs.length ? '\nTabs not found: ' + missingTabs.join(', ') : ''
+  SpreadsheetApp.getUi().alert((made === 1 ? '1 new link made.' : made + ' new links made.') + note)
+}
 
+// Gives every guest row that has a name on the card but no link yet its own short link. Existing links never
+// change, so a second run makes none. Each tab's Link column is written in one call, which keeps it fast.
+function fillInviteLinks() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  const tabs = guestTabs(spreadsheet)
+  const usedIds = usedInviteIds(tabs)
+
+  const needsLink = (guest) => guest.nameOnCard !== '' && guest.link === ''
   let made = 0
-  sheets.forEach((sheet) => {
-    guestRows(sheet).forEach((row) => {
-      if (!row.nameOnCard || row.link) return
-      let id = newInviteId()
-      while (usedIds.has(id)) id = newInviteId()
-      usedIds.add(id)
-      sheet.getRange(row.rowNumber, GUEST_COLUMNS.link).setValue(SITE_URL + '/i/' + id)
+  tabs.forEach(({ sheet, guests }) => {
+    if (!guests.some(needsLink)) return
+    const column = sheet.getRange(2, GUEST_COLUMNS.link, guests.length, 1)
+    // Every other cell is written back as it was, formulas included.
+    const values = column.getValues()
+    const cells = column.getFormulas().map((formula, index) => [formula[0] || values[index][0]])
+    guests.forEach((guest, index) => {
+      if (!needsLink(guest)) return
+      cells[index][0] = newInviteLink(usedIds)
       made++
     })
+    column.setValues(cells)
   })
-  const missing = GUEST_SHEET_NAMES.filter((name) => !spreadsheet.getSheetByName(name))
-  const note = missing.length ? '\nTabs not found: ' + missing.join(', ') : ''
-  SpreadsheetApp.getUi().alert(made === 1 ? '1 new link made.' + note : made + ' new links made.' + note)
+
+  return { made, missingTabs: GUEST_SHEET_NAMES.filter((name) => !spreadsheet.getSheetByName(name)) }
+}
+
+// Adds the admin page's guests below the last row of their side's tab, each with a new short link, in one
+// write. The website checks the guests first, so anything odd refuses the whole request instead of skipping a guest.
+function addGuests(body) {
+  const tabName = GUEST_SHEETS_BY_SIDE.get(body.side)
+  const guests = Array.isArray(body.guests) ? body.guests : []
+  if (!tabName || guests.length === 0 || guests.length > MAX_GUESTS_PER_ADD) return { ok: false, error: 'bad-request' }
+  const names = guests.map((guest) => (guest && typeof guest.nameOnCard === 'string' ? guest.nameOnCard.trim() : ''))
+  if (names.some((name) => name === '' || name === '-')) return { ok: false, error: 'bad-request' }
+
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  const sheet = spreadsheet.getSheetByName(tabName)
+  if (!sheet) return { ok: false, error: 'missing-tab' }
+  const usedIds = usedInviteIds(guestTabs(spreadsheet))
+  const links = names.map(() => newInviteLink(usedIds))
+  // Columns A to E. The name goes in A as well, so the row reads like the ones typed by hand.
+  const rows = guests.map((guest, index) => [
+    text(names[index]),
+    text(names[index]),
+    text(guest.language).toUpperCase(),
+    guest.elder === true,
+    links[index],
+  ])
+  // Row 1 stays free for the header, even in an empty tab.
+  sheet.getRange(Math.max(sheet.getLastRow(), 1) + 1, 1, rows.length, GUEST_COLUMNS.link).setValues(rows)
+
+  return { ok: true, links: names.map((nameOnCard, index) => ({ nameOnCard, url: links[index] })) }
+}
+
+function guestTabs(spreadsheet) {
+  return GUEST_SHEET_NAMES.map((name) => spreadsheet.getSheetByName(name))
+    .filter(Boolean)
+    .map((sheet) => ({ sheet, guests: guestRows(sheet) }))
+}
+
+// Every ID already in the guest-list tabs, "-" rows included, so a new link never repeats one.
+function usedInviteIds(tabs) {
+  const ids = new Set()
+  tabs.forEach((tab) => tab.guests.forEach((guest) => guest.id && ids.add(guest.id)))
+
+  return ids
+}
+
+// A short link whose ID is not in usedIds yet. The ID joins usedIds, so the next call cannot repeat it.
+function newInviteLink(usedIds) {
+  let id = newInviteId()
+  while (usedIds.has(id)) id = newInviteId()
+  usedIds.add(id)
+
+  return SITE_URL + '/i/' + id
 }
 
 // The guest behind a short link's ID, as the website asks for it on the guest's visit.
@@ -129,7 +178,7 @@ function lookupInvite(id) {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
   for (const name of GUEST_SHEET_NAMES) {
     const sheet = spreadsheet.getSheetByName(name)
-    const row = sheet && guestRows(sheet).find((guest) => guest.id === id)
+    const row = sheet && guestRows(sheet).find((guest) => guest.id === id && guest.nameOnCard)
     if (row) {
       return { ok: true, found: true, nameOnCard: row.nameOnCard, language: row.language, elder: row.elder }
     }
@@ -145,14 +194,15 @@ function guestRows(sheet) {
   return sheet
     .getRange(2, 1, lastRow - 1, GUEST_COLUMNS.link)
     .getValues()
-    .map((values, index) => {
+    .map((values) => {
+      const nameOnCard = String(values[GUEST_COLUMNS.nameOnCard - 1]).trim()
       const link = String(values[GUEST_COLUMNS.link - 1]).trim()
       const match = link.match(INVITE_ID_PATTERN)
       const elder = values[GUEST_COLUMNS.elder - 1]
 
       return {
-        rowNumber: index + 2,
-        nameOnCard: String(values[GUEST_COLUMNS.nameOnCard - 1]).trim(),
+        // "-" marks a guest who gets no link, so it never counts as a name to make a link for or to greet.
+        nameOnCard: nameOnCard === '-' ? '' : nameOnCard,
         language: String(values[GUEST_COLUMNS.language - 1]).trim().toLowerCase(),
         elder: elder === true || String(elder).trim().toLowerCase() === 'true',
         link,

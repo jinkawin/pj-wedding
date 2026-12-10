@@ -1,12 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { MAX_INVITES_PER_BATCH, MAX_LINKS_PER_SAVE } from '@/app/admin/limits'
+import { MAX_INVITES_PER_BATCH } from '@/app/admin/limits'
 import { postToSheet, type SheetConfig } from '@/libs/googleSheet'
 import { cleanGuestName } from '@/libs/guestName'
-import { readInvite, type Guest } from '@/libs/inviteToken'
-import { ENGLISH_LANGUAGE_NAMES, isLocale } from '@/locale/locales'
-
-// Same limit as the Link column in docs/rsvp-google-sheet/Code.gs. A 100-character Thai name makes a link of about 550.
-const MAX_LINK_LENGTH = 2000
+import type { Guest } from '@/libs/inviteToken'
+import { isLocale } from '@/locale/locales'
 
 export type InviteBatchRequest = { password: string; guests: Guest[] }
 
@@ -14,12 +11,10 @@ export type InviteBatchResult =
   | { ok: true; invites: (Guest & { token: string })[] }
   | { ok: false; reason: 'invalid' | 'unauthorized' | 'unavailable' }
 
-export type InviteLink = Guest & { url: string }
+export type FillLinksRequest = { password: string }
 
-export type SaveLinksRequest = { password: string; links: InviteLink[] }
-
-export type SaveLinksResult =
-  | { ok: true; saved: number }
+export type FillLinksResult =
+  | { ok: true; made: number; missingTabs: string[] }
   | { ok: false; reason: 'invalid' | 'unauthorized' | 'unavailable' | 'outdated-script' }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
@@ -43,15 +38,6 @@ function parseGuest(raw: unknown): Guest | null {
   return { guestName, locale, elder }
 }
 
-function parseInviteLink(raw: unknown): InviteLink | null {
-  if (!isRecord(raw)) return null
-  const guest = parseGuest(raw)
-  const { url } = raw
-  if (!guest || typeof url !== 'string' || url.length > MAX_LINK_LENGTH) return null
-
-  return { ...guest, url }
-}
-
 /** Checks what the browser sent. Anyone can call the server action directly, so nothing is trusted. */
 export function parseInviteBatchRequest(raw: unknown): InviteBatchRequest | null {
   if (!isRecord(raw)) return null
@@ -62,57 +48,30 @@ export function parseInviteBatchRequest(raw: unknown): InviteBatchRequest | null
   return { password, guests }
 }
 
-/** Checks the shape of a save request. Whether each link is genuine needs the secret: see `isGenuineInviteLink`. */
-export function parseSaveLinksRequest(raw: unknown): SaveLinksRequest | null {
-  if (!isRecord(raw)) return null
-  const { password } = raw
-  const links = parseList(raw.links, MAX_LINKS_PER_SAVE, parseInviteLink)
-  if (!isPassword(password) || !links) return null
+export function parseFillLinksRequest(raw: unknown): FillLinksRequest | null {
+  if (!isRecord(raw) || !isPassword(raw.password)) return null
 
-  return { password, links }
+  return { password: raw.password }
 }
 
-// Not URL.parse: the Docker image runs Node 20, which may not have it.
-const parseUrl = (text: string): URL | null => {
-  try {
-    return new URL(text)
-  } catch {
-    return null
-  }
-}
+const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0
 
-/** Whether the link is an http(s) URL whose invite token this server signed for exactly that guest, language and mode. */
-export async function isGenuineInviteLink(link: InviteLink, secret: Uint8Array): Promise<boolean> {
-  const url = parseUrl(link.url)
-  if (!url || (url.protocol !== 'http:' && url.protocol !== 'https:')) return false
-  const invite = await readInvite(url.searchParams.get('invite') ?? undefined, secret)
+const isTextList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string')
 
-  return invite?.guestName === link.guestName && invite.locale === link.locale && invite.elder === link.elder
-}
-
-/** Appends the links to the `Invite links` tab of the RSVP sheet (docs/rsvp-google-sheet). */
-export async function sendInviteLinksToSheet(
-  links: InviteLink[],
-  config: SheetConfig,
-  fetchImpl: typeof fetch = fetch,
-): Promise<SaveLinksResult> {
-  // The sheet is read by people, so it gets words rather than codes.
-  const rows = links.map(({ guestName, locale, elder, url }) => ({
-    guestName,
-    language: ENGLISH_LANGUAGE_NAMES[locale],
-    elderFriendly: elder ? 'Yes' : 'No',
-    url,
-  }))
-  const reply = await postToSheet({ type: 'invite-links', links: rows }, config, 'admin', fetchImpl)
+/** Asks the sheet script to give every guest in the bride-list and groom-list tabs who has no short link yet their own. */
+export async function fillGuestListLinks(config: SheetConfig, fetchImpl: typeof fetch = fetch): Promise<FillLinksResult> {
+  const reply = await postToSheet({ type: 'make-invite-links' }, config, 'admin', fetchImpl)
   if (!reply) return { ok: false, reason: 'unavailable' }
-  // A script deployed before invite links existed adds an empty RSVP row instead and answers without `saved`.
-  if (reply.saved !== links.length) {
+  const { made, missingTabs = [] } = reply
+  // A script deployed before this request existed saves it as an empty RSVP row and answers without `made`.
+  if (!isCount(made) || !isTextList(missingTabs)) {
     logAdminProblem('the sheet script is out of date: paste the new Code.gs and deploy a new version (docs/rsvp-google-sheet)')
 
     return { ok: false, reason: 'outdated-script' }
   }
 
-  return { ok: true, saved: links.length }
+  return { ok: true, made, missingTabs }
 }
 
 export function readAdminPassword(env: Record<string, string | undefined> = process.env): string | null {

@@ -1,9 +1,16 @@
+import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
 import { NAV_ROUTES } from './routes'
 import { VISIBLE, isHidden, navLabel } from './pageFlags'
 import en from '../src/locale/en/translations.json'
 
 const PRIMARY_TABS = VISIBLE.primary.map((item) => navLabel(item.key))
+
+/** A page load that lands on the overview holds its menus until a scroll, as if the guest had opened the envelope. */
+const scrollForMenus = async (page: Page) => {
+  await page.mouse.wheel(0, 200)
+  await expect(page.locator('nav[aria-label="Main"].fixed')).not.toHaveAttribute('data-held')
+}
 const MORE_ITEMS = VISIBLE.more.map((item) => navLabel(item.key))
 
 test.describe('navigation', () => {
@@ -26,10 +33,10 @@ test.describe('navigation', () => {
 
   test('desktop nav highlights the active link', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop nav is hidden below lg')
-    await page.goto('/location')
+    await page.goto('/register')
     const nav = page.getByRole('banner').getByRole('navigation', { name: 'Main' })
-    await expect(nav.getByRole('link', { name: en.nav.map, exact: true })).toHaveClass(/font-semibold/)
-    await expect(nav.getByRole('link', { name: en.nav.map, exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(nav.getByRole('link', { name: en.nav.rsvp, exact: true })).toHaveClass(/font-semibold/)
+    await expect(nav.getByRole('link', { name: en.nav.rsvp, exact: true })).toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: en.nav.home })).not.toHaveClass(/font-semibold/)
   })
 
@@ -52,14 +59,15 @@ test.describe('navigation', () => {
   test('bottom tab bar shows the primary pages and navigates', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'tab bar only below lg')
     await page.goto('/overview')
+    await scrollForMenus(page)
     const tabBar = page.getByRole('navigation', { name: 'Main' })
     await expect(tabBar.getByRole('link')).toHaveText(PRIMARY_TABS)
     await expect(tabBar.getByRole('button', { name: en.nav.more })).toHaveCount(MORE_ITEMS.length > 0 ? 1 : 0)
     await expect(tabBar.getByRole('link', { name: en.nav.home })).toHaveAttribute('aria-current', 'page')
 
-    await tabBar.getByRole('link', { name: en.nav.map }).click()
-    await expect(page).toHaveURL(/\/location$/)
-    await expect(tabBar.getByRole('link', { name: en.nav.map })).toHaveAttribute('aria-current', 'page')
+    await tabBar.getByRole('link', { name: en.nav.rsvp }).click()
+    await expect(page).toHaveURL(/\/register$/)
+    await expect(tabBar.getByRole('link', { name: en.nav.rsvp })).toHaveAttribute('aria-current', 'page')
     await expect(tabBar.getByRole('link', { name: en.nav.home })).not.toHaveAttribute('aria-current', 'page')
   })
 
@@ -68,6 +76,7 @@ test.describe('navigation', () => {
     test.skip(VISIBLE.more.length === 0, 'every More page is turned off')
     const [firstMore] = VISIBLE.more
     await page.goto('/overview')
+    await scrollForMenus(page)
     const more = page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: en.nav.more })
     const sheet = page.getByRole('dialog', { name: en.nav.more })
 
@@ -91,6 +100,43 @@ test.describe('navigation', () => {
     await sheet.getByRole('link', { name: navLabel(firstMore.key) }).click()
     await expect(page).toHaveURL(new RegExp(`${firstMore.href}$`))
     await expect(sheet).toHaveCount(0)
+  })
+
+  test('a phone that lands on the overview shows only the card, with petals, until the guest scrolls', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'Desktops keep their top bar.')
+    const bottomMenu = page.locator('nav[aria-label="Main"].fixed')
+    await page.goto('/overview')
+
+    await expect(page.getByRole('banner')).toHaveAttribute('data-held', '')
+    await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).not.toBeInViewport()
+    await expect(bottomMenu).not.toBeInViewport()
+    await expect(page.getByTestId('petals')).toHaveCount(1)
+    // Nothing sits above the card: the page starts at the very top.
+    expect((await page.locator('main').first().boundingBox())!.y).toBe(0)
+
+    await page.mouse.wheel(0, 200)
+    await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).toBeInViewport()
+    await expect(bottomMenu).toBeInViewport()
+  })
+
+  test('a phone moving back to the overview inside the site keeps its menus', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Desktops keep their top bar.')
+    await page.goto('/location')
+    // Enter, not a click: on phones the dev server's badge sits over the Home tab.
+    await page.locator('nav[aria-label="Main"].fixed').getByRole('link', { name: en.nav.home }).press('Enter')
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByRole('banner')).not.toHaveAttribute('data-held')
+    await expect(page.getByTestId('petals')).toHaveCount(0)
+  })
+
+  test('a desktop that lands on the overview keeps its top bar', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Phones and tablets hold their menus.')
+    await page.goto('/overview')
+    await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).toBeInViewport()
+    await expect(page.getByTestId('petals')).toHaveCount(0)
   })
 
   for (const path of ['/overview', '/agenda', '/register'].filter((href) => !isHidden(href))) {

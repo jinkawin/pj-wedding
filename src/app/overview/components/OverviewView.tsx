@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Countdown from '@/components/Countdown'
 import AddToCalendar from '@/components/AddToCalendar'
+import Icon from '@/components/Icon'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import { useTranslation } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
@@ -43,18 +44,19 @@ export default function OverviewView({ guestName }: OverviewViewProps) {
         <p className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto">
           {t('overview.description')}
         </p>
-        <p
-          role="note"
-          className="font-cormorant italic text-lg text-[#5C4033] max-w-md mx-auto rounded-xl border border-[#E0D8C8] bg-white/60 px-5 py-3"
-        >
-          {t('overview.noAlcohol')}
-        </p>
 
         {/* Countdown Timer */}
         <div className="pt-4 pb-2 flex flex-col items-center">
           <Countdown />
-          <div className="mt-5">
+          <div className="mt-5 flex flex-col items-center gap-3">
             <AddToCalendar />
+            <Link
+              href="/location"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#C4714A]/40 bg-white/80 hover:bg-[#FAF4EB] text-[#C4714A] font-cormorant text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C4714A]/50"
+            >
+              <Icon name="map" className="w-4 h-4" />
+              <span>{t('overview.map')}</span>
+            </Link>
           </div>
         </div>
 
@@ -67,6 +69,13 @@ export default function OverviewView({ guestName }: OverviewViewProps) {
             {t('overview.registerNow')}
           </Link>
         </div>
+
+        <p
+          role="note"
+          className="font-cormorant italic text-lg text-[#5C4033] max-w-md mx-auto rounded-xl border border-[#E0D8C8] bg-white/60 px-5 py-3"
+        >
+          {t('overview.noAlcohol')}
+        </p>
       </div>
     </main>
   )
