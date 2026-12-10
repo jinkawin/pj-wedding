@@ -94,12 +94,12 @@ describe('EnvelopeScene', () => {
     expect(bottomFlap().textContent).not.toContain('Parima')
   })
 
-  it('addresses the envelope to the guest on the top flap, with the couple signing at the bottom', async () => {
+  it('addresses the envelope to the guest on the bottom flap, under the couple on the top flap', async () => {
     await render(<EnvelopeScene guestName="Khun Somchai">{OVERVIEW}</EnvelopeScene>)
 
-    expect(topFlap().textContent).toBe('Dear Khun Somchai')
-    expect(bottomFlap().textContent).toContain(en.invitation.loveLetterFrom)
-    expect(bottomFlap().textContent).toContain('Parima')
+    expect(topFlap().textContent).toContain('Parima')
+    expect(topFlap().textContent).not.toContain('Khun Somchai')
+    expect(bottomFlap().textContent).toContain('Dear Khun Somchai')
   })
 
   it('breaking the seal moves to /overview, lifts the page out as the card and holds the bottom menu back', async () => {
@@ -239,6 +239,6 @@ describe('EnvelopeScene', () => {
 
     expect(sealButton(th.invitation.openAria)).not.toBeNull()
     expect(rendered.container.textContent).toContain(th.invitation.loveLetterFrom)
-    expect(topFlap().textContent).toContain(th.invitation.dear.replace('{{name}}', 'คุณนก'))
+    expect(bottomFlap().textContent).toContain(th.invitation.dear.replace('{{name}}', 'คุณนก'))
   })
 })

@@ -68,26 +68,15 @@ export default function EnvelopeFlaps({ guestName, wordsReady, onOpen }: Envelop
     onOpen()
   }
 
-  // From the couple, printed on the top flap, unless the envelope is addressed: then the guest's name takes the top
-  // and the couple sign at the bottom. Placed by the guest's name alone, so the server draws the same layout.
-  const fromCouple = (
-    <>
-      <p key={String(wordsReady)} className={`${styles.fromLabel} ${styles.words} font-cormorant italic`}>
-        {wordsReady ? t('invitation.loveLetterFrom') : '\u00a0'}
-      </p>
-      <p className={`${styles.coupleNames} font-vibes`}>
-        Parima
-        <br />
-        &amp; Jinkawin
-      </p>
-    </>
-  )
-
   return (
     <>
       <div ref={stageRef} className={`${styles.flap} ${styles.flapBottom}`} data-testid="envelope-flap">
         <FlapPaper side="bottom" stageSize={stageSize} />
-        {guestName && <div className={`${styles.print} ${styles.printBottom}`}>{fromCouple}</div>}
+        {wordsReady && guestName && (
+          <p className={`${styles.print} ${styles.printBottom} ${styles.guestLine} ${styles.words} font-cormorant italic`}>
+            {t('invitation.dear', { name: guestName })}
+          </p>
+        )}
         {wordsReady && (
           <p aria-hidden="true" className={`${styles.print} ${styles.printHint} font-cormorant`}>
             {t('invitation.tapToOpen')}
@@ -98,12 +87,14 @@ export default function EnvelopeFlaps({ guestName, wordsReady, onOpen }: Envelop
       <div className={`${styles.flap} ${styles.flapTop}`} data-testid="envelope-flap">
         <FlapPaper side="top" stageSize={stageSize} />
         <div className={`${styles.print} ${styles.printTop}`}>
-          {!guestName && fromCouple}
-          {guestName && wordsReady && (
-            <p className={`${styles.guestLine} ${styles.words} font-cormorant italic`}>
-              {t('invitation.dear', { name: guestName })}
-            </p>
-          )}
+          <p key={String(wordsReady)} className={`${styles.fromLabel} ${styles.words} font-cormorant italic`}>
+            {wordsReady ? t('invitation.loveLetterFrom') : '\u00a0'}
+          </p>
+          <p className={`${styles.coupleNames} font-vibes`}>
+            Parima
+            <br />
+            &amp; Jinkawin
+          </p>
         </div>
       </div>
 

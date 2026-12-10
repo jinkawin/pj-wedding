@@ -297,9 +297,9 @@
   width: 80%;
 }
 
-/* Low on the bottom flap, where it is widest between the side flaps, and clear of the hint under it. */
+/* The guest's name, low on the bottom flap where it is widest between the side flaps, clear of the hint under it. */
 .printBottom {
-  bottom: 9%;
+  bottom: 10%;
   width: 80%;
 }
 
