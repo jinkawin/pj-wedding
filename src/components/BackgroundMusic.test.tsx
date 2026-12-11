@@ -12,6 +12,7 @@ describe('BackgroundMusic', () => {
   let rendered: Rendered
   let autoplayAllowed: boolean
   let playing: boolean
+  let tabHidden: boolean
 
   const audio = () => rendered.container.querySelector('audio') as HTMLAudioElement
   const muteButton = () => rendered.container.querySelector('button') as HTMLButtonElement
@@ -23,6 +24,13 @@ describe('BackgroundMusic', () => {
     )
     await flush()
   }
+  const setTabHidden = async (hidden: boolean) => {
+    tabHidden = hidden
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    await flush()
+  }
   const tapPage = async () => {
     act(() => document.body.click())
     await flush()
@@ -32,6 +40,8 @@ describe('BackgroundMusic', () => {
     pathname = '/'
     autoplayAllowed = false
     playing = false
+    tabHidden = false
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => tabHidden })
     sessionStorage.clear()
     localStorage.clear()
     vi.spyOn(HTMLMediaElement.prototype, 'paused', 'get').mockImplementation(() => !playing)
@@ -104,6 +114,27 @@ describe('BackgroundMusic', () => {
     autoplayAllowed = true
     await render()
     await tapPage()
+
+    expect(playing).toBe(false)
+  })
+
+  it('pauses while the tab is hidden and resumes when the guest returns', async () => {
+    autoplayAllowed = true
+    await render()
+
+    await setTabHidden(true)
+    expect(playing).toBe(false)
+
+    await setTabHidden(false)
+    expect(playing).toBe(true)
+  })
+
+  it('does not start the song when the guest returns before it ever played', async () => {
+    await render()
+    await setTabHidden(true)
+
+    autoplayAllowed = true
+    await setTabHidden(false)
 
     expect(playing).toBe(false)
   })
