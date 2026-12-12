@@ -1,7 +1,7 @@
 # Guest invite links
 
 Each guest can get their own link to the invitation. When they open it, the
-card that rises from the envelope starts with "Dear <their name>", in the
+card inside the envelope starts with "Dear <their name>", in the
 language picked for them on the admin page. The rest of the site stays in that
 language, and the guest can still switch with the language menu. The overview
 page greets them too, every time they come back to it. Without a link, or with

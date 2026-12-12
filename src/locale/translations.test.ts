@@ -45,6 +45,12 @@ describe.each(Object.entries(others))('%s translations', (_code, dict) => {
   })
 })
 
+describe.each(Object.entries({ en, ...others } as Record<string, Tree>))('%s opening card', (_code, dict) => {
+  it('marks the large words of the welcome with one pair of asterisks', () => {
+    expect(flatten(dict)['invitation.welcome']).toMatch(/^[^*]*\*[^*]+\*[^*]*$/)
+  })
+})
+
 describe('english translations', () => {
   it('has no empty values', () => {
     expect(Object.entries(base).filter(([, v]) => v.trim() === '')).toEqual([])

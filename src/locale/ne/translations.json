@@ -13,12 +13,13 @@
     },
     "invitation": {
         "dear": "प्रिय {{name}}",
-        "together": "परिवारको शुभआशीर्वादसहित",
-        "formalAttire": "पहिरन: औपचारिक पोसाक",
-        "enterWebsite": "वेबसाइटमा जानुहोस्",
-        "lookForward": "तपाईंसँगै यो खुसी मनाउन पाउने प्रतीक्षामा छौं",
-        "loveLetterFrom": "तपाईंका लागि एउटा प्रेमपत्र",
+        "welcome": "तपाईंलाई *हार्दिक निमन्त्रणा* छ",
+        "gettingMarried": "हाम्रो शुभ विवाह",
+        "bride": "Parima",
+        "and": "&",
+        "groom": "Jinkawin",
         "tapToOpen": "खोल्न छापमा थिच्नुहोस्",
+        "tapToSkip": "अगाडि बढ्न थिच्नुहोस्",
         "openAria": "विवाहको निमन्त्रणा खोल्नुहोस्"
     },
     "countdown": {

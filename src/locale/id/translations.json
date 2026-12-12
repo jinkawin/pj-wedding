@@ -13,12 +13,13 @@
     },
     "invitation": {
         "dear": "Kepada Yth. {{name}}",
-        "together": "Bersama keluarga besar kedua mempelai",
-        "formalAttire": "Mohon Berbusana Formal",
-        "enterWebsite": "Masuk ke Situs",
-        "lookForward": "Kami menantikan kehadiran Anda untuk berbagi kebahagiaan bersama",
-        "loveLetterFrom": "Sepucuk surat cinta dari",
+        "welcome": "Dengan hormat *mengundang* Anda",
+        "gettingMarried": "Kami akan menikah",
+        "bride": "Parima",
+        "and": "&",
+        "groom": "Jinkawin",
         "tapToOpen": "Ketuk segel untuk membuka",
+        "tapToSkip": "Ketuk untuk melewati",
         "openAria": "Buka undangan pernikahan"
     },
     "countdown": {

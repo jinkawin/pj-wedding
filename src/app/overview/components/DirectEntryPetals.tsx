@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import PetalShower from '@/app/landing/components/PetalShower'
-import { envelopeModeNow, prefersReducedMotion } from '@/app/landing/openingTimeline'
+import { isDesktop, prefersReducedMotion } from '@/app/landing/openingTimeline'
 import { takeDirectOverviewEntry } from '@/components/navigation/menuHold'
 
 /** Soon after the page shows, so the petals arrive with it rather than after a pause. */
@@ -16,7 +16,7 @@ export default function DirectEntryPetals() {
   const [isFalling, setIsFalling] = useState(false)
 
   useEffect(() => {
-    if (takeDirectOverviewEntry() && envelopeModeNow() === 'page' && !prefersReducedMotion()) setIsFalling(true)
+    if (takeDirectOverviewEntry() && !isDesktop() && !prefersReducedMotion()) setIsFalling(true)
   }, [])
 
   return isFalling ? <PetalShower startAtMs={DIRECT_ENTRY_PETALS_AT_MS} /> : null

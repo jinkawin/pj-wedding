@@ -1,19 +1,17 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
-import { weddingConfig } from '../src/configs/app'
+import { LOCALES } from './routes'
 import en from '../src/locale/en/translations.json'
 import th from '../src/locale/th/translations.json'
-
-const DAY_MS = 86_400_000
-const WEDDING_DATE = new Date(weddingConfig.weddingDate)
 
 const seal = (page: Page, label = en.invitation.openAria) => page.getByRole('button', { name: label })
 const stage = (page: Page) => page.getByTestId('envelope-stage')
 const bottomMenu = (page: Page) => page.locator('nav[aria-label="Main"].fixed')
 
-// Phones and tablets: the overview itself rises out of the envelope. Desktops keep the invitation card.
-const PHONES_ONLY = 'Desktops keep the invitation card and its Enter website button.'
-const DESKTOPS_ONLY = 'Phones and tablets go straight to the overview.'
+const PHONES_ONLY = 'Desktops always show their top bar and have no bottom menu.'
+const DESKTOPS_ONLY = 'Phones and tablets hold their menus back until the guest scrolls.'
+
+const skip = (page: Page, label = en.invitation.tapToSkip) => page.getByRole('button', { name: label })
 
 test.describe('landing', () => {
   test('hides the navbar and shows the sealed envelope', async ({ page, errors }) => {
@@ -37,6 +35,7 @@ test.describe('landing', () => {
   test('the opening animates only transform and opacity, so phones can keep it smooth', async ({ page }) => {
     await page.goto('/')
     await seal(page).click()
+    // The flaps, the words and the wreath all have their animations by now, started or waiting their turn.
     await page.waitForTimeout(300)
     const animated = await page.evaluate(() =>
       document.getAnimations().flatMap((animation) => {
@@ -53,19 +52,75 @@ test.describe('landing', () => {
     expect(new Set(animated)).toEqual(new Set(['transform', 'opacity']))
   })
 
+  test('with reduced motion the envelope just fades to the overview', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await seal(page).click()
+    await expect(stage(page)).toHaveCount(0, { timeout: 1_000 })
+    await expect(page.getByTestId('petals')).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+  })
+
+  test('the overview speaks the language the guest picked', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('pj_wedding_locale', 'th'))
+    await page.goto('/')
+    await expect(page.getByText(th.invitation.tapToOpen)).toBeVisible()
+    await seal(page, th.invitation.openAria).click()
+    await skip(page, th.invitation.tapToSkip).click()
+    await expect(stage(page)).toHaveCount(0)
+    await expect(page.getByText(th.overview.noAlcohol)).toBeVisible()
+  })
+
+  test('going back after leaving the overview shows the overview, not the sealed envelope', async ({ page }) => {
+    await page.goto('/')
+    await seal(page).click()
+    await skip(page).click()
+    await expect(stage(page)).toHaveCount(0)
+    await page.getByRole('link', { name: en.overview.registerNow }).click()
+    await expect(page).toHaveURL(/\/register$/)
+
+    await page.goBack()
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+    await expect(stage(page)).toHaveCount(0)
+  })
+
+  test('every line of the card fits inside the envelope, in every language', async ({ page }) => {
+    test.slow()
+    await page.goto('/')
+    for (const { code } of LOCALES) {
+      await page.evaluate((locale) => localStorage.setItem('pj_wedding_locale', locale), code)
+      await page.goto('/')
+      await stage(page).locator('> button').click()
+      const overflowing = await page.getByTestId('opening-card').evaluate((card) => {
+        const { left, right, width } = card.getBoundingClientRect()
+
+        return Array.from(card.querySelectorAll('p')).flatMap((line) => {
+          const words = document.createRange()
+          words.selectNodeContents(line)
+          const box = words.getBoundingClientRect()
+
+          return box.left < left + width * 0.06 || box.right > right - width * 0.06 ? [line.textContent] : []
+        })
+      })
+      expect(overflowing, code).toEqual([])
+      await page.goto('/location')
+    }
+  })
+
   test.describe('on a phone', () => {
     test.beforeEach(({ isMobile }) => test.skip(!isMobile, PHONES_ONLY))
 
-    test('breaking the seal folds the flaps away and the overview rises out as the card', async ({ page, errors }) => {
+    test('breaking the seal folds the flaps away, tells the story and ends on the overview', async ({ page, errors }) => {
       await page.goto('/')
       await seal(page).click()
       await expect(stage(page)).toHaveAttribute('data-phase', 'opening')
       await expect(page).toHaveURL(/\/overview$/)
-      await expect(stage(page)).toHaveAttribute('data-phase', 'open', { timeout: 5_000 })
+      await expect(stage(page)).toHaveAttribute('data-phase', 'telling')
       await expect(page.getByTestId('envelope-flap')).toHaveCount(0)
-      await expect(stage(page)).toHaveCount(0)
+      await expect(page.getByTestId('opening-card')).toContainText(en.invitation.groom)
+      await expect(stage(page)).toHaveCount(0, { timeout: 15_000 })
       await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
-      await expect(page.getByRole('button', { name: en.invitation.enterWebsite })).toHaveCount(0)
       // The top bar is held out of the page, so the card starts at the very top.
       expect((await page.locator('main').first().boundingBox())!.y).toBe(0)
       expect(errors).toEqual([])
@@ -74,7 +129,8 @@ test.describe('landing', () => {
     test('the petals keep falling over the overview after the envelope has gone', async ({ page }) => {
       await page.goto('/')
       await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 5_000 })
+      await skip(page).click()
+      await expect(stage(page)).toHaveCount(0)
       await expect(page.getByTestId('petals')).toHaveCount(1)
     })
 
@@ -82,7 +138,8 @@ test.describe('landing', () => {
       const brand = page.getByRole('banner').getByRole('link', { name: 'P & J' })
       await page.goto('/')
       await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 5_000 })
+      await skip(page).click()
+      await expect(stage(page)).toHaveCount(0)
 
       await expect(page.getByRole('banner')).toHaveAttribute('data-held', '')
       await expect(brand).not.toBeInViewport()
@@ -103,103 +160,28 @@ test.describe('landing', () => {
     test('the held-back menus come in for a keyboard user', async ({ page }) => {
       await page.goto('/')
       await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 5_000 })
+      await skip(page).click()
+      await expect(stage(page)).toHaveCount(0)
 
       await bottomMenu(page).getByRole('link', { name: en.nav.home }).focus()
       await expect(bottomMenu(page)).not.toHaveAttribute('data-held')
       await expect(bottomMenu(page)).toBeInViewport()
       await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).toBeInViewport()
     })
-
-    test('going back after leaving the overview shows the overview, not the sealed envelope', async ({ page }) => {
-      await page.goto('/')
-      await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 5_000 })
-      await page.getByRole('link', { name: en.overview.registerNow }).click()
-      await expect(page).toHaveURL(/\/register$/)
-
-      await page.goBack()
-      await expect(page).toHaveURL(/\/overview$/)
-      await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
-      await expect(stage(page)).toHaveCount(0)
-    })
-
-    test('with reduced motion the envelope just fades to the overview', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.goto('/')
-      await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 1_000 })
-      await expect(page.getByTestId('petals')).toHaveCount(0)
-      await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
-    })
-
-    test('the overview speaks the language the guest picked', async ({ page }) => {
-      await page.addInitScript(() => localStorage.setItem('pj_wedding_locale', 'th'))
-      await page.goto('/')
-      await expect(page.getByText(th.invitation.tapToOpen)).toBeVisible()
-      await seal(page, th.invitation.openAria).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 5_000 })
-      await expect(page.getByText(th.overview.noAlcohol)).toBeVisible()
-    })
   })
 
   test.describe('on a desktop', () => {
     test.beforeEach(({ isMobile }) => test.skip(isMobile, DESKTOPS_ONLY))
 
-    test('breaking the seal folds the flaps away and hands over to the invitation card', async ({ page, errors }) => {
+    test('the opening ends on the overview, with its top bar in place', async ({ page, errors }) => {
       await page.goto('/')
       await seal(page).click()
-      await expect(stage(page)).toHaveAttribute('data-phase', 'opening')
-      await expect(stage(page)).toHaveAttribute('data-phase', 'open', { timeout: 5_000 })
-      await expect(page).toHaveURL(/\/$/)
-      await expect(page.getByTestId('envelope-flap')).toHaveCount(0)
-      await expect(page.getByTestId('petals')).toHaveCount(1)
-      await expect(page.getByRole('button', { name: en.invitation.enterWebsite })).toBeVisible()
-      await expect(page.getByTestId('invitation-card').getByText(en.countdown.days, { exact: true })).toBeVisible()
-      expect(errors).toEqual([])
-    })
-
-    test('with reduced motion the envelope just fades to the card', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.goto('/')
-      await seal(page).click()
-      await expect(stage(page)).toHaveAttribute('data-phase', 'open', { timeout: 1_000 })
-      await expect(page.getByTestId('petals')).toHaveCount(0)
-      await expect(page.getByText(en.invitation.lookForward)).toHaveCSS('opacity', '1')
-    })
-
-    test('the envelope speaks the language the guest picked', async ({ page }) => {
-      await page.addInitScript(() => localStorage.setItem('pj_wedding_locale', 'th'))
-      await page.goto('/')
-      await expect(page.getByText(th.invitation.tapToOpen)).toBeVisible()
-      await seal(page, th.invitation.openAria).click()
-      await expect(page.getByRole('button', { name: th.invitation.enterWebsite })).toBeVisible({ timeout: 5_000 })
-    })
-
-    test('enter website navigates to overview with the navbar', async ({ page }) => {
-      await page.goto('/')
-      await seal(page).click()
-      await page.getByRole('button', { name: en.invitation.enterWebsite }).click({ timeout: 10_000 })
+      await expect(stage(page)).toHaveCount(0, { timeout: 15_000 })
       await expect(page).toHaveURL(/\/overview$/)
-      await expect(page.getByRole('banner')).toBeVisible()
-    })
-
-    test('countdown shows zeros after the wedding date', async ({ page }) => {
-      await page.clock.install({ time: new Date(WEDDING_DATE.getTime() + DAY_MS) })
-      await page.goto('/')
-      await seal(page).click()
-      const countdown = page.getByTestId('invitation-card').getByLabel(en.countdown.ariaLabel)
-      await expect(countdown).toBeVisible({ timeout: 10_000 })
-      await expect(countdown).toHaveText(/^00Days:00Hours:00Min:00Sec$/)
-    })
-
-    test('countdown shows 1 day when 25 hours remain', async ({ page }) => {
-      await page.clock.install({ time: new Date(WEDDING_DATE.getTime() - (DAY_MS + 3_600_000)) })
-      await page.goto('/')
-      await seal(page).click()
-      const countdown = page.getByTestId('invitation-card').getByLabel(en.countdown.ariaLabel)
-      await expect(countdown).toBeVisible({ timeout: 10_000 })
-      await expect(countdown).toHaveText(/^01Days:0[01]Hours:/)
+      await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
+      await expect(page.getByRole('banner')).toBeInViewport()
+      await expect(page.getByTestId('petals')).toHaveCount(1)
+      expect(errors).toEqual([])
     })
   })
 })

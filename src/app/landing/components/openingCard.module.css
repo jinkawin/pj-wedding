@@ -1,0 +1,231 @@
+/* The card inside the envelope. Like the envelope, it animates only transform and opacity. --u, a hundredth of the
+   envelope's width, comes from the stage around it. */
+
+.card {
+  --ink: #6a1f2e;
+  --ink-soft: #8c5560;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/envelope/card.webp') 0 0 / 100% 100% no-repeat;
+}
+
+/* Loaded with the page, but out of sight until the seal breaks, however late the flaps' artwork arrives. */
+[data-phase='sealed'] > .card {
+  visibility: hidden;
+}
+
+/* ── Words that come into focus ── A blurred copy of each piece fades in and gives way to the sharp one. */
+.words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.piece {
+  position: relative;
+  display: inline-block;
+}
+
+.piece::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 0.22em currentColor;
+  animation: blurred 1000ms linear var(--at) both;
+}
+
+.piece > span {
+  opacity: 0;
+  animation: sharpen 1000ms ease-out var(--at) both;
+}
+
+/* The welcome leaves the way it came. */
+.welcome .piece::before {
+  animation:
+    blurred 1000ms linear var(--at) both,
+    blurred 500ms linear var(--welcome-leaves-at) forwards;
+}
+
+.welcome .piece > span {
+  animation:
+    sharpen 1000ms ease-out var(--at) both,
+    soften 350ms ease-in var(--welcome-leaves-at) forwards;
+}
+
+@keyframes blurred {
+  0%, 100% { opacity: 0; }
+  45% { opacity: 0.8; }
+}
+
+@keyframes sharpen {
+  0%, 25% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes soften {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* As the card gives way to the overview page, its story fades first and the bare paper carries on. */
+[data-phase='open'] > .card > * {
+  opacity: 0;
+  transition: opacity calc(var(--reveal-ms) * 0.35) ease-out;
+}
+
+.greeting,
+.small,
+.large {
+  max-width: calc(var(--u) * 82);
+  overflow-wrap: anywhere;
+}
+
+.greeting {
+  margin-bottom: calc(var(--u) * 5);
+  font-size: calc(var(--u) * 6.4);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.small {
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.large {
+  font-size: calc(var(--u) * 9.5);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Capitals and spacing suit the Latin alphabet; other scripts stay as they are written. */
+.card:lang(en) .small,
+.card:lang(id) .small {
+  font-size: calc(var(--u) * 4.2);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.card:lang(en) .large,
+.card:lang(id) .large {
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* "Mengundang" is longer than "Cordially". */
+.card:lang(id) .large {
+  font-size: calc(var(--u) * 9.5);
+}
+
+/* ── The couple, inside the wreath ── */
+.words:not(.welcome) .small {
+  max-width: calc(var(--u) * 46);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--u) * 3);
+}
+
+.bride,
+.groom {
+  font-size: calc(var(--u) * 13);
+  line-height: 1.02;
+}
+
+.bride { align-self: flex-start; }
+.groom { align-self: flex-end; }
+
+.and {
+  margin: calc(var(--u) * -1.5) 0 calc(var(--u) * -1);
+  font-size: calc(var(--u) * 11);
+  line-height: 0.75;
+  color: #b98d94;
+}
+
+/* Thai names have no script letters, and their marks need taller lines. */
+.card:lang(th) .bride,
+.card:lang(th) .groom {
+  align-self: center;
+  font-size: calc(var(--u) * 10);
+  line-height: 1.5;
+}
+
+.card:lang(th) .and {
+  margin: 0;
+  font-size: calc(var(--u) * 6);
+  line-height: 1.2;
+}
+
+.date {
+  max-width: calc(var(--u) * 56);
+  font-size: calc(var(--u) * 4.5);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Google Sans, the font of Thai and elder-friendly pages, is wider; at full size the date would touch the roses. */
+.card:lang(th) .date,
+:global(html[data-elder]) .date {
+  font-size: calc(var(--u) * 4);
+}
+
+.names + .date {
+  margin-top: calc(var(--u) * 4);
+}
+
+/* ── The wreath grows from the bottom up ── A window with a soft top edge slides up over the picture while the picture
+   slides down inside it by the same amount, so the picture stays still. The window is taller than the wreath by that
+   soft edge. */
+.wreath {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 90);
+  aspect-ratio: 9 / 13;
+  transform: translate(-50%, -50%);
+}
+
+.wreathWindow {
+  position: absolute;
+  inset: -30% 0 0;
+  overflow: hidden;
+  transform: translateY(100%);
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 23%);
+  mask: linear-gradient(to bottom, transparent, #000 23%);
+}
+
+.wreathArt {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-100%);
+  background: url('/envelope/wreath.webp') bottom / 100% auto no-repeat;
+}
+
+.card[data-telling] .wreathWindow,
+.card[data-telling] .wreathArt {
+  animation: settle var(--wreath-ms) ease-in-out var(--wreath-at) forwards;
+}
+
+@keyframes settle {
+  to { transform: none; }
+}

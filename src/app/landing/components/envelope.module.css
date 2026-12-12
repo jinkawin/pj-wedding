@@ -1,16 +1,13 @@
-/* The opening sequence. Only transform and opacity ever animate; textures, shadows and clip paths are static. */
+/* The opening sequence. Only transform and opacity ever animate; textures, shadows and masks are static.
+   The artwork in /envelope comes from scripts/envelope-art.mjs; the card inside is drawn by openingCard.module.css. */
 
 .scene {
-  --paper: #6a1f2e;
-  --paper-inside: #3b0f19;
+  --paper: #641e2f;
+  --paper-inside: #4d1a27;
   --foil: #ecd3a0;
-  --ease-flap: cubic-bezier(0.62, 0.02, 0.2, 1);
-  --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Fine grain, drawn once as a tile. */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .06 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --emboss: url('/O6DXQE0.jpg');
+  --ease-flap: cubic-bezier(0.5, 0.06, 0.6, 0.94);
 
-  /* Over the overview page, which lies underneath until the envelope has opened. */
+  /* Over the overview page, which lies underneath until the card has faded into it. */
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -18,328 +15,244 @@
   background: radial-gradient(120% 90% at 50% 42%, #3d1820 0%, #240c12 62%, #16070b 100%);
 }
 
-/* The page under the envelope stays at the top, so the card that rises matches it; the invitation card scrolls itself. */
+/* The page under the envelope stays at the top until the card gives way to it. */
 :global(html):has(.scene[data-phase='sealed']),
 :global(html):has(.scene[data-phase='opening']),
-:global(html):has(.scene[data-mode='card']) {
+:global(html):has(.scene[data-phase='telling']) {
   overflow: hidden;
 }
 
-/* Once the overview card fills the screen, the envelope fades off the real page and lets taps through to it. */
-.scene[data-mode='page'][data-phase='open'] {
+/* The card's paper grows past the edges of the screen, then everything fades off the live page, which takes taps. */
+.scene[data-phase='open'] {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--reveal-ms) ease-out;
+  transition: opacity calc(var(--reveal-ms) * 0.6) ease-in-out calc(var(--reveal-ms) * 0.4);
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--emboss) center / 280px 280px repeat;
-  opacity: 0.05;
-  mix-blend-mode: screen;
+.stage[data-phase='open'] {
+  transform: scale(var(--cover));
+  transition: transform var(--reveal-ms) cubic-bezier(0.5, 0, 0.2, 1);
 }
 
-/* Phones fill the screen with the envelope; wider screens set a tall envelope on the table. */
+/* Phones fill the screen with the envelope; wider screens set a tall envelope on the table. --u is a hundredth of the
+   envelope's width, so everything on it keeps its proportions; the second value keeps the wreath on a short screen. */
 .stage {
+  --u: min(1vw, 0.58vh);
   --seal: clamp(92px, 26vw, 124px);
   position: absolute;
   inset: 0;
   overflow: hidden;
-  perspective: 1800px;
+  perspective: 1500px;
   perspective-origin: 50% 50%;
   background: var(--paper-inside);
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.stage[data-phase='open'] {
-  cursor: auto;
+.stage[data-phase='sealed'],
+.stage[data-phase='telling'] {
+  cursor: pointer;
+}
+
+/* Until the flaps' artwork has loaded, the envelope is plain paper rather than an open one. */
+.stage[data-phase='sealed'] {
+  background: var(--paper);
 }
 
 @media (min-aspect-ratio: 3/4) {
   .stage {
-    --stage-h: min(92dvh, 960px);
+    --stage-h: min(92vh, 960px);
+    --u: calc(var(--stage-h) * 0.0056);
+    --seal: calc(var(--u) * 24);
     margin: auto;
     height: var(--stage-h);
-    width: min(100vw, max(calc(var(--stage-h) * 0.64), 420px));
+    width: calc(var(--u) * 100);
     border-radius: 4px;
     box-shadow:
       0 2px 4px rgba(0, 0, 0, 0.25),
       0 18px 40px rgba(0, 0, 0, 0.35),
       0 50px 120px rgba(0, 0, 0, 0.45);
   }
-
-  /* The tall card on the table grows toward the guest as it gives way to the full page. */
-  .scene[data-mode='page'][data-phase='open'] .stage {
-    transform: scale(1.08);
-    transition: transform var(--reveal-ms) var(--ease-rise);
-  }
 }
 
-/* ── Inside of the envelope, seen around the card while it is still tucked in ── */
-.pocket {
-  position: absolute;
-  inset: 0;
-  background-color: var(--paper-inside);
-  background-image: var(--noise), radial-gradient(70% 60% at 50% 50%, rgba(0, 0, 0, 0) 40%, rgba(20, 0, 6, 0.55) 100%);
-}
-
-/* ── The invitation card ── */
-.card {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  transform: translate3d(0, 2.5%, 0) scale(0.86);
-  transform-origin: 50% 55%;
-  box-shadow:
-    0 2px 6px rgba(30, 10, 0, 0.35),
-    0 24px 60px rgba(30, 10, 0, 0.45);
-  background-color: #faf7f1;
-  background-image: var(--noise);
-  overflow: hidden;
-}
-
-.stage[data-phase='opening'] .card,
-.stage[data-phase='open'] .card {
-  transform: none;
-  transition: transform var(--card-ms) var(--ease-rise) var(--card-at);
-}
-
-/* A letterpress double frame around the edge of the card. */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 12px;
-  border: 1px solid #ddd5c0;
-  outline: 1px solid rgba(196, 113, 74, 0.25);
-  outline-offset: -5px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* The top of the overview page, laid out as it is under the envelope, so on a phone the hand-over is seamless. */
-.cardPage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* The invitation card on a desktop scrolls within the card once it is out. */
-.scroller {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  outline: none;
-}
-
-.stage[data-phase='open'] .scroller {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.cardContent {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 1.25rem;
-}
-
-/* A soft flash as the card arrives, then a band of light across the paper. */
-.bloom,
-.sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 2;
-}
-
-.bloom {
-  background: radial-gradient(60% 45% at 50% 45%, rgba(255, 250, 240, 0.95), rgba(255, 250, 240, 0) 100%);
-}
-
-.sheen {
-  inset: -10% -60%;
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 252, 244, 0.65) 50%, rgba(255, 255, 255, 0) 62%);
-  transform: translate3d(-60%, 0, 0);
-}
-
-.stage[data-phase='opening'] .bloom,
-.stage[data-phase='open'] .bloom {
-  animation: bloom 1000ms ease-out calc(var(--card-at) + 150ms) both;
-}
-
-.stage[data-phase='opening'] .sheen,
-.stage[data-phase='open'] .sheen {
-  animation: sheen 1400ms ease-in-out calc(var(--card-at) + 450ms) both;
-}
-
-@keyframes bloom {
-  0% { opacity: 0; }
-  30% { opacity: 0.7; }
-  100% { opacity: 0; }
-}
-
-@keyframes sheen {
-  0% { opacity: 0; transform: translate3d(-60%, 0, 0); }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(60%, 0, 0); }
-}
-
-/* ── Flaps ──
-   The paper is cut to a scalloped outline (see flapGeometry.ts). The flap's shadow follows that outline, so each
-   scalloped edge lifts off the paper under it; it is drawn once and rides along as the flap swings. */
+/* ── Flaps ── Each layer covers the whole envelope and hinges on its edge; its paper is one cut-out picture. */
 .flap {
   position: absolute;
   inset: 0;
   pointer-events: none;
   backface-visibility: hidden;
-}
-
-.flapShadow {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 0 0.75px rgba(255, 210, 214, 0.45)) drop-shadow(0 4px 6px rgba(22, 0, 6, 0.55));
+  -webkit-backface-visibility: hidden;
 }
 
 /* Promoted only once the seal is tapped: the crack gives the layers time to be drawn before the flaps move,
-   and the sealed screen does not hold four screen-sized layers in memory. */
+   and the sealed screen does not hold so many screen-sized layers in memory. */
 .stage[data-phase='opening'] .flap {
   will-change: transform, opacity;
 }
 
-.flapPaper {
+/* The shadow sits on a wrapper, drawn once, so it rides along as the flap swings. */
+.flapEdge {
   position: absolute;
   inset: 0;
-  background-color: var(--paper);
-  background-image: var(--noise), var(--light), var(--emboss);
-  background-size: 180px 180px, 100% 100%, 340px 340px;
-  background-blend-mode: normal, normal, multiply;
+  filter: drop-shadow(0 0 1px rgba(20, 0, 6, 0.4)) drop-shadow(0 3px 7px rgba(20, 0, 6, 0.6));
 }
 
-.flapLeft { transform-origin: 0% 50%; z-index: 5; }
-.flapRight { transform-origin: 100% 50%; z-index: 5; }
-.flapTop { transform-origin: 50% 0%; z-index: 3; }
-.flapBottom { transform-origin: 50% 100%; z-index: 3; }
+.flapPaper,
+.flapLight {
+  position: absolute;
+  left: var(--left, 0);
+  top: var(--top, 0);
+  width: var(--width, 100%);
+  height: var(--height, 100%);
+}
+
+.flapPaper {
+  background: var(--art) 0 0 / 100% 100% no-repeat;
+}
+
+/* The light a turning flap catches or loses, cut to the flap's own outline. */
+.flapLight {
+  opacity: 0;
+  background: var(--light);
+  -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat;
+  mask: var(--art) 0 0 / 100% 100% no-repeat;
+}
+
+.flapLeft,
+.flapRight { --width: 53.85%; --at: var(--side-at); --for: var(--side-ms); z-index: 5; }
+.flapTop,
+.flapBottom { --height: 52%; --at: var(--ends-at); --for: var(--ends-ms); z-index: 3; }
+
+.flapLeft {
+  --art: url('/envelope/left.webp');
+  --light: linear-gradient(100deg, rgba(255, 154, 168, 0.4), #ffb9c0);
+  --light-peak: 0.3;
+  transform-origin: 0% 50%;
+}
+
+.flapRight {
+  --art: url('/envelope/right.webp');
+  --left: 46.15%;
+  --light: #160309;
+  --light-peak: 0.6;
+  transform-origin: 100% 50%;
+}
+
+.flapTop {
+  --art: url('/envelope/top.webp');
+  --light: linear-gradient(100deg, rgba(255, 154, 168, 0.4), #ffb9c0);
+  --light-peak: 0.34;
+  transform-origin: 50% 0%;
+}
+
+.flapBottom {
+  --art: url('/envelope/bottom.webp');
+  --top: 48%;
+  --light: #160309;
+  --light-peak: 0.5;
+  transform-origin: 50% 100%;
+}
+
 .sealCarrier { z-index: 6; }
 
-.flapLeft .flapPaper {
-  clip-path: polygon(0 0, 50.6% 50%, 0 100%);
-  --light: linear-gradient(90deg, rgba(255, 214, 220, 0.05), rgba(40, 0, 10, 0.2));
+/* Each flap swings up toward the viewer about its hinge until it is edge-on and out of sight. */
+.stage[data-phase='opening'] .flap {
+  transition: transform var(--for) var(--ease-flap) var(--at);
 }
 
-.flapRight .flapPaper {
-  clip-path: polygon(100% 0, 100% 100%, 49.4% 50%);
-  --light: linear-gradient(270deg, rgba(0, 0, 0, 0.08), rgba(40, 0, 10, 0.24));
+.stage[data-phase='opening'] .flapLight {
+  animation: catchLight var(--for) linear var(--at) both;
 }
 
-.flapTop .flapPaper {
-  clip-path: polygon(0 0, 100% 0, 50% 51%);
-  --light: linear-gradient(180deg, rgba(255, 220, 226, 0.1), rgba(40, 0, 10, 0.12));
-}
-
-.flapBottom .flapPaper {
-  clip-path: polygon(0 100%, 50% 49%, 100% 100%);
-  --light: linear-gradient(0deg, rgba(20, 0, 6, 0.18), rgba(40, 0, 10, 0.08));
-}
-
-/* Each flap swings up toward the viewer about its hinge and on past the edge, fading as it leaves. */
-.stage[data-phase='opening'] .flapLeft {
-  transform: rotateY(-178deg);
-  opacity: 0;
-  transition:
-    transform var(--side-ms) var(--ease-flap) var(--side-at),
-    opacity 250ms linear calc(var(--side-at) + var(--side-ms) - 300ms);
-}
+.stage[data-phase='opening'] .flapLeft { transform: rotateY(-112deg); }
+.stage[data-phase='opening'] .flapTop { transform: rotateX(112deg); }
 
 .stage[data-phase='opening'] .flapRight {
-  transform: rotateY(178deg);
-  opacity: 0;
-  transition:
-    transform var(--side-ms) var(--ease-flap) calc(var(--side-at) + 60ms),
-    opacity 250ms linear calc(var(--side-at) + var(--side-ms) - 240ms);
-}
-
-.stage[data-phase='opening'] .flapTop {
-  transform: rotateX(178deg);
-  opacity: 0;
-  transition:
-    transform var(--ends-ms) var(--ease-flap) var(--ends-at),
-    opacity 250ms linear calc(var(--ends-at) + var(--ends-ms) - 300ms);
+  --at: calc(var(--side-at) + 140ms);
+  transform: rotateY(112deg);
 }
 
 .stage[data-phase='opening'] .flapBottom {
-  transform: rotateX(-178deg);
-  opacity: 0;
-  transition:
-    transform var(--ends-ms) var(--ease-flap) calc(var(--ends-at) + 90ms),
-    opacity 250ms linear calc(var(--ends-at) + var(--ends-ms) - 210ms);
+  --at: calc(var(--ends-at) + 80ms);
+  transform: rotateX(-112deg);
 }
 
-/* ── Words printed on the envelope ── */
-.print {
+@keyframes catchLight {
+  0% { opacity: 0; }
+  50%, 100% { opacity: var(--light-peak); }
+}
+
+/* ── The soft shadow each flap leaves on the card, drawing back to the hinge as the flap lifts ── The pictures are
+   larger than the flaps by the room their blur needs. */
+.shadow {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--art) 0 0 / 100% 100% no-repeat;
+}
+
+.shadowLeft,
+.shadowRight { --squeeze: scaleX(0.35); --at: var(--side-at); --for: var(--side-ms); top: -6%; width: 76.7%; height: 111.9%; }
+.shadowTop,
+.shadowBottom { --squeeze: scaleY(0.35); --at: var(--ends-at); --for: var(--ends-ms); left: -11.5%; width: 122.9%; height: 63.9%; }
+
+.shadowLeft { --art: url('/envelope/left-shadow.webp'); left: -11.5%; transform-origin: 15% 50%; }
+.shadowRight { --art: url('/envelope/right-shadow.webp'); right: -11.5%; transform-origin: 85% 50%; }
+.shadowTop { --art: url('/envelope/top-shadow.webp'); top: -6%; transform-origin: 50% 9%; }
+.shadowBottom { --art: url('/envelope/bottom-shadow.webp'); bottom: -6%; transform-origin: 50% 91%; }
+
+.stage[data-phase='opening'] .shadow {
+  animation: drawBack var(--for) var(--ease-flap) var(--at) both;
+}
+
+@keyframes drawBack {
+  0% { opacity: 0.62; transform: none; }
+  50% { opacity: 0.42; }
+  100% { opacity: 0; transform: var(--squeeze); }
+}
+
+/* ── Words on the envelope ── */
+.tapHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  z-index: 7;
   text-align: center;
   color: var(--foil);
-  text-shadow: 0 1px 0 rgba(36, 0, 10, 0.55), 0 0 1px rgba(255, 236, 196, 0.35);
+  font-size: max(1rem, calc(var(--u) * 4));
+  letter-spacing: 0.08em;
   pointer-events: none;
-}
-
-.printTop {
-  top: 7%;
-  width: 80%;
-}
-
-/* The guest's name, low on the bottom flap where it is widest between the side flaps, clear of the hint under it. */
-.printBottom {
-  bottom: 10%;
-  width: 80%;
-}
-
-.fromLabel {
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  opacity: 0.8;
-  line-height: 1.4;
-}
-
-.coupleNames {
-  margin-top: 0.4rem;
-  font-size: clamp(2.3rem, min(13vw, 6.4vh), 3.8rem);
-  line-height: 1.08;
-}
-
-.guestLine {
-  font-size: clamp(1.5rem, min(7.5vw, 3.8vh), 2.2rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.printHint {
-  bottom: 4.5%;
-  width: 84%;
-  font-size: 0.74rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
   animation: hint 2.8s ease-in-out infinite;
 }
 
 @keyframes hint {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 0.95; }
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
 }
 
-/* Translated words arrive once the language is known, so they fade in rather than pop. */
-.words {
-  animation: wordsIn 700ms ease-out both;
+.stage[data-phase='opening'] .tapHint {
+  opacity: 0;
+  animation: none;
+  transition: opacity 250ms ease-out;
+}
+
+.skipButton {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5%;
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  color: #7d5a5f;
+  font-size: max(1rem, calc(var(--u) * 4));
+  animation: wordsIn 500ms ease-out both;
+}
+
+.skipButton:focus-visible {
+  outline: 2px solid #7d5a5f;
 }
 
 @keyframes wordsIn {
@@ -466,7 +379,7 @@
   opacity: 0;
 }
 
-/* ── Petals drifting down once the card is out, on over the page after the envelope has gone ── */
+/* ── Petals drifting down over the overview page as the card fades into it ── */
 .petalLayer {
   position: fixed;
   inset: 0;
@@ -510,10 +423,9 @@
   100% { transform: translate3d(14px, 0, 0) rotate(22deg); }
 }
 
-/* ── Reduced motion: no swinging or flying; the envelope simply fades to the card ── */
+/* ── Reduced motion: no swinging or flying; the envelope simply fades to the page ── */
 @media (prefers-reduced-motion: reduce) {
-  .stage .card,
-  .scene[data-phase] .stage,
+  .stage[data-phase],
   .stage[data-phase] .flap,
   .stage[data-phase] .seal {
     transform: none !important;
@@ -525,28 +437,21 @@
     transition: opacity 350ms ease !important;
   }
 
-  .printHint,
-  .words {
+  .tapHint {
     animation: none !important;
   }
 
   .sealButton::before,
   .sealButton::after,
+  .flapLight,
+  .shadow,
   .glint,
-  .bloom,
-  .sheen,
   .petals {
     animation: none !important;
     display: none;
   }
 
-  .scene[data-mode='page'][data-phase='open'] {
-    transition-duration: 200ms;
-  }
-
-  /* The invitation card's lines appear with it instead of one by one. */
-  .scroller * {
-    animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
+  .scene[data-phase='open'] {
+    transition: opacity 200ms ease-out;
   }
 }

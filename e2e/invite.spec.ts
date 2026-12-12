@@ -32,20 +32,11 @@ const inviteUrl = (token: string) => `/?invite=${encodeURIComponent(token)}`
 
 const dear = (dictionary: typeof en, guestName: string) => dictionary.invitation.dear.replace('{{name}}', guestName)
 
-/** Desktops (Tailwind's lg) keep the invitation card; phones and tablets go straight to the overview. */
-const isDesktop = (page: Page) => page.viewportSize()!.width >= 1024
-
-/**
- * Breaks the seal, labelled in the guest's language, and waits for the overview: on a desktop through the card's
- * Enter website button, labelled in the same language.
- */
+/** Breaks the seal and skips the card's story, both labelled in the guest's language, and waits for the overview. */
 const openEnvelope = async (page: Page, dictionary: typeof en = en) => {
   await page.getByRole('button', { name: dictionary.invitation.openAria }).click()
-  if (isDesktop(page)) {
-    await page.getByRole('button', { name: dictionary.invitation.enterWebsite }).click({ timeout: 10_000 })
-  } else {
-    await expect(page.getByTestId('envelope-stage')).toHaveCount(0, { timeout: 10_000 })
-  }
+  await page.getByRole('button', { name: dictionary.invitation.tapToSkip }).click()
+  await expect(page.getByTestId('envelope-stage')).toHaveCount(0)
   await expect(page).toHaveURL(/\/overview$/)
 }
 
@@ -142,8 +133,7 @@ test.describe('guest invite links', () => {
     errors,
   }) => {
     await saveLanguageBeforeLoad(page, 'th')
-    // Every frame, note the language of the seal while the envelope is shut, and of the card once it opens: the
-    // overview's note on a phone, the invitation card's button on a desktop.
+    // Every frame, note the language of the seal while the envelope is shut, and of the card's greeting once it opens.
     await page.addInitScript(() => {
       const sealLabels = new Set<string>()
       const labels = new Set<string>()
@@ -151,12 +141,8 @@ test.describe('guest invite links', () => {
       const note = () => {
         const seal = document.querySelector('[data-phase="sealed"] > button[aria-label]')
         if (seal) sealLabels.add(seal.getAttribute('aria-label') ?? '')
-        const opened = '[data-phase]:not([data-phase="sealed"]) [data-testid="invitation-card"]'
-        const cardNote = document.querySelector(`${opened} [role="note"]`)
-        if (cardNote) labels.add(cardNote.textContent ?? '')
-        // Not the top bar's buttons, drawn on the overview card on a phone.
-        const cardButton = document.querySelector(`${opened} button[aria-label]:not(header button)`)
-        if (cardButton) labels.add(cardButton.getAttribute('aria-label') ?? '')
+        const greeting = document.querySelector('[data-testid="opening-card"] p')
+        if (greeting) labels.add(greeting.textContent ?? '')
         requestAnimationFrame(note)
       }
       requestAnimationFrame(note)
@@ -174,7 +160,7 @@ test.describe('guest invite links', () => {
     })
     expect(seen).toEqual({
       seal: [lo.invitation.openAria],
-      card: [isDesktop(page) ? lo.invitation.enterWebsite : lo.overview.noAlcohol],
+      card: [dear(lo, 'Khun Noy')],
     })
     expect(errors).toEqual([])
   })
@@ -336,6 +322,20 @@ test.describe('guest invite links', () => {
         expect(errors).toEqual([])
       })
     }
+  }
+
+  for (const elder of [false, true]) {
+    test(`a long name stays inside the card${elder ? ' on an elder-friendly invite' : ''}`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 640 })
+      await page.goto(inviteUrl(await signForTest(LONG_NAME, 'en', elder)))
+      await page.getByRole('button', { name: en.invitation.openAria }).click()
+
+      const greeting = page.getByTestId('opening-card').locator('p').first()
+      await expect(greeting).toHaveText(dear(en, LONG_NAME))
+      const box = (await greeting.boundingBox())!
+      expect(box.x).toBeGreaterThan(20)
+      expect(box.x + box.width).toBeLessThan(340)
+    })
   }
 
   test('admin makes links for several guests at once', async ({ page, context, errors }) => {

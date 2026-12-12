@@ -13,12 +13,13 @@
   },
   "invitation": {
     "dear": "Dear {{name}}",
-    "together": "Together with their families",
-    "formalAttire": "Formal Attire Requested",
-    "enterWebsite": "Enter Website",
-    "lookForward": "We look forward to celebrating with you",
-    "loveLetterFrom": "A love letter from",
+    "welcome": "You’re *cordially* invited",
+    "gettingMarried": "We’re getting married",
+    "bride": "Parima",
+    "and": "&",
+    "groom": "Jinkawin",
     "tapToOpen": "Tap the seal to open",
+    "tapToSkip": "Tap to skip",
     "openAria": "Open the wedding invitation"
   },
   "countdown": {

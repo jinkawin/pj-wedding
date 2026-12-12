@@ -2,15 +2,21 @@ import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import en from '@/locale/en/translations.json'
 import th from '@/locale/th/translations.json'
-import { buttonNamed, flush, renderWithI18n, type Rendered } from '@/test/renderWithI18n'
-import { OPENING_TIMELINE, REDUCED_MOTION_OPEN_AT, REDUCED_MOTION_REVEAL_FADE_MS, REVEAL_FADE_MS } from '@/app/landing/openingTimeline'
+import { weddingConfig } from '@/configs/app'
+import { formatWeddingDateText } from '@/libs/weddingDateText'
+import { flush, renderWithI18n, type Rendered } from '@/test/renderWithI18n'
+import {
+  OPENING_TIMELINE,
+  PETALS_AFTER_OPEN_MS,
+  REDUCED_MOTION_OPEN_AT,
+  REDUCED_MOTION_REVEAL_MS,
+  REVEAL_MS,
+} from '@/app/landing/openingTimeline'
 import { releaseMenus, useMenusHeld } from '@/components/navigation/menuHold'
 import { PETALS_RUN_MS } from './Petals'
 
 let pathname = '/'
-const push = vi.fn()
-vi.mock('next/navigation', () => ({ usePathname: () => pathname, useRouter: () => ({ push }) }))
-vi.mock('@/components/navigation/Navbar', () => ({ default: () => <header data-testid="card-menu-bar" /> }))
+vi.mock('next/navigation', () => ({ usePathname: () => pathname }))
 
 const { default: EnvelopeScene } = await import('./EnvelopeScene')
 
@@ -25,13 +31,13 @@ describe('EnvelopeScene', () => {
 
   const $ = (selector: string) => rendered.container.querySelector(selector)
   const stage = () => $('[data-testid="envelope-stage"]') as HTMLElement | null
-  const card = () => $('[data-testid="invitation-card"]') as HTMLElement
+  const card = () => $('[data-testid="opening-card"]') as HTMLElement
+  const cardLines = () => Array.from(card().querySelectorAll('p'), (line) => line.textContent)
   const page = () => $('[data-testid="overview-under-envelope"]') as HTMLElement
   const sealButton = (label = en.invitation.openAria) => $(`button[aria-label="${label}"]`) as HTMLButtonElement | null
   const flaps = () => rendered.container.querySelectorAll('[data-testid="envelope-flap"]')
-  // The flaps are drawn bottom, top, left, right.
-  const bottomFlap = () => flaps()[0]
-  const topFlap = () => flaps()[1]
+  const skipButton = () =>
+    Array.from(rendered.container.querySelectorAll('button')).find((button) => button.textContent === en.invitation.tapToSkip)
   const petals = () => $('[data-testid="petals"]')
   const menuHeld = () => $('[data-testid="menu-held"]')?.textContent
 
@@ -48,9 +54,9 @@ describe('EnvelopeScene', () => {
   const tap = (element: HTMLElement) => act(() => element.click())
   const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 
-  const stubMedia = ({ reduce = false, desktop = false }) =>
+  const stubMedia = ({ reduce = false }) =>
     vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: (reduce && query.includes('reduce')) || (desktop && query.includes('min-width')),
+      matches: reduce && query.includes('reduce'),
       media: query,
     }))
 
@@ -60,7 +66,6 @@ describe('EnvelopeScene', () => {
     pathname = '/'
     window.history.replaceState(null, '', '/')
     releaseMenus()
-    push.mockReset()
     vi.stubGlobal('scrollTo', vi.fn())
     stubMedia({})
   })
@@ -81,29 +86,14 @@ describe('EnvelopeScene', () => {
     expect(page().hasAttribute('inert')).toBe(true)
     expect(page().getAttribute('aria-hidden')).toBe('true')
     expect(card().textContent).toBe('')
-    expect(rendered.container.textContent).toContain(en.invitation.loveLetterFrom)
     expect(rendered.container.textContent).toContain(en.invitation.tapToOpen)
     expect(menuHeld()).toBe('false')
   })
 
-  it('prints the couple on the top flap when the envelope is not addressed', async () => {
+  it('breaking the seal moves to /overview, holds the menus back and starts the card', async () => {
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
 
-    expect(topFlap().textContent).toContain(en.invitation.loveLetterFrom)
-    expect(topFlap().textContent).toContain('Parima')
-    expect(bottomFlap().textContent).not.toContain('Parima')
-  })
-
-  it('addresses the envelope to the guest on the bottom flap, under the couple on the top flap', async () => {
-    await render(<EnvelopeScene guestName="Khun Somchai">{OVERVIEW}</EnvelopeScene>)
-
-    expect(topFlap().textContent).toContain('Parima')
-    expect(topFlap().textContent).not.toContain('Khun Somchai')
-    expect(bottomFlap().textContent).toContain('Dear Khun Somchai')
-  })
-
-  it('breaking the seal moves to /overview, lifts the page out as the card and holds the bottom menu back', async () => {
-    await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
+    const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en')
 
     tap(sealButton()!)
 
@@ -111,114 +101,109 @@ describe('EnvelopeScene', () => {
     expect(window.location.pathname).toBe('/overview')
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
     expect(menuHeld()).toBe('true')
-    expect(card().querySelector('[data-testid="card-menu-bar"]')).not.toBeNull()
-    expect(card().textContent).toBe('Overview page')
-    expect(card().hasAttribute('inert')).toBe(true)
     expect(page().hasAttribute('inert')).toBe(true)
-    expect(petals()).not.toBeNull()
+    expect(card().getAttribute('aria-hidden')).toBe('true')
+    expect(cardLines()).toEqual([
+      'You’re',
+      'cordially',
+      'invited',
+      'We’re getting married',
+      'Parima',
+      '&',
+      'Jinkawin',
+      dateText,
+      timeText,
+    ])
   })
 
-  it('hands over to the real page once the card fills the screen, then fades the envelope away', async () => {
+  it('greets the guest of an invite on the card, not on the sealed envelope', async () => {
+    await render(<EnvelopeScene guestName="Khun Somchai">{OVERVIEW}</EnvelopeScene>)
+    expect(rendered.container.textContent).not.toContain('Khun Somchai')
+
+    tap(sealButton()!)
+
+    expect(cardLines()[0]).toBe('Dear Khun Somchai')
+  })
+
+  it('clears the flaps away, tells its story, then fades into the live page', async () => {
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
     tap(sealButton()!)
 
-    await wait(OPENING_TIMELINE.openAt - 1)
-    expect(stage()!.dataset.phase).toBe('opening')
+    await wait(OPENING_TIMELINE.tellingAt)
+    expect(stage()!.dataset.phase).toBe('telling')
+    expect(flaps()).toHaveLength(0)
+    expect(sealButton()).toBeNull()
+    expect(document.activeElement).toBe(skipButton())
+
+    await wait(OPENING_TIMELINE.openAt - OPENING_TIMELINE.tellingAt - 1)
+    expect(stage()!.dataset.phase).toBe('telling')
+    expect(page().hasAttribute('inert')).toBe(true)
 
     await wait(1)
     expect(stage()!.dataset.phase).toBe('open')
-    expect(flaps()).toHaveLength(0)
-    expect(sealButton()).toBeNull()
     expect(page().hasAttribute('inert')).toBe(false)
     expect(page().hasAttribute('aria-hidden')).toBe(false)
     expect(document.activeElement).toBe(page())
 
-    await wait(REVEAL_FADE_MS)
+    await wait(REVEAL_MS)
     expect(stage()).toBeNull()
     expect(rendered.container.textContent).toBe('Overview pagetrue')
   })
 
-  it('lets the petals drift on over the page until the last one lands', async () => {
+  it('drops petals over the page as it shows, until the last one lands', async () => {
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
     tap(sealButton()!)
+    await wait(OPENING_TIMELINE.tellingAt)
+    expect(petals()).toBeNull()
 
-    await wait(OPENING_TIMELINE.openAt)
-    await wait(REVEAL_FADE_MS)
-    expect(stage()).toBeNull()
+    await wait(OPENING_TIMELINE.openAt - OPENING_TIMELINE.tellingAt)
+    expect(petals()).not.toBeNull()
+    await wait(REVEAL_MS)
     expect(petals()).not.toBeNull()
 
-    await wait(OPENING_TIMELINE.petalsAt + PETALS_RUN_MS - OPENING_TIMELINE.openAt - REVEAL_FADE_MS)
+    await wait(PETALS_AFTER_OPEN_MS + PETALS_RUN_MS - REVEAL_MS)
     expect(petals()).toBeNull()
   })
 
-  it('opens from a tap anywhere on the envelope, and only once', async () => {
+  it('opens from a tap anywhere on the envelope, and a double tap does not skip the story', async () => {
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
 
     tap(stage()!)
     tap(stage()!)
-    await wait(OPENING_TIMELINE.openAt / 2)
-    tap(stage()!)
-    await wait(OPENING_TIMELINE.openAt / 2)
+    expect(stage()!.dataset.phase).toBe('opening')
 
-    expect(stage()!.dataset.phase).toBe('open')
+    await wait(OPENING_TIMELINE.tellingAt)
+    expect(stage()!.dataset.phase).toBe('telling')
   })
 
-  it('with reduced motion, skips the petals and is ready almost at once', async () => {
+  it.each([
+    ['the skip button', () => skipButton()!],
+    ['a tap anywhere on the card', () => stage()!],
+  ])('skips ahead to the page from %s', async (_name, target) => {
+    await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
+    tap(sealButton()!)
+    await wait(OPENING_TIMELINE.tellingAt)
+
+    tap(target())
+
+    expect(stage()!.dataset.phase).toBe('open')
+    expect(page().hasAttribute('inert')).toBe(false)
+    await wait(REVEAL_MS)
+    expect(stage()).toBeNull()
+  })
+
+  it('with reduced motion, skips the story and the petals and is ready almost at once', async () => {
     stubMedia({ reduce: true })
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
 
     tap(sealButton()!)
-    expect(petals()).toBeNull()
+    expect(card().textContent).toBe('')
 
     await wait(REDUCED_MOTION_OPEN_AT)
     expect(stage()!.dataset.phase).toBe('open')
-    await wait(REDUCED_MOTION_REVEAL_FADE_MS)
+    await wait(REDUCED_MOTION_REVEAL_MS)
     expect(stage()).toBeNull()
-  })
-
-  describe('on a desktop', () => {
-    beforeEach(() => stubMedia({ desktop: true }))
-
-    it('keeps the invitation card: the address, the page and the bottom menu stay as they are', async () => {
-      await render(<EnvelopeScene guestName="Khun Somchai">{OVERVIEW}</EnvelopeScene>)
-
-      tap(sealButton()!)
-      await wait(OPENING_TIMELINE.openAt)
-      await wait(REVEAL_FADE_MS)
-
-      expect(stage()!.dataset.phase).toBe('open')
-      expect(window.location.pathname).toBe('/')
-      expect(menuHeld()).toBe('false')
-      expect(page().hasAttribute('inert')).toBe(true)
-      expect(card().hasAttribute('inert')).toBe(false)
-      expect(card().textContent).toContain('Dear Khun Somchai')
-      expect(document.activeElement).toBe(card())
-    })
-
-    it("holds the card's lines back until the card has come out of the envelope", async () => {
-      await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
-      tap(sealButton()!)
-
-      const enter = buttonNamed(rendered.container, en.invitation.enterWebsite)
-      expect(enter.style.animation).toContain(`${OPENING_TIMELINE.cardEmergeAt + 1120}ms`)
-    })
-
-    it('lets the petals fall inside the envelope', async () => {
-      await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
-      tap(sealButton()!)
-
-      expect(stage()!.querySelector('[data-testid="petals"]')).not.toBeNull()
-    })
-
-    it('enters the website from the card', async () => {
-      await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
-      tap(sealButton()!)
-      await wait(OPENING_TIMELINE.openAt)
-
-      tap(buttonNamed(rendered.container, en.invitation.enterWebsite))
-
-      expect(push).toHaveBeenCalledWith('/overview')
-    })
+    expect(petals()).toBeNull()
   })
 
   it('coming back to the page once it reads /overview shows the page without the envelope', async () => {
@@ -238,7 +223,10 @@ describe('EnvelopeScene', () => {
     )
 
     expect(sealButton(th.invitation.openAria)).not.toBeNull()
-    expect(rendered.container.textContent).toContain(th.invitation.loveLetterFrom)
-    expect(bottomFlap().textContent).toContain(th.invitation.dear.replace('{{name}}', 'คุณนก'))
+    expect(rendered.container.textContent).toContain(th.invitation.tapToOpen)
+
+    tap(sealButton(th.invitation.openAria)!)
+    expect(cardLines()[0]).toBe(th.invitation.dear.replace('{{name}}', 'คุณนก'))
+    expect(cardLines()[1]).toBe('ขอเรียนเชิญ')
   })
 })

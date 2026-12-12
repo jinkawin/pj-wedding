@@ -1,64 +1,49 @@
 'use client'
 
-import { useState, useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import Navbar from '@/components/navigation/Navbar'
+import { useState, useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { holdMenusUntilScroll } from '@/components/navigation/menuHold'
 import { OVERVIEW_PATH } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 import type { Locale } from '@/locale/locales'
 import {
-  OPENING_TIMELINE,
-  contentRevealDelayMs,
-  envelopeModeNow,
-  openDelayMs,
+  PETALS_AFTER_OPEN_MS,
+  coverScale,
+  nextStep,
   prefersReducedMotion,
-  revealFadeMs,
   timelineCssVariables,
-  type EnvelopeMode,
   type EnvelopePhase,
 } from '@/app/landing/openingTimeline'
 import EnvelopeFlaps from './EnvelopeFlaps'
-import InvitationCard from './InvitationCard'
+import OpeningCard from './OpeningCard'
 import PetalShower from './PetalShower'
-import Petals, { PETALS_RUN_MS } from './Petals'
 import styles from './envelope.module.css'
 
 type EnvelopeSceneProps = {
   guestName?: string | null
   /** The language of the guest's invite link, or null without one. */
   inviteLocale?: Locale | null
-  /** Pages hidden by their flags, for the menu bar drawn on the card. */
-  hiddenPages?: readonly string[]
-  /** The overview page: it lies under the envelope and rises out of it as the card. */
+  /** The overview page: it lies under the envelope, and the card fades into it. */
   children: ReactNode
 }
 
 /**
- * The sealed envelope over the overview page. On a phone or tablet, breaking the seal switches the address to
- * /overview, folds the flaps away and lifts a copy of the page out as the card; once the card fills the screen the
- * envelope fades off the real page underneath, which then takes over. On a desktop the invitation card rises out
- * instead, and its Enter website button leads to the overview.
+ * The sealed envelope over the overview page. Breaking the seal switches the address to /overview and folds the flaps
+ * away; the card inside invites the guest and shows the couple's names, then its paper grows to fill the screen and
+ * fades into the page underneath, which takes over.
  */
-export default function EnvelopeScene({
-  guestName = null,
-  inviteLocale = null,
-  hiddenPages = [],
-  children,
-}: EnvelopeSceneProps) {
-  const router = useRouter()
-  const { setLocale } = useTranslation()
+export default function EnvelopeScene({ guestName = null, inviteLocale = null, children }: EnvelopeSceneProps) {
+  const { t, setLocale } = useTranslation()
   const pathname = usePathname()
   // Coming back to this history entry after the address became /overview: the guest has opened it already.
-  const [alreadyOpened] = useState(() => pathname === OVERVIEW_PATH)
-  const [phase, setPhase] = useState<EnvelopePhase>('sealed')
-  const [mode, setMode] = useState<EnvelopeMode>('page')
-  const [envelopeGone, setEnvelopeGone] = useState(alreadyOpened)
-  const [petalsFalling, setPetalsFalling] = useState(false)
+  const [phase, setPhase] = useState<EnvelopePhase>(() => (pathname === OVERVIEW_PATH ? 'gone' : 'sealed'))
+  const [petalsFall, setPetalsFall] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [cover, setCover] = useState(1)
   const [wordsReady, setWordsReady] = useState(false)
   const pageRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const skipRef = useRef<HTMLButtonElement>(null)
 
   // The server can only draw the envelope in the default language. Its words wait for the first effects, which land
   // in one render with the provider restoring a saved language, so they never flash in the wrong one.
@@ -72,59 +57,48 @@ export default function EnvelopeScene({
     if (inviteLocale) setLocale(inviteLocale)
   }, [inviteLocale, setLocale])
 
-  const handleOpen = useCallback(() => {
+  const handleTap = useCallback(() => {
+    if (phase === 'telling') setPhase('open')
     if (phase !== 'sealed') return
+
     // Read at the tap, not on render, so the server and the first client render agree.
-    const reduce = prefersReducedMotion()
-    const nextMode = envelopeModeNow()
-    setReducedMotion(reduce)
-    setPetalsFalling(!reduce)
-    setMode(nextMode)
+    setReducedMotion(prefersReducedMotion())
+    if (stageRef.current) {
+      setCover(coverScale(stageRef.current.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }))
+    }
     setPhase('opening')
-    if (nextMode === 'card') return
 
     holdMenusUntilScroll()
     window.scrollTo(0, 0)
-    // The top menu bar joins the page under the envelope now, so the card that rises shows it too. Replaced, not
-    // pushed: going back should leave the site, not reseal the envelope.
+    // The menus join the page under the envelope now, so it is complete when it shows. Replaced, not pushed: going
+    // back should leave the site, not reseal the envelope.
     window.history.replaceState(null, '', OVERVIEW_PATH)
   }, [phase])
 
   useEffect(() => {
-    if (phase !== 'opening') return
-    const timer = window.setTimeout(() => setPhase('open'), openDelayMs(reducedMotion))
+    const step = nextStep(phase, reducedMotion)
+    if (!step) return
+    const timer = window.setTimeout(() => setPhase(step.phase), step.afterMs)
 
     return () => window.clearTimeout(timer)
   }, [phase, reducedMotion])
 
-  // The tapped seal is gone, so keyboard and screen reader users carry on from the invitation card.
+  // What the guest was on goes away twice, so keyboard and screen reader users are carried along: from the seal to
+  // the skip button, then to the page.
   useEffect(() => {
-    if (phase === 'open' && mode === 'card') scrollerRef.current?.focus({ preventScroll: true })
-  }, [phase, mode])
-
-  // The overview card fills the screen and matches the page under it, so the envelope can fade away and hand over.
-  useEffect(() => {
-    if (phase !== 'open' || mode !== 'page') return
+    if (phase === 'telling') skipRef.current?.focus({ preventScroll: true })
+    if (phase !== 'open') return
     pageRef.current?.focus({ preventScroll: true })
-    const timer = window.setTimeout(() => setEnvelopeGone(true), revealFadeMs(reducedMotion))
+    setPetalsFall(!reducedMotion)
+  }, [phase, reducedMotion])
 
-    return () => window.clearTimeout(timer)
-  }, [phase, mode, reducedMotion])
+  const handleSkip = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+    handleTap()
+  }
 
-  // Inside the envelope on a desktop; on a phone they outlive it and drift on over the page until the last one lands.
-  useEffect(() => {
-    if (!petalsFalling) return
-    const timer = window.setTimeout(() => setPetalsFalling(false), OPENING_TIMELINE.petalsAt + PETALS_RUN_MS)
-
-    return () => window.clearTimeout(timer)
-  }, [petalsFalling])
-
-  const handleEnterWebsite = useCallback(() => {
-    router.push(OVERVIEW_PATH)
-  }, [router])
-
-  const isOpen = phase === 'open'
-  const isPageLive = (isOpen && mode === 'page') || alreadyOpened
+  const isPageLive = phase === 'open' || phase === 'gone'
+  const isFlapped = phase === 'sealed' || phase === 'opening'
 
   return (
     <>
@@ -139,61 +113,25 @@ export default function EnvelopeScene({
         {children}
       </div>
 
-      {!envelopeGone && (
+      {phase !== 'gone' && (
         <div
           className={styles.scene}
           data-phase={phase}
-          data-mode={mode}
-          style={timelineCssVariables()}
+          style={{ ...timelineCssVariables(), '--cover': cover } as CSSProperties}
         >
-          <div aria-hidden="true" className={styles.backdrop} />
-
-          <div className={styles.stage} data-phase={phase} data-testid="envelope-stage" onClick={handleOpen}>
-            {!isOpen && <div aria-hidden="true" className={styles.pocket} />}
-
-            <div className={styles.card}>
-              {mode === 'card' ? (
-                <div
-                  ref={scrollerRef}
-                  className={styles.scroller}
-                  tabIndex={-1}
-                  inert={!isOpen}
-                  aria-hidden={isOpen ? undefined : true}
-                  data-testid="invitation-card"
-                >
-                  <div className={styles.cardContent}>
-                    <div className="w-full max-w-[360px] md:max-w-[380px]">
-                      <InvitationCard
-                        isVisible={phase !== 'sealed'}
-                        revealDelayMs={contentRevealDelayMs(reducedMotion)}
-                        guestName={guestName}
-                        onEnterWebsite={handleEnterWebsite}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                // A picture of the page for the card, never the page itself: the real one waits underneath.
-                <div className={styles.cardPage} inert aria-hidden="true" data-testid="invitation-card">
-                  {phase !== 'sealed' && (
-                    <>
-                      <Navbar hiddenPages={hiddenPages} />
-                      {children}
-                    </>
-                  )}
-                </div>
-              )}
-              <div aria-hidden="true" className={styles.bloom} />
-              <div aria-hidden="true" className={styles.sheen} />
-            </div>
-
-            {!isOpen && <EnvelopeFlaps guestName={guestName} wordsReady={wordsReady} onOpen={handleOpen} />}
-            {petalsFalling && mode === 'card' && <Petals />}
+          <div ref={stageRef} className={styles.stage} data-phase={phase} data-testid="envelope-stage" onClick={handleTap}>
+            <OpeningCard guestName={guestName} isTelling={phase !== 'sealed' && !reducedMotion} />
+            {isFlapped && <EnvelopeFlaps wordsReady={wordsReady} onTap={handleTap} />}
+            {phase === 'telling' && (
+              <button ref={skipRef} type="button" className={`${styles.skipButton} font-cormorant`} onClick={handleSkip}>
+                {t('invitation.tapToSkip')}
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      {petalsFalling && mode === 'page' && <PetalShower startAtMs={OPENING_TIMELINE.petalsAt} />}
+      {petalsFall && <PetalShower startAtMs={PETALS_AFTER_OPEN_MS} />}
     </>
   )
 }

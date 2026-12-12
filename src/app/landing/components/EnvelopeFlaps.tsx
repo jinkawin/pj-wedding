@@ -1,52 +1,22 @@
-'use client'
-
 import Image from 'next/image'
-import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import type { MouseEvent } from 'react'
+import { preload } from 'react-dom'
 import { useTranslation } from '@/locale/I18nContext'
-import { flapPath, type FlapSide, type StageSize } from '@/app/landing/flapGeometry'
 import styles from './envelope.module.css'
 
 type EnvelopeFlapsProps = {
-  guestName: string | null
   /** Whether the guest's language is settled, so the translated words and the seal button can show. */
   wordsReady: boolean
-  onOpen: () => void
+  onTap: () => void
 }
 
-/**
- * The textured paper of a flap, cut to its scalloped outline once the stage is measured. Until then, as on the
- * server, the stylesheet cuts it straight.
- */
-function FlapPaper({ side, stageSize }: { side: FlapSide; stageSize: StageSize | null }) {
-  const cut: CSSProperties | undefined = stageSize ? { clipPath: `path('${flapPath(side, stageSize)}')` } : undefined
-
-  // The shadow sits on a wrapper: a clip path would cut away a shadow drawn on the paper itself.
-  return (
-    <div className={styles.flapShadow}>
-      <div className={styles.flapPaper} style={cut} />
-    </div>
-  )
-}
-
-/** The stage's size in pixels, kept current as the window turns or resizes. */
-function useStageSize() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState<StageSize | null>(null)
-
-  useLayoutEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const measure = () => setSize({ width: element.clientWidth, height: element.clientHeight })
-    measure()
-    if (typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(measure)
-    observer.observe(element)
-
-    return () => observer.disconnect()
-  }, [])
-
-  return [ref, size] as const
-}
+/** In drawing order: the side flaps close over the ends. */
+const FLAPS = [
+  { side: 'bottom', flap: styles.flapBottom, shadow: styles.shadowBottom },
+  { side: 'top', flap: styles.flapTop, shadow: styles.shadowTop },
+  { side: 'right', flap: styles.flapRight, shadow: styles.shadowRight },
+  { side: 'left', flap: styles.flapLeft, shadow: styles.shadowLeft },
+] as const
 
 /** One half of the wax seal; the two halves meet along a jagged crack and part as the side flaps swing open. */
 function WaxSealHalf({ side }: { side: 'left' | 'right' }) {
@@ -58,59 +28,37 @@ function WaxSealHalf({ side }: { side: 'left' | 'right' }) {
   )
 }
 
-/** The back of the envelope: four scalloped flaps meeting under a wax seal, addressed to the guest. */
-export default function EnvelopeFlaps({ guestName, wordsReady, onOpen }: EnvelopeFlapsProps) {
+/** The back of the envelope: four embossed flaps, drawn by scripts/envelope-art.mjs, meeting under a wax seal. */
+export default function EnvelopeFlaps({ wordsReady, onTap }: EnvelopeFlapsProps) {
   const { t } = useTranslation()
-  const [stageRef, stageSize] = useStageSize()
+
+  // The stylesheet asks for these only once it has loaded, and they are the first thing the guest sees.
+  for (const { side } of FLAPS) preload(`/envelope/${side}.webp`, { as: 'image', fetchPriority: 'high' })
 
   const handleSealClick = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation()
-    onOpen()
+    onTap()
   }
 
   return (
     <>
-      <div ref={stageRef} className={`${styles.flap} ${styles.flapBottom}`} data-testid="envelope-flap">
-        <FlapPaper side="bottom" stageSize={stageSize} />
-        {wordsReady && guestName && (
-          <p className={`${styles.print} ${styles.printBottom} ${styles.guestLine} ${styles.words} font-cormorant italic`}>
-            {t('invitation.dear', { name: guestName })}
-          </p>
-        )}
-        {wordsReady && (
-          <p aria-hidden="true" className={`${styles.print} ${styles.printHint} font-cormorant`}>
-            {t('invitation.tapToOpen')}
-          </p>
-        )}
-      </div>
+      {FLAPS.map(({ side, shadow }) => (
+        <div key={side} aria-hidden="true" className={`${styles.shadow} ${shadow}`} />
+      ))}
 
-      <div className={`${styles.flap} ${styles.flapTop}`} data-testid="envelope-flap">
-        <FlapPaper side="top" stageSize={stageSize} />
-        <div className={`${styles.print} ${styles.printTop}`}>
-          <p key={String(wordsReady)} className={`${styles.fromLabel} ${styles.words} font-cormorant italic`}>
-            {wordsReady ? t('invitation.loveLetterFrom') : '\u00a0'}
-          </p>
-          <p className={`${styles.coupleNames} font-vibes`}>
-            Parima
-            <br />
-            &amp; Jinkawin
-          </p>
+      {FLAPS.map(({ side, flap }) => (
+        <div key={side} aria-hidden="true" className={`${styles.flap} ${flap}`} data-testid="envelope-flap">
+          <div className={styles.flapEdge}>
+            <div className={styles.flapPaper} />
+          </div>
+          <div className={styles.flapLight} />
         </div>
-      </div>
+      ))}
 
-      <div aria-hidden="true" className={`${styles.flap} ${styles.flapLeft}`} data-testid="envelope-flap">
-        <FlapPaper side="left" stageSize={stageSize} />
-      </div>
-
-      <div aria-hidden="true" className={`${styles.flap} ${styles.flapRight}`} data-testid="envelope-flap">
-        <FlapPaper side="right" stageSize={stageSize} />
-      </div>
-
-      {/* Each seal half swings with its flap but lies above both, since the scalloped flap tips cross the middle. */}
+      {/* Each seal half swings with its flap but lies above both, since the flap tips cross the middle. */}
       <div aria-hidden="true" className={`${styles.flap} ${styles.flapLeft} ${styles.sealCarrier}`}>
         <WaxSealHalf side="left" />
       </div>
-
       <div aria-hidden="true" className={`${styles.flap} ${styles.flapRight} ${styles.sealCarrier}`}>
         <WaxSealHalf side="right" />
       </div>
@@ -118,7 +66,12 @@ export default function EnvelopeFlaps({ guestName, wordsReady, onOpen }: Envelop
       <div aria-hidden="true" className={styles.glint} />
 
       {wordsReady && (
-        <button type="button" className={styles.sealButton} aria-label={t('invitation.openAria')} onClick={handleSealClick} />
+        <>
+          <p aria-hidden="true" className={`${styles.tapHint} font-cormorant`}>
+            {t('invitation.tapToOpen')}
+          </p>
+          <button type="button" className={styles.sealButton} aria-label={t('invitation.openAria')} onClick={handleSealClick} />
+        </>
       )}
     </>
   )

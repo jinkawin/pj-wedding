@@ -1,56 +1,78 @@
 import type { CSSProperties } from 'react'
 
 /**
- * sealed: waiting for a tap. opening: the seal breaks, the flaps fold back and the card rises out.
- * open: the card is out. On a phone or tablet the card is the overview page, and the envelope fades away over the real
- * one; on a desktop it is the invitation card, which the guest leaves with Enter website.
+ * sealed: waiting for a tap. opening: the seal breaks and the flaps fold back off the card. telling: the card invites
+ * the guest and shows the couple's names; from here a tap skips ahead. open: the card's paper grows to fill the screen
+ * and fades into the overview page, which is live from this moment. gone: only the page is left.
  */
-export type EnvelopePhase = 'sealed' | 'opening' | 'open'
+export type EnvelopePhase = 'sealed' | 'opening' | 'telling' | 'open' | 'gone'
 
-/** page: the overview rises out and takes over (phones and tablets). card: the invitation card rises out (desktops). */
-export type EnvelopeMode = 'page' | 'card'
-
-/** Desktops, where the menu sits in the top bar (Tailwind's lg), keep the invitation card and its Enter website. */
-export const DESKTOP_QUERY = '(min-width: 1024px)'
+/** Desktops, where the menu sits in the top bar (Tailwind's lg). */
+const DESKTOP_QUERY = '(min-width: 1024px)'
 
 /** When each beat starts after the tap, and how long it runs, in milliseconds. */
 export const OPENING_TIMELINE = {
-  sealCrackMs: 480,
+  sealCrackMs: 520,
   sideFlapsAt: 380,
-  sideFlapsMs: 1150,
-  endFlapsAt: 950,
-  endFlapsMs: 1050,
-  cardEmergeAt: 1500,
-  cardEmergeMs: 1100,
-  petalsAt: 2000,
-  /** The flaps are gone and the card takes taps and scrolls. */
-  openAt: 2700,
+  sideFlapsMs: 1700,
+  endFlapsAt: 1000,
+  endFlapsMs: 1600,
+  welcomeAt: 1900,
+  /** The flaps have folded out of sight, so the card tells the rest and a tap may skip it. */
+  tellingAt: 2750,
+  welcomeLeavesAt: 4100,
+  wreathAt: 4500,
+  wreathMs: 2300,
+  namesAt: 4800,
+  dateAt: 6000,
+  openAt: 7900,
 } as const
 
-/** With reduced motion the envelope just fades away, so the card is ready almost at once. */
+/** With reduced motion the envelope just fades away, so the page is ready almost at once. */
 export const REDUCED_MOTION_OPEN_AT = 450
 
-/** How long the emptied envelope takes to fade off the overview page once the card fills the screen. */
-export const REVEAL_FADE_MS = 600
-export const REDUCED_MOTION_REVEAL_FADE_MS = 200
+/** How long the paper takes to grow and fade into the overview page. */
+export const REVEAL_MS = 1200
+export const REDUCED_MOTION_REVEAL_MS = 200
+
+/** The petals start once the page shows through the paper. */
+export const PETALS_AFTER_OPEN_MS = 300
+
+type Step = { phase: EnvelopePhase; afterMs: number }
+
+const STEPS: Partial<Record<EnvelopePhase, Step>> = {
+  opening: { phase: 'telling', afterMs: OPENING_TIMELINE.tellingAt },
+  telling: { phase: 'open', afterMs: OPENING_TIMELINE.openAt - OPENING_TIMELINE.tellingAt },
+  open: { phase: 'gone', afterMs: REVEAL_MS },
+}
+
+const REDUCED_MOTION_STEPS: Partial<Record<EnvelopePhase, Step>> = {
+  opening: { phase: 'open', afterMs: REDUCED_MOTION_OPEN_AT },
+  open: { phase: 'gone', afterMs: REDUCED_MOTION_REVEAL_MS },
+}
+
+/** What follows a phase by itself, and when; nothing follows the sealed envelope or the page. */
+export const nextStep = (phase: EnvelopePhase, reducedMotion: boolean) =>
+  (reducedMotion ? REDUCED_MOTION_STEPS : STEPS)[phase]
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
 
-export const openDelayMs = (reducedMotion: boolean) => (reducedMotion ? REDUCED_MOTION_OPEN_AT : OPENING_TIMELINE.openAt)
+export const isDesktop = () =>
+  typeof window !== 'undefined' && window.matchMedia?.(DESKTOP_QUERY).matches === true
 
-/** Read at the tap, like reduced motion, so the server and the first client render agree. */
-export const envelopeModeNow = (): EnvelopeMode =>
-  typeof window !== 'undefined' && window.matchMedia?.(DESKTOP_QUERY).matches === true ? 'card' : 'page'
+type Size = { width: number; height: number }
 
-/** The invitation card's lines start fading in once it has begun to rise; with reduced motion they show at once. */
-export const contentRevealDelayMs = (reducedMotion: boolean) => (reducedMotion ? 0 : OPENING_TIMELINE.cardEmergeAt)
+/** A little past covering the screen, so the card's torn edges end up outside it. */
+const COVER_MARGIN = 1.12
 
-export const revealFadeMs = (reducedMotion: boolean) => (reducedMotion ? REDUCED_MOTION_REVEAL_FADE_MS : REVEAL_FADE_MS)
+/** How much the envelope has to grow for its card to cover the whole screen. */
+export const coverScale = (stage: Size, screen: Size) =>
+  Math.max(screen.width / stage.width, screen.height / stage.height) * COVER_MARGIN
 
 const ms = (value: number) => `${value}ms`
 
-/** Hands the timeline to the stylesheet, so the CSS and the timers read the same numbers. */
+/** Hands the timeline to the stylesheets, so the CSS and the timers read the same numbers. */
 export const timelineCssVariables = (): CSSProperties =>
   ({
     '--seal-crack-ms': ms(OPENING_TIMELINE.sealCrackMs),
@@ -58,8 +80,8 @@ export const timelineCssVariables = (): CSSProperties =>
     '--side-ms': ms(OPENING_TIMELINE.sideFlapsMs),
     '--ends-at': ms(OPENING_TIMELINE.endFlapsAt),
     '--ends-ms': ms(OPENING_TIMELINE.endFlapsMs),
-    '--card-at': ms(OPENING_TIMELINE.cardEmergeAt),
-    '--card-ms': ms(OPENING_TIMELINE.cardEmergeMs),
-    '--petals-at': ms(OPENING_TIMELINE.petalsAt),
-    '--reveal-ms': ms(REVEAL_FADE_MS),
+    '--welcome-leaves-at': ms(OPENING_TIMELINE.welcomeLeavesAt),
+    '--wreath-at': ms(OPENING_TIMELINE.wreathAt),
+    '--wreath-ms': ms(OPENING_TIMELINE.wreathMs),
+    '--reveal-ms': ms(REVEAL_MS),
   }) as CSSProperties
