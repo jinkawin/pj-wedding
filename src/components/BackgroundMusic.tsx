@@ -13,7 +13,7 @@ type BackgroundMusic = { muted: boolean; toggleMuted: () => void }
 
 const BackgroundMusicContext = createContext<BackgroundMusic | null>(null)
 
-/** Loops the opening song for as long as the tab is open, starting at the guest's first tap (the envelope's seal). */
+/** Loops the opening song while the tab is in view, starting at the guest's first tap (the envelope's seal). */
 export function BackgroundMusicProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [muted, setMuted] = useState(false)
@@ -38,11 +38,26 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
       if (audio?.paused) audio.play().then(stopListening, () => {})
     }
 
+    // Hidden tabs go quiet; coming back resumes only the song that hiding stopped.
+    let pausedByHiding = false
+    function onVisibilityChange() {
+      if (!audio) return
+      if (document.hidden) {
+        pausedByHiding = !audio.paused
+        audio.pause()
+      } else if (pausedByHiding) {
+        pausedByHiding = false
+        play()
+      }
+    }
+
     GESTURE_EVENTS.forEach((event) => document.addEventListener(event, play, true))
+    document.addEventListener('visibilitychange', onVisibilityChange)
     play()
 
     return () => {
       stopListening()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       audio.pause()
     }
   }, [isQuietPage])

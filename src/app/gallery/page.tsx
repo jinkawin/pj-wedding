@@ -3,9 +3,11 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import Image from 'next/image'
 import { GALLERY_ITEMS, GalleryItem, TIMELINE_YEARS } from '@/data/galleryData'
+import { GALLERY_DETAILS, GalleryDetails, localize } from '@/data/galleryDetails'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import { formatMonthYear, formatYear } from '@/libs/monthYearText'
 import { useTranslation } from '@/locale/I18nContext'
+import type { Locale } from '@/locale/locales'
 
 export default function GalleryPage() {
   const { t, locale } = useTranslation()
@@ -64,6 +66,7 @@ export default function GalleryPage() {
 
   const activePhoto = selectedPhotoIndex !== null ? filteredPhotos[selectedPhotoIndex] : null
   const activeDate = activePhoto ? formatMonthYear(activePhoto.year, activePhoto.month, locale) : ''
+  const activeDetails = activePhoto ? GALLERY_DETAILS[activePhoto.id] : undefined
 
   const openLightboxForItem = (id: string) => {
     const idx = filteredPhotos.findIndex((p) => p.id === id)
@@ -165,6 +168,8 @@ export default function GalleryPage() {
                           <TimelineCard
                             photo={photo}
                             dateText={formatMonthYear(photo.year, photo.month, locale)}
+                            details={GALLERY_DETAILS[photo.id]}
+                            locale={locale}
                             altText={t('gallery.photoAlt', { date: formatMonthYear(photo.year, photo.month, locale) })}
                             onSelect={() => openLightboxForItem(photo.id)}
                             align={isEven ? 'right' : 'left'}
@@ -247,11 +252,23 @@ export default function GalleryPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-t border-[#E0D8C8]">
-              <h2 className="font-cormorant font-bold text-xl sm:text-2xl text-[#3B2A22]">{activeDate}</h2>
-              <span className="text-sm font-cormorant text-[#A89070] shrink-0">
-                {t('gallery.photoCount', { current: selectedPhotoIndex + 1, total: filteredPhotos.length })}
-              </span>
+            <div className="px-5 py-4 border-t border-[#E0D8C8] space-y-1.5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="font-cormorant font-bold text-xl sm:text-2xl text-[#3B2A22]">
+                  {activeDetails ? localize(activeDetails.title, locale) : activeDate}
+                </h2>
+                <span className="text-sm font-cormorant text-[#A89070] shrink-0">
+                  {t('gallery.photoCount', { current: selectedPhotoIndex + 1, total: filteredPhotos.length })}
+                </span>
+              </div>
+              {activeDetails && (
+                <>
+                  <p className="font-cormorant text-xs uppercase tracking-[0.14em] text-[#C4714A]">
+                    {activeDate} · {localize(activeDetails.location, locale)}
+                  </p>
+                  <p className="font-cormorant text-base text-[#5C4033]">{localize(activeDetails.story, locale)}</p>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -263,12 +280,14 @@ export default function GalleryPage() {
 interface TimelineCardProps {
   photo: GalleryItem
   dateText: string
+  details?: GalleryDetails
+  locale: Locale
   altText: string
   onSelect: () => void
   align: 'left' | 'right'
 }
 
-function TimelineCard({ photo, dateText, altText, onSelect, align }: TimelineCardProps) {
+function TimelineCard({ photo, dateText, details, locale, altText, onSelect, align }: TimelineCardProps) {
   return (
     <div
       onClick={onSelect}
@@ -287,10 +306,16 @@ function TimelineCard({ photo, dateText, altText, onSelect, align }: TimelineCar
         />
       </div>
 
-      <div className="px-4 py-3 sm:px-5 text-left">
+      <div className="px-4 py-3 sm:px-5 text-left space-y-1">
+        {details && (
+          <p className="font-cormorant text-xs uppercase tracking-[0.14em] text-[#C4714A]">
+            {dateText} · {localize(details.location, locale)}
+          </p>
+        )}
         <h3 className="font-cormorant font-bold text-xl text-[#3B2A22] group-hover:text-[#C4714A] transition-colors">
-          {dateText}
+          {details ? localize(details.title, locale) : dateText}
         </h3>
+        {details && <p className="font-cormorant text-sm text-[#5C4033]">{localize(details.story, locale)}</p>}
       </div>
     </div>
   )
