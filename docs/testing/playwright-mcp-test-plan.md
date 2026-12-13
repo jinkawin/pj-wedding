@@ -39,7 +39,7 @@ Existing Vitest tests (`sunglassesStrategies.test.ts`) stay for pure logic. Play
 - Wedding date is `2027-02-27T10:00:00+07:00` (`src/configs/app.ts`). Freeze time with `page.clock.install({ time })` for the countdown. Cover: far future, 1 day before, wedding day, after the event.
 - Seating, agenda and gallery come from `src/data/*`. Import these in specs instead of hardcoding guest names.
 - Locale: set `localStorage.pj_wedding_locale` via `addInitScript` for per-language runs.
-- Animations: landing envelope and petals are CSS-driven. Use `reducedMotion: 'reduce'` in config for stable screenshots, and one dedicated spec without it for the envelope sequence.
+- Animations: landing envelope and confetti are CSS-driven. Use `reducedMotion: 'reduce'` in config for stable screenshots, and one dedicated spec without it for the envelope sequence.
 - Selectors: prefer role and label (`getByRole`, `getByLabel`). Existing aria-labels: "Open the wedding invitation", "Toggle Navigation Menu", "Search guest or table", gallery close, prev and next. Add `data-testid` only where role queries are ambiguous (seating tables, photo-booth shutter).
 
 ## 4. Test matrix
@@ -49,7 +49,7 @@ Priority: P0 blocks release, P1 should pass, P2 nice to have.
 ### 4.1 Landing and invitation (`/`) P0
 - Navbar is hidden at `/` and visible elsewhere.
 - Click "Open the wedding invitation" cracks the seal, folds the flaps away and tells the story on the card (welcome, then the couple and the date in a wreath).
-- After about 9 seconds, or at once from "Tap to skip", the card fades into the overview page and the address reads `/overview`. Phones and desktops do the same.
+- After about 13 seconds, or at once from "Tap to skip", the card fades into the overview page and the address reads `/overview`. Phones and desktops do the same.
 - Countdown values at frozen times (see section 3), no negative values after the date.
 
 ### 4.2 Navigation P0

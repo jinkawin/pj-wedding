@@ -7,13 +7,13 @@ import { formatWeddingDateText } from '@/libs/weddingDateText'
 import { flush, renderWithI18n, type Rendered } from '@/test/renderWithI18n'
 import {
   OPENING_TIMELINE,
-  PETALS_AFTER_OPEN_MS,
+  CONFETTI_AFTER_OPEN_MS,
   REDUCED_MOTION_OPEN_AT,
   REDUCED_MOTION_REVEAL_MS,
   REVEAL_MS,
 } from '@/app/landing/openingTimeline'
 import { releaseMenus, useMenusHeld } from '@/components/navigation/menuHold'
-import { PETALS_RUN_MS } from './Petals'
+import { CONFETTI_RUN_MS } from './Confetti'
 
 let pathname = '/'
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }))
@@ -38,7 +38,7 @@ describe('EnvelopeScene', () => {
   const flaps = () => rendered.container.querySelectorAll('[data-testid="envelope-flap"]')
   const skipButton = () =>
     Array.from(rendered.container.querySelectorAll('button')).find((button) => button.textContent === en.invitation.tapToSkip)
-  const petals = () => $('[data-testid="petals"]')
+  const confetti = () => $('[data-testid="confetti"]')
   const menuHeld = () => $('[data-testid="menu-held"]')?.textContent
 
   const render = async (ui: React.ReactElement) => {
@@ -150,19 +150,19 @@ describe('EnvelopeScene', () => {
     expect(rendered.container.textContent).toBe('Overview pagetrue')
   })
 
-  it('drops petals over the page as it shows, until the last one lands', async () => {
+  it('drops confetti over the page as it shows, until the last piece lands', async () => {
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
     tap(sealButton()!)
     await wait(OPENING_TIMELINE.tellingAt)
-    expect(petals()).toBeNull()
+    expect(confetti()).toBeNull()
 
     await wait(OPENING_TIMELINE.openAt - OPENING_TIMELINE.tellingAt)
-    expect(petals()).not.toBeNull()
+    expect(confetti()).not.toBeNull()
     await wait(REVEAL_MS)
-    expect(petals()).not.toBeNull()
+    expect(confetti()).not.toBeNull()
 
-    await wait(PETALS_AFTER_OPEN_MS + PETALS_RUN_MS - REVEAL_MS)
-    expect(petals()).toBeNull()
+    await wait(CONFETTI_AFTER_OPEN_MS + CONFETTI_RUN_MS - REVEAL_MS)
+    expect(confetti()).toBeNull()
   })
 
   it('opens from a tap anywhere on the envelope, and a double tap does not skip the story', async () => {
@@ -192,7 +192,7 @@ describe('EnvelopeScene', () => {
     expect(stage()).toBeNull()
   })
 
-  it('with reduced motion, skips the story and the petals and is ready almost at once', async () => {
+  it('with reduced motion, skips the story and the confetti and is ready almost at once', async () => {
     stubMedia({ reduce: true })
     await render(<EnvelopeScene>{OVERVIEW}</EnvelopeScene>)
 
@@ -203,7 +203,7 @@ describe('EnvelopeScene', () => {
     expect(stage()!.dataset.phase).toBe('open')
     await wait(REDUCED_MOTION_REVEAL_MS)
     expect(stage()).toBeNull()
-    expect(petals()).toBeNull()
+    expect(confetti()).toBeNull()
   })
 
   it('coming back to the page once it reads /overview shows the page without the envelope', async () => {

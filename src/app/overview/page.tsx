@@ -1,5 +1,5 @@
 import OverviewView from './components/OverviewView'
-import DirectEntryPetals from './components/DirectEntryPetals'
+import DirectEntryConfetti from './components/DirectEntryConfetti'
 import { readInviteCookie } from '@/libs/inviteCookie'
 
 export default async function OverviewPage() {
@@ -8,7 +8,7 @@ export default async function OverviewPage() {
   return (
     <>
       <OverviewView guestName={invite?.guestName ?? null} />
-      <DirectEntryPetals />
+      <DirectEntryConfetti />
     </>
   )
 }

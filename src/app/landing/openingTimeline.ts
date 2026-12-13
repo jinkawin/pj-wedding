@@ -20,12 +20,13 @@ export const OPENING_TIMELINE = {
   welcomeAt: 1900,
   /** The flaps have folded out of sight, so the card tells the rest and a tap may skip it. */
   tellingAt: 2750,
-  welcomeLeavesAt: 4100,
-  wreathAt: 4500,
-  wreathMs: 2300,
-  namesAt: 4800,
-  dateAt: 6000,
-  openAt: 7900,
+  /** A line takes about 1.6s to come into focus; the welcome and the date then each stay 2s or more to be read. */
+  welcomeLeavesAt: 5600,
+  wreathAt: 6000,
+  wreathMs: 2600,
+  namesAt: 6300,
+  dateAt: 7700,
+  openAt: 11500,
 } as const
 
 /** With reduced motion the envelope just fades away, so the page is ready almost at once. */
@@ -35,8 +36,8 @@ export const REDUCED_MOTION_OPEN_AT = 450
 export const REVEAL_MS = 1200
 export const REDUCED_MOTION_REVEAL_MS = 200
 
-/** The petals start once the page shows through the paper. */
-export const PETALS_AFTER_OPEN_MS = 300
+/** The confetti starts once the page shows through the paper. */
+export const CONFETTI_AFTER_OPEN_MS = 300
 
 type Step = { phase: EnvelopePhase; afterMs: number }
 

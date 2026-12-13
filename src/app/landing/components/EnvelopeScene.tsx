@@ -7,7 +7,7 @@ import { OVERVIEW_PATH } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 import type { Locale } from '@/locale/locales'
 import {
-  PETALS_AFTER_OPEN_MS,
+  CONFETTI_AFTER_OPEN_MS,
   coverScale,
   nextStep,
   prefersReducedMotion,
@@ -16,7 +16,7 @@ import {
 } from '@/app/landing/openingTimeline'
 import EnvelopeFlaps from './EnvelopeFlaps'
 import OpeningCard from './OpeningCard'
-import PetalShower from './PetalShower'
+import ConfettiShower from './ConfettiShower'
 import styles from './envelope.module.css'
 
 type EnvelopeSceneProps = {
@@ -37,7 +37,7 @@ export default function EnvelopeScene({ guestName = null, inviteLocale = null, c
   const pathname = usePathname()
   // Coming back to this history entry after the address became /overview: the guest has opened it already.
   const [phase, setPhase] = useState<EnvelopePhase>(() => (pathname === OVERVIEW_PATH ? 'gone' : 'sealed'))
-  const [petalsFall, setPetalsFall] = useState(false)
+  const [confettiFalls, setConfettiFalls] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [cover, setCover] = useState(1)
   const [wordsReady, setWordsReady] = useState(false)
@@ -89,7 +89,7 @@ export default function EnvelopeScene({ guestName = null, inviteLocale = null, c
     if (phase === 'telling') skipRef.current?.focus({ preventScroll: true })
     if (phase !== 'open') return
     pageRef.current?.focus({ preventScroll: true })
-    setPetalsFall(!reducedMotion)
+    setConfettiFalls(!reducedMotion)
   }, [phase, reducedMotion])
 
   const handleSkip = (event: MouseEvent<HTMLButtonElement>) => {
@@ -131,7 +131,7 @@ export default function EnvelopeScene({ guestName = null, inviteLocale = null, c
         </div>
       )}
 
-      {petalsFall && <PetalShower startAtMs={PETALS_AFTER_OPEN_MS} />}
+      {confettiFalls && <ConfettiShower startAtMs={CONFETTI_AFTER_OPEN_MS} />}
     </>
   )
 }

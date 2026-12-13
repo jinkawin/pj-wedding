@@ -57,7 +57,7 @@ test.describe('landing', () => {
     await page.goto('/')
     await seal(page).click()
     await expect(stage(page)).toHaveCount(0, { timeout: 1_000 })
-    await expect(page.getByTestId('petals')).toHaveCount(0)
+    await expect(page.getByTestId('confetti')).toHaveCount(0)
     await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
   })
 
@@ -119,19 +119,19 @@ test.describe('landing', () => {
       await expect(stage(page)).toHaveAttribute('data-phase', 'telling')
       await expect(page.getByTestId('envelope-flap')).toHaveCount(0)
       await expect(page.getByTestId('opening-card')).toContainText(en.invitation.groom)
-      await expect(stage(page)).toHaveCount(0, { timeout: 15_000 })
+      await expect(stage(page)).toHaveCount(0, { timeout: 20_000 })
       await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
       // The top bar is held out of the page, so the card starts at the very top.
       expect((await page.locator('main').first().boundingBox())!.y).toBe(0)
       expect(errors).toEqual([])
     })
 
-    test('the petals keep falling over the overview after the envelope has gone', async ({ page }) => {
+    test('the confetti keeps falling over the overview after the envelope has gone', async ({ page }) => {
       await page.goto('/')
       await seal(page).click()
       await skip(page).click()
       await expect(stage(page)).toHaveCount(0)
-      await expect(page.getByTestId('petals')).toHaveCount(1)
+      await expect(page.getByTestId('confetti')).toHaveCount(1)
     })
 
     test('the top bar and the bottom menu wait for the guest to scroll down, then stay', async ({ page }) => {
@@ -176,11 +176,11 @@ test.describe('landing', () => {
     test('the opening ends on the overview, with its top bar in place', async ({ page, errors }) => {
       await page.goto('/')
       await seal(page).click()
-      await expect(stage(page)).toHaveCount(0, { timeout: 15_000 })
+      await expect(stage(page)).toHaveCount(0, { timeout: 20_000 })
       await expect(page).toHaveURL(/\/overview$/)
       await expect(page.getByRole('heading', { level: 1, name: en.overview.title })).toBeVisible()
       await expect(page.getByRole('banner')).toBeInViewport()
-      await expect(page.getByTestId('petals')).toHaveCount(1)
+      await expect(page.getByTestId('confetti')).toHaveCount(1)
       expect(errors).toEqual([])
     })
   })

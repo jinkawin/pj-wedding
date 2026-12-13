@@ -102,7 +102,7 @@ test.describe('navigation', () => {
     await expect(sheet).toHaveCount(0)
   })
 
-  test('a phone that lands on the overview shows only the card, with petals, until the guest scrolls', async ({
+  test('a phone that lands on the overview shows only the card, with confetti, until the guest scrolls', async ({
     page,
     isMobile,
   }) => {
@@ -113,7 +113,7 @@ test.describe('navigation', () => {
     await expect(page.getByRole('banner')).toHaveAttribute('data-held', '')
     await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).not.toBeInViewport()
     await expect(bottomMenu).not.toBeInViewport()
-    await expect(page.getByTestId('petals')).toHaveCount(1)
+    await expect(page.getByTestId('confetti')).toHaveCount(1)
     // Nothing sits above the card: the page starts at the very top.
     expect((await page.locator('main').first().boundingBox())!.y).toBe(0)
 
@@ -129,14 +129,14 @@ test.describe('navigation', () => {
     await page.locator('nav[aria-label="Main"].fixed').getByRole('link', { name: en.nav.home }).press('Enter')
     await expect(page).toHaveURL(/\/overview$/)
     await expect(page.getByRole('banner')).not.toHaveAttribute('data-held')
-    await expect(page.getByTestId('petals')).toHaveCount(0)
+    await expect(page.getByTestId('confetti')).toHaveCount(0)
   })
 
   test('a desktop that lands on the overview keeps its top bar', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Phones and tablets hold their menus.')
     await page.goto('/overview')
     await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).toBeInViewport()
-    await expect(page.getByTestId('petals')).toHaveCount(0)
+    await expect(page.getByTestId('confetti')).toHaveCount(0)
   })
 
   for (const path of ['/overview', '/agenda', '/register'].filter((href) => !isHidden(href))) {
