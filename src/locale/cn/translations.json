@@ -8,6 +8,7 @@
         "story": "我们的故事",
         "photoBooth": "照相馆 / 拍照亭",
         "guestPhotos": "宾客照片",
+        "blessings": "祝福",
         "more": "更多",
         "close": "关闭"
     },
@@ -271,6 +272,27 @@
         "empty": "照片墙上还没有照片。快来拍第一张吧！",
         "fullscreen": "全屏",
         "photoAlt": "宾客分享的照片"
+    },
+    "blessings": {
+        "subtitle": "由您书写",
+        "title": "祝福与心愿",
+        "description": "亲手为我们写下祝福或心愿，并签上您的名字。它会显示在下方，与大家分享。",
+        "padLabel": "书写祝福的纸张",
+        "padHint": "用手指或鼠标在这里书写",
+        "pens": "笔的颜色",
+        "penBrown": "棕色笔",
+        "penRose": "玫瑰色笔",
+        "penGreen": "绿色笔",
+        "penBlue": "蓝色笔",
+        "undo": "撤销",
+        "clear": "清空",
+        "send": "送出祝福",
+        "sending": "正在发送…",
+        "sent": "谢谢！您的祝福已显示在下方。",
+        "failed": "发送失败。您写的内容还在，请再试一次。",
+        "wallTitle": "来自宾客的祝福",
+        "empty": "还没有祝福，来写下第一份吧！",
+        "imageAlt": "宾客手写的祝福"
     },
     "music": {
         "mute": "关闭音乐",

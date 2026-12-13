@@ -8,6 +8,7 @@
         "story": "Kisah Kami",
         "photoBooth": "Photo Booth",
         "guestPhotos": "Foto Tamu",
+        "blessings": "Ucapan",
         "more": "Lainnya",
         "close": "Tutup"
     },
@@ -271,6 +272,27 @@
         "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
         "fullscreen": "Layar penuh",
         "photoAlt": "Foto yang dibagikan oleh tamu"
+    },
+    "blessings": {
+        "subtitle": "Ditulis oleh Anda",
+        "title": "Doa & Ucapan",
+        "description": "Tulis doa atau ucapan untuk kami dengan tulisan tangan Anda, lalu bubuhkan nama Anda. Ucapan akan tampil di bawah untuk dibaca semua orang.",
+        "padLabel": "Kertas untuk menulis ucapan",
+        "padHint": "Tulis di sini dengan jari atau mouse",
+        "pens": "Warna pena",
+        "penBrown": "Pena cokelat",
+        "penRose": "Pena merah mawar",
+        "penGreen": "Pena hijau",
+        "penBlue": "Pena biru",
+        "undo": "Urungkan",
+        "clear": "Hapus semua",
+        "send": "Kirim ucapan",
+        "sending": "Mengirim…",
+        "sent": "Terima kasih! Ucapan Anda sudah tampil di bawah.",
+        "failed": "Gagal mengirim. Tulisan Anda masih ada, silakan coba lagi.",
+        "wallTitle": "Dari para tamu",
+        "empty": "Belum ada ucapan. Jadilah yang pertama menulis!",
+        "imageAlt": "Ucapan tulisan tangan dari tamu"
     },
     "music": {
         "mute": "Matikan musik",

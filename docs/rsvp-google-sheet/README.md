@@ -5,7 +5,8 @@ Google Sheet through a small Apps Script web app. The same script also fills in
 short invite links for the guest lists (see
 [Short invite links](#short-invite-links-bride-list-and-groom-list-tabs)).
 The script URL and the secret stay on the server; guests' browsers never see them.
-It also saves guest photos to Google Drive (see [Guest photos](#guest-photos-guest-photos)).
+It also saves guest photos and handwritten blessings to Google Drive (see
+[Guest photos](#guest-photos-guest-photos) and [Blessings](#blessings-blessings)).
 
 Each submission adds a new row, so if a guest edits their response, use their
 latest row.
@@ -97,7 +98,8 @@ at the reception (press **Full screen**).
 
 ### Turning it on
 
-The page is off until you set it up. Do these steps in order: a script deployed
+Until these steps are done, keep the page off with
+`DISABLE_PAGE_GUEST_PHOTOS` = `true`; without that setting it shows. Do them in order: a script deployed
 before the photo code takes a photo request for an RSVP and adds an empty row to
 the `RSVP` tab.
 
@@ -115,7 +117,7 @@ the `RSVP` tab.
    `Drive access works for both photo folders.`
 5. **Deploy a new version** (see [Changing the script later](#changing-the-script-later)),
    so the URL stays the same.
-6. **Turn the page on.** In Vercel add `ENABLE_PAGE_GUEST_PHOTOS` = `true`, then
+6. **Turn the page on.** In Vercel set `DISABLE_PAGE_GUEST_PHOTOS` = `false`, then
    redeploy. For local development put the same line in `.env.local`.
 
 Take a test photo on `/guest-photos`, check it appears in the inbox folder,
@@ -135,6 +137,39 @@ move it to the wall folder, and reload the page after a minute or two.
   account, so at a busy moment a guest may see "could not be sent" and need to
   try again. The wall list is cached for a minute, so walls left open on many
   phones do not add up.
+
+## Blessings (`/blessings`)
+
+Guests write a blessing by hand, with a finger or the mouse, on a square sheet.
+**Send blessing** saves it as a 1200×1200 JPEG, such as
+`Blessing_20261208-204150.jpg`, in one folder of your Google Drive.
+
+**Every blessing shows to all guests straight away**; there is no approval step
+as there is for guest photos. The guest who wrote it sees it at once, and others
+within about two minutes. To take one down, delete the file or move it out of
+the folder.
+
+### Turning it on
+
+Until these steps are done, keep the page off with
+`DISABLE_PAGE_BLESSINGS` = `true`; without that setting it shows. Do them in order: an older script
+takes a blessing for an RSVP and adds an empty row to the `RSVP` tab.
+
+1. **Copy the folder's ID**: open the folder; the ID is the last part of the
+   address, after `/folders/` and before any `?`. The Google account that runs
+   the script must be able to add files to it. If you share the folder by link,
+   share it as **Viewer**, so that strangers cannot add or delete files.
+2. **Update the script.** Paste the new [`Code.gs`](./Code.gs), put back your
+   `SECRET` and your two photo folder IDs, and set `BLESSING_FOLDER_ID`. Save.
+   Keep the ID out of the file in this repository, which is public.
+3. **Check Drive access.** In the Apps Script editor pick `authorizeBlessings`
+   in the function menu and press **Run**. The log should end with
+   `Drive access works for the blessings folder.`
+4. **Deploy a new version** (see [Changing the script later](#changing-the-script-later)).
+5. **Turn the page on.** In Vercel set `DISABLE_PAGE_BLESSINGS` = `false`, then
+   redeploy. For local development put the same line in `.env.local`.
+
+The page shows at most 500 blessings.
 
 ## Set up (about 5 minutes)
 

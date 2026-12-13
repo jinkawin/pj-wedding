@@ -8,6 +8,7 @@
     "story": "Our Story",
     "photoBooth": "Photo Booth",
     "guestPhotos": "Guest Photos",
+    "blessings": "Blessings",
     "more": "More",
     "close": "Close"
   },
@@ -271,6 +272,27 @@
     "empty": "No photos on the wall yet. Be the first to snap one!",
     "fullscreen": "Full screen",
     "photoAlt": "A photo shared by a guest"
+  },
+  "blessings": {
+    "subtitle": "Written by You",
+    "title": "Blessings & Wishes",
+    "description": "Write us a blessing or a wish by hand, and sign your name. It goes up below for everyone to read.",
+    "padLabel": "Paper to write your blessing on",
+    "padHint": "Write here with your finger or mouse",
+    "pens": "Pen color",
+    "penBrown": "Brown pen",
+    "penRose": "Rose pen",
+    "penGreen": "Green pen",
+    "penBlue": "Blue pen",
+    "undo": "Undo",
+    "clear": "Clear",
+    "send": "Send blessing",
+    "sending": "Sending…",
+    "sent": "Thank you! Your blessing is on the page below.",
+    "failed": "Could not send. Your writing is still here, so please try again.",
+    "wallTitle": "From our guests",
+    "empty": "No blessings yet. Be the first to write one!",
+    "imageAlt": "A handwritten blessing from a guest"
   },
   "music": {
     "mute": "Mute music",

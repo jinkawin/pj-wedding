@@ -9,6 +9,7 @@ export type IconName =
   | 'gallery'
   | 'story'
   | 'camera'
+  | 'pen'
   | 'more'
   | 'close'
   | 'calendar'
@@ -63,6 +64,7 @@ const GLYPHS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12.8" r="3.3" />
     </>
   ),
+  pen: <path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20ZM14.5 6l3.5 3.5" />,
   more: (
     <>
       <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />

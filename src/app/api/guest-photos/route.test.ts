@@ -18,7 +18,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   fetchWallPhotos.mockReset()
   readSheetConfig.mockReset().mockReturnValue(CONFIG)
-  vi.stubEnv('ENABLE_PAGE_GUEST_PHOTOS', 'true')
+  vi.stubEnv('DISABLE_PAGE_GUEST_PHOTOS', 'false')
 })
 
 afterEach(() => {
@@ -36,7 +36,7 @@ describe('GET /api/guest-photos', () => {
   })
 
   it('never asks the script while the page is turned off', async () => {
-    vi.stubEnv('ENABLE_PAGE_GUEST_PHOTOS', 'false')
+    vi.stubEnv('DISABLE_PAGE_GUEST_PHOTOS', 'true')
     const get = await loadGet()
 
     expect(await photosFrom(get)).toEqual([])
