@@ -34,7 +34,7 @@ describe('parseRsvp', () => {
     ['a missing name', { ...VALID, name: '' }],
     ['a blank nickname', { ...VALID, nickname: '   ' }],
     ['a name longer than 100 characters', { ...VALID, name: 'x'.repeat(101) }],
-    ['zero followers', { ...VALID, followersCount: 0 }],
+    ['a negative follower count', { ...VALID, followersCount: -1 }],
     ['too many followers', { ...VALID, followersCount: MAX_FOLLOWERS + 1 }],
     ['a fractional follower count', { ...VALID, followersCount: 1.5 }],
     ['a follower count sent as text', { ...VALID, followersCount: '2' }],
@@ -49,6 +49,10 @@ describe('parseRsvp', () => {
     ['an inherited property name as a choice', { ...VALID, party: 'toString' }],
   ])('rejects %s', (_, input) => {
     expect(parseRsvp(input)).toBeNull()
+  })
+
+  it('accepts a guest coming alone', () => {
+    expect(parseRsvp({ ...VALID, followersCount: 0 })).toEqual({ ...RSVP, followersCount: 0 })
   })
 
   it('accepts no children and the most children allowed', () => {

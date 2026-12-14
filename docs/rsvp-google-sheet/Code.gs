@@ -80,7 +80,7 @@ function saveRsvp(body) {
     text(body.name),
     text(body.nickname),
     text(body.party),
-    Number(body.followersCount) || 1,
+    Number(body.followersCount) || 0,
     text(body.attendance),
     text(body.language),
     Number(body.childrenCount) || 0,

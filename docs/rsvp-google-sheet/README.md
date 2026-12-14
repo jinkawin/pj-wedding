@@ -24,6 +24,10 @@ If the sheet was set up before the **Children** column existed, paste the new
 [`Code.gs`](./Code.gs) and deploy a new version (see below). Until then RSVPs
 still save, but without the number of children.
 
+**Followers** is `0` for a guest coming alone. Scripts from before this was
+allowed save `1` instead, so paste the new [`Code.gs`](./Code.gs) and deploy a
+new version.
+
 ## Short invite links (bride-list and groom-list tabs)
 
 Short links such as `https://pj-wedding-kappa.vercel.app/i/k7Qm2xPa` come from

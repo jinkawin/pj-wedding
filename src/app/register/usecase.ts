@@ -46,7 +46,7 @@ export function parseRsvp(raw: unknown): RsvpInput | null {
   const nickname = cleanName(input.nickname)
   const { followersCount, childrenCount, party, attendance, locale } = input
   if (!name || !nickname) return null
-  if (!isWholeNumberBetween(followersCount, 1, MAX_FOLLOWERS)) return null
+  if (!isWholeNumberBetween(followersCount, 0, MAX_FOLLOWERS)) return null
   if (!isWholeNumberBetween(childrenCount, 0, MAX_CHILDREN)) return null
   if (!isOneOf(party, PARTY_LABELS) || !isOneOf(attendance, ATTENDANCE_LABELS) || !isLocale(locale)) {
     return null
