@@ -199,7 +199,7 @@ export const GALLERY_DETAILS: Record<string, GalleryDetails> = {
   },
   '2024_12': {
     title: { en: 'Telling the Family', th: 'บอกข่าวดีกับครอบครัว' },
-    location: { en: 'Nonthaburi', th: 'นนทบุรี' },
+    location: { en: 'Langtang, Nepal', th: 'ลังตัง เนปาล' },
     story: {
       en: 'Happy tears, a long phone tree and the first wedding opinions.',
       th: 'น้ำตาแห่งความสุข โทรบอกกันต่อเป็นทอด ๆ และความเห็นเรื่องงานแต่งเรื่องแรก',
@@ -207,7 +207,7 @@ export const GALLERY_DETAILS: Record<string, GalleryDetails> = {
   },
   '2025_10': {
     title: { en: 'Finding the Venue', th: 'ตามหาสถานที่จัดงาน' },
-    location: { en: 'Shangri-La, China', th: 'แชงกรีล่า จีน' },
+    location: { en: 'Leh Ladakh, India', th: 'เลห์ ลาดัก อินเดีย' },
     story: {
       en: 'Seven venues in one weekend. We knew the moment we walked in.',
       th: 'ดูสถานที่เจ็ดแห่งในสุดสัปดาห์เดียว แต่รู้ทันทีตั้งแต่ก้าวเข้าไป',
@@ -223,7 +223,7 @@ export const GALLERY_DETAILS: Record<string, GalleryDetails> = {
   },
   '2026_05': {
     title: { en: 'Pre-Wedding Shoot', th: 'ถ่ายพรีเวดดิ้ง' },
-    location: { en: 'Old Town, Phuket', th: 'เมืองเก่าภูเก็ต' },
+    location: { en: 'Shangri-La, China', th: 'แชงกรีล่า จีน' },
     story: {
       en: 'Colourful shophouses, a patient photographer and many outfit changes.',
       th: 'ตึกแถวหลากสี ช่างภาพที่ใจเย็นมาก และการเปลี่ยนชุดอีกหลายรอบ',
@@ -231,7 +231,7 @@ export const GALLERY_DETAILS: Record<string, GalleryDetails> = {
   },
   '2026_10': {
     title: { en: 'Engagement Ceremony', th: 'พิธีหมั้น' },
-    location: { en: 'Family Home, Nonthaburi', th: 'บ้านครอบครัว นนทบุรี' },
+    location: { en: 'Pattana Sports Resort, Chon Buri', th: 'Pattana Sports Resort ชลบุรี' },
     story: {
       en: 'A morning of blessings, gold and both families under one roof.',
       th: 'เช้าแห่งพรมงคล ทองหมั้น และสองครอบครัวที่มาอยู่ใต้หลังคาเดียวกัน',
