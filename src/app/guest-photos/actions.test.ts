@@ -25,7 +25,7 @@ const formWith = (photo: Blob | string | null, nickname: string | null = 'Ploy')
 beforeEach(() => {
   readSheetConfig.mockReset().mockReturnValue(CONFIG)
   sendPhotoToDrive.mockReset().mockResolvedValue(true)
-  vi.stubEnv('ENABLE_PAGE_GUEST_PHOTOS', 'true')
+  vi.stubEnv('DISABLE_PAGE_GUEST_PHOTOS', 'false')
 })
 
 afterEach(() => {
@@ -64,7 +64,7 @@ describe('uploadGuestPhoto', () => {
   })
 
   it('never calls the script while the page is turned off', async () => {
-    vi.stubEnv('ENABLE_PAGE_GUEST_PHOTOS', '')
+    vi.stubEnv('DISABLE_PAGE_GUEST_PHOTOS', 'true')
 
     expect(await uploadGuestPhoto(formWith(new Blob([JPEG])))).toEqual({ ok: false, reason: 'unavailable' })
     expect(sendPhotoToDrive).not.toHaveBeenCalled()

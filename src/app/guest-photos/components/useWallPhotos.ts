@@ -13,6 +13,17 @@ const sameIds = (a: readonly GuestPhoto[], b: readonly GuestPhoto[]) => {
   return b.every((photo) => ids.has(photo.id))
 }
 
+/** The photos one of the list APIs gives, or null when it could not be asked. */
+export async function loadPhotoList(url: string): Promise<GuestPhoto[] | null> {
+  try {
+    const response = await fetch(url, { cache: 'no-store' })
+
+    return response.ok ? (((await response.json()) as { photos?: GuestPhoto[] }).photos ?? []) : null
+  } catch {
+    return null
+  }
+}
+
 /**
  * The approved photos in a random order, or null until the first answer. Checks every minute so new photos join a
  * wall left open on a TV; an unchanged list keeps its order, so the slideshow does not jump.
@@ -23,13 +34,7 @@ export function useWallPhotos(): GuestPhoto[] | null {
   useEffect(() => {
     let cancelled = false
     const load = async () => {
-      let latest: GuestPhoto[] | null = null
-      try {
-        const response = await fetch(LIST_URL, { cache: 'no-store' })
-        if (response.ok) latest = ((await response.json()) as { photos?: GuestPhoto[] }).photos ?? []
-      } catch {
-        latest = null
-      }
+      const latest = await loadPhotoList(LIST_URL)
       if (cancelled) return
       setPhotos((current) => {
         if (!latest) return current ?? []

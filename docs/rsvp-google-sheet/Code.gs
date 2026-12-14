@@ -39,6 +39,10 @@ const PHOTO_WALL_FOLDER_ID = 'PASTE_WALL_FOLDER_ID'
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024
 const MAX_WALL_PHOTOS = 500
 
+// Handwritten blessings (/blessings). Every one is shown to all guests as soon as it is sent; delete a file to take
+// it down. The ID is the last part of the folder's Drive URL.
+const BLESSING_FOLDER_ID = 'PASTE_BLESSING_FOLDER_ID'
+
 function doPost(e) {
   let body
   try {
@@ -56,6 +60,8 @@ function doPost(e) {
   // Photos never touch the sheet, so they skip the lock and many guests can upload at once.
   if (body.type === 'photo-upload') return reply(savePhoto(body))
   if (body.type === 'photo-list') return reply(listWallPhotos())
+  if (body.type === 'blessing-upload') return reply(saveBlessing(body))
+  if (body.type === 'blessing-list') return reply(listBlessings())
 
   const lock = LockService.getScriptLock()
   lock.waitLock(10000)
@@ -74,7 +80,7 @@ function saveRsvp(body) {
     text(body.name),
     text(body.nickname),
     text(body.party),
-    Number(body.followersCount) || 1,
+    Number(body.followersCount) || 0,
     text(body.attendance),
     text(body.language),
     Number(body.childrenCount) || 0,
@@ -224,37 +230,69 @@ function newInviteId() {
 
 // Saves one guest photo, already shrunk to a JPEG by the website, in the inbox folder.
 function savePhoto(body) {
-  if (PHOTO_INBOX_FOLDER_ID.indexOf('PASTE_') === 0) return { ok: false, error: 'photos-not-set-up' }
+  // Saved as [nickname]_[timestamp].jpg, such as Ploy_20261208-204150.jpg, so a folder sorted by name groups each guest.
+  const uploader = text(body.uploader, 30).replace(/[\\/:*?"<>|]/g, '').trim() || 'Guest'
+
+  return saveJpeg(PHOTO_INBOX_FOLDER_ID, body.image, uploader)
+}
+
+// Saves one handwritten blessing, such as Blessing_20261208-204150.jpg.
+function saveBlessing(body) {
+  return saveJpeg(BLESSING_FOLDER_ID, body.image, 'Blessing')
+}
+
+// Saves a JPEG sent as base64 in a folder, named [label]_[timestamp].jpg in Bangkok time.
+function saveJpeg(folderId, image, label) {
+  if (folderId.indexOf('PASTE_') === 0) return { ok: false, error: 'photos-not-set-up' }
   let bytes
   try {
-    bytes = Utilities.base64Decode(String(body.image || ''))
+    bytes = Utilities.base64Decode(String(image || ''))
   } catch (error) {
     return { ok: false, error: 'bad-request' }
   }
   const isJpeg = bytes.length > 3 && bytes[0] === -1 && bytes[1] === -40 && bytes[2] === -1
   if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'bad-request' }
 
-  // Saved as [nickname]_[timestamp].jpg, such as Ploy_20261208-204150.jpg, so a folder sorted by name groups each guest.
-  const uploader = text(body.uploader, 30).replace(/[\\/:*?"<>|]/g, '').trim() || 'Guest'
-  const name = uploader + '_' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd-HHmmss') + '.jpg'
-  const file = DriveApp.getFolderById(PHOTO_INBOX_FOLDER_ID).createFile(Utilities.newBlob(bytes, 'image/jpeg', name))
-  file.setDescription('Uploaded by ' + uploader)
+  const name = label + '_' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd-HHmmss') + '.jpg'
+  const file = DriveApp.getFolderById(folderId).createFile(Utilities.newBlob(bytes, 'image/jpeg', name))
+  file.setDescription('Uploaded by ' + label)
 
-  return { ok: true }
+  return { ok: true, id: file.getId() }
 }
 
 // Run once from the editor: asks Google for full Drive access, then proves it by saving and binning a test file.
 function authorizePhotos() {
-  const test = DriveApp.getFolderById(PHOTO_INBOX_FOLDER_ID).createFile('permission test.txt', 'safe to delete')
-  test.setTrashed(true)
+  checkCanSaveIn(PHOTO_INBOX_FOLDER_ID)
   DriveApp.getFolderById(PHOTO_WALL_FOLDER_ID).getName()
   Logger.log('Drive access works for both photo folders.')
 }
 
-// The IDs of the photos in the wall folder. Each is made viewable by link, so moving a photo in is all approval takes.
+// The same check for the blessings folder.
+function authorizeBlessings() {
+  checkCanSaveIn(BLESSING_FOLDER_ID)
+  Logger.log('Drive access works for the blessings folder.')
+}
+
+function checkCanSaveIn(folderId) {
+  DriveApp.getFolderById(folderId).createFile('permission test.txt', 'safe to delete').setTrashed(true)
+}
+
+// The IDs of the photos in the wall folder.
 function listWallPhotos() {
-  if (PHOTO_WALL_FOLDER_ID.indexOf('PASTE_') === 0) return { ok: true, photos: [] }
-  const files = DriveApp.getFolderById(PHOTO_WALL_FOLDER_ID).getFiles()
+  return { ok: true, photos: viewableImages(PHOTO_WALL_FOLDER_ID).map((file) => file.getId()) }
+}
+
+// The IDs of the blessings, newest first.
+function listBlessings() {
+  const files = viewableImages(BLESSING_FOLDER_ID).map((file) => ({ id: file.getId(), savedAt: file.getDateCreated() }))
+
+  return { ok: true, photos: files.sort((a, b) => b.savedAt - a.savedAt).map((file) => file.id) }
+}
+
+// The images in a folder. Each is made viewable by link, so being in the folder is all it takes to show on the site.
+function viewableImages(folderId) {
+  if (folderId.indexOf('PASTE_') === 0) return []
+  const files = DriveApp.getFolderById(folderId).getFiles()
   const photos = []
   while (files.hasNext() && photos.length < MAX_WALL_PHOTOS) {
     const file = files.next()
@@ -262,10 +300,10 @@ function listWallPhotos() {
     if (file.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW)
     }
-    photos.push(file.getId())
+    photos.push(file)
   }
 
-  return { ok: true, photos: photos }
+  return photos
 }
 
 function getSheet(name, headerNames) {

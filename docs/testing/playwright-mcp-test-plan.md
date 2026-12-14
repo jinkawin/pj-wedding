@@ -89,7 +89,7 @@ Priority: P0 blocks release, P1 should pass, P2 nice to have.
 ### 4.8 Register (RSVP) P0
 - Required name validation blocks submit.
 - Submit with attending and with declined shows the thank-you state using nickname, then name, then "Guest" as fallback.
-- Followers count bounds (min 1, non-numeric, large value).
+- Followers count bounds (min 0, non-numeric, large value).
 - Party groom or bride selection retained.
 - "Edit response" returns to the form. Check whether the form keeps its values.
 - Assert no network request is made on submit (current spec: client-only).

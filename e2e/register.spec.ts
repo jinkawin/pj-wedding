@@ -54,7 +54,7 @@ test.describe('register', () => {
 
   test('shows the form with defaults', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
-    await expect(field(page, r.followersLabel)).toHaveValue('1')
+    await expect(field(page, r.followersLabel)).toHaveValue('0')
     await expect(field(page, r.childrenLabel)).toHaveValue('0')
     await expect(page.getByRole('button', { name: r.submitButton })).toBeVisible()
   })
@@ -89,7 +89,7 @@ test.describe('register', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
     await expect(page.getByText(r.submittedMessage)).toBeVisible()
     expect(sent).toEqual([
-      [{ name: 'John Doe', nickname: 'Johnny', followersCount: 1, childrenCount: 0, party: 'groom', attendance: 'attending', locale: 'en' }],
+      [{ name: 'John Doe', nickname: 'Johnny', followersCount: 0, childrenCount: 0, party: 'groom', attendance: 'attending', locale: 'en' }],
     ])
   })
 
@@ -153,10 +153,10 @@ test.describe('register', () => {
     await expect(page.getByRole('button', { name: r.submitButton })).toBeEnabled()
   })
 
-  test(`followers count stays between 1 and ${MAX_FOLLOWERS}`, async ({ page }) => {
+  test(`followers count stays between 0 and ${MAX_FOLLOWERS}`, async ({ page }) => {
     const followers = field(page, r.followersLabel)
-    await followers.fill('0')
-    await expect(followers).toHaveValue('1')
+    await followers.fill('-3')
+    await expect(followers).toHaveValue('0')
     await followers.fill('5')
     await expect(followers).toHaveValue('5')
     await followers.fill(String(MAX_FOLLOWERS + 5))
@@ -172,6 +172,26 @@ test.describe('register', () => {
     await children.fill(String(MAX_CHILDREN + 5))
     await expect(children).toHaveValue(String(MAX_CHILDREN))
   })
+
+  for (const label of [r.followersLabel, r.childrenLabel]) {
+    test(`typing after the 0 in "${label}" shows no leading zero`, async ({ page }) => {
+      const count = field(page, label)
+      await count.click()
+      await count.pressSequentially('5')
+      await expect(count).toHaveValue('5')
+      await count.press('Backspace')
+      await expect(count).toHaveValue('0')
+      await count.pressSequentially('10')
+      await expect(count).toHaveValue('10')
+    })
+
+    test(`tapping before the number in "${label}" and typing replaces it`, async ({ page }) => {
+      const count = field(page, label)
+      await count.click({ position: { x: 5, y: 25 } })
+      await page.keyboard.type('5')
+      await expect(count).toHaveValue('5')
+    })
+  }
 
   test('the number of children is sent along', async ({ page }) => {
     const { sent } = await answerRsvp(page, ['saved'])

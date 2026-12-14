@@ -7,6 +7,12 @@ import { useTranslation } from '@/locale/I18nContext'
 
 type SubmitStatus = 'editing' | 'sending' | 'failed' | 'submitted'
 
+// React leaves a number input alone while its text equals the value as a number, so "05" would stay for 5. Text is compared exactly.
+const toFieldText = (count: number) => String(count)
+
+// Typing then replaces the number. Without this, a tap before the 0 turns a typed 5 into 50.
+const selectNumber = (e: React.MouseEvent<HTMLInputElement>) => e.currentTarget.select()
+
 const toCount = (typed: string, min: number, max: number) => Math.min(max, Math.max(min, parseInt(typed, 10) || min))
 
 export default function RegisterPage() {
@@ -14,7 +20,7 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({
     name: '',
     nickname: '',
-    followersCount: 1,
+    followersCount: 0,
     childrenCount: 0,
     party: 'groom' as Party,
     attendance: 'attending' as Attendance,
@@ -155,12 +161,13 @@ export default function RegisterPage() {
               <input
                 id="followersCount"
                 type="number"
-                min={1}
+                min={0}
                 max={MAX_FOLLOWERS}
                 required
-                placeholder="1"
-                value={formData.followersCount}
-                onChange={(e) => setFormData({ ...formData, followersCount: toCount(e.target.value, 1, MAX_FOLLOWERS) })}
+                placeholder="0"
+                value={toFieldText(formData.followersCount)}
+                onClick={selectNumber}
+                onChange={(e) => setFormData({ ...formData, followersCount: toCount(e.target.value, 0, MAX_FOLLOWERS) })}
                 className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
               />
             </div>
@@ -180,7 +187,8 @@ export default function RegisterPage() {
                 min={0}
                 max={MAX_CHILDREN}
                 placeholder="0"
-                value={formData.childrenCount}
+                value={toFieldText(formData.childrenCount)}
+                onClick={selectNumber}
                 onChange={(e) => setFormData({ ...formData, childrenCount: toCount(e.target.value, 0, MAX_CHILDREN) })}
                 className="w-full px-4 py-3 rounded-xl bg-white/80 border border-[#E0D8C8] text-[#3B2A22] placeholder-[#5C4033]/40 font-cormorant text-lg lining-nums focus:outline-none focus:ring-2 focus:ring-[#C4714A]/40 focus:border-[#C4714A] transition-all"
               />
