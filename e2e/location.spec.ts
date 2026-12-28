@@ -38,6 +38,16 @@ test.describe('location', () => {
     }
   })
 
+  test('shows the tap-to-open map hint overlay, copies the address, and shows arrival details', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await expect(page.getByText(en.location.tapToOpenMap)).toBeVisible()
+    await expect(page.getByRole('heading', { name: en.location.parkingTitle })).toBeVisible()
+    await expect(page.getByRole('heading', { name: en.location.taxiTitle })).toBeVisible()
+
+    await page.getByRole('button', { name: en.location.copyAddress }).click()
+    await expect(page.getByRole('button', { name: en.location.copied })).toBeVisible()
+  })
+
   test('tapping the middle of the map opens Google Maps', async ({ page, context }) => {
     await context.route(
       (url) => url.href === directMapsUrl,

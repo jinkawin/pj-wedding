@@ -30,10 +30,10 @@ describe('readHiddenPages', () => {
     ).toEqual(['/agenda', '/seating', '/gallery', '/about', '/photo-booth', '/guest-photos', '/blessings'])
   })
 
-  it('never hides Home or RSVP', () => {
+  it('never hides Home, Map, or RSVP', () => {
     const everyFlagOn = Object.fromEntries(NAV_ITEMS.map((item) => [item.disableFlag ?? '', 'true']))
     const hidden = readHiddenPages(everyFlagOn)
-    for (const href of ['/overview', '/register']) expect(hidden).not.toContain(href)
+    for (const href of ['/overview', '/location', '/register']) expect(hidden).not.toContain(href)
   })
 })
 
@@ -41,14 +41,20 @@ describe('visibleNavItems', () => {
   it('shows every page when nothing is hidden', () => {
     const { all, primary, more } = visibleNavItems([])
     expect(all).toEqual(NAV_ITEMS)
-    expect(primary.map((item) => item.href)).toEqual(['/overview', '/agenda', '/register'])
+    expect(primary.map((item) => item.href)).toEqual(['/overview', '/agenda', '/location', '/register'])
     expect(more.map((item) => item.href)).toEqual(['/seating', '/gallery', '/about', '/photo-booth', '/guest-photos', '/blessings'])
+  })
+
+  it('assigns distinct icons to Gallery and Guest Photos', () => {
+    const gallery = NAV_ITEMS.find((item) => item.href === '/gallery')
+    const guestPhotos = NAV_ITEMS.find((item) => item.href === '/guest-photos')
+    expect(guestPhotos?.icon).not.toBe(gallery?.icon)
   })
 
   it('leaves hidden pages out of every menu', () => {
     const { all, primary, more } = visibleNavItems(['/agenda', '/seating', '/gallery', '/about', '/photo-booth', '/guest-photos', '/blessings'])
-    expect(all.map((item) => item.href)).toEqual(['/overview', '/register'])
-    expect(primary.map((item) => item.href)).toEqual(['/overview', '/register'])
+    expect(all.map((item) => item.href)).toEqual(['/overview', '/location', '/register'])
+    expect(primary.map((item) => item.href)).toEqual(['/overview', '/location', '/register'])
     expect(more).toEqual([])
   })
 })

@@ -24,12 +24,13 @@ export const OVERVIEW_PATH = '/overview'
 export const NAV_ITEMS: NavItem[] = [
   { key: 'nav.home', href: OVERVIEW_PATH, icon: 'home', tier: 'primary' },
   { key: 'nav.schedule', href: '/agenda', icon: 'schedule', tier: 'primary', disableFlag: 'DISABLE_PAGE_AGENDA' },
+  { key: 'nav.map', href: '/location', icon: 'map', tier: 'primary' },
   { key: 'nav.rsvp', href: '/register', icon: 'rsvp', tier: 'primary' },
   { key: 'nav.seating', href: '/seating', icon: 'seating', tier: 'more', disableFlag: 'DISABLE_PAGE_SEAT_MAP' },
   { key: 'nav.gallery', href: '/gallery', icon: 'gallery', tier: 'more', disableFlag: 'DISABLE_PAGE_GALLERY' },
   { key: 'nav.story', href: '/about', icon: 'story', tier: 'more', disableFlag: 'DISABLE_PAGE_OUR_STORY' },
   { key: 'nav.photoBooth', href: '/photo-booth', icon: 'camera', tier: 'more', disableFlag: 'DISABLE_PAGE_PHOTO_BOOTH' },
-  { key: 'nav.guestPhotos', href: '/guest-photos', icon: 'gallery', tier: 'more', disableFlag: 'DISABLE_PAGE_GUEST_PHOTOS' },
+  { key: 'nav.guestPhotos', href: '/guest-photos', icon: 'guestPhotos', tier: 'more', disableFlag: 'DISABLE_PAGE_GUEST_PHOTOS' },
   { key: 'nav.blessings', href: '/blessings', icon: 'pen', tier: 'more', disableFlag: 'DISABLE_PAGE_BLESSINGS' },
 ]
 

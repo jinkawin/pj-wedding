@@ -13,10 +13,10 @@ const PENS = [
   { color: '#2F5577', labelKey: 'blessings.penBlue' },
 ] as const
 
-type Status = 'writing' | 'sending' | 'sent' | 'failed'
+type Status = 'writing' | 'cleared' | 'sending' | 'sent' | 'failed'
 
 const toolButtonClassName =
-  'min-h-[44px] rounded-full border border-line bg-white px-5 font-cormorant text-body text-ink-soft transition-colors hover:bg-linen disabled:opacity-40'
+  'min-h-[44px] rounded-full border border-line bg-white px-5 font-cormorant text-body text-ink-soft transition-colors hover:bg-linen disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
 type Props = {
   /** Called with the saved blessing and a local copy of its picture, which shows before Google has made a thumbnail. */
@@ -30,10 +30,12 @@ export default function BlessingPad({ onSent }: Props) {
   // The line being written, and the pointer writing it, so a palm or a second finger cannot add to it.
   const currentRef = useRef<{ pointerId: number; stroke: Stroke } | null>(null)
   const [strokes, setStrokes] = useState<Stroke[]>([])
+  const [clearedStrokes, setClearedStrokes] = useState<Stroke[] | null>(null)
   const [penColor, setPenColor] = useState<string>(PENS[0].color)
   const [status, setStatus] = useState<Status>('writing')
   const isSending = status === 'sending'
   const isBlank = strokes.length === 0
+  const canUndo = (!isBlank || clearedStrokes !== null) && !isSending
 
   useEffect(() => {
     const context = canvasRef.current?.getContext('2d')
@@ -56,6 +58,7 @@ export default function BlessingPad({ onSent }: Props) {
     event.currentTarget.setPointerCapture(event.pointerId)
     const stroke: Stroke = { color: penColor, points: [] }
     currentRef.current = { pointerId: event.pointerId, stroke }
+    setClearedStrokes(null)
     addPoints(event, stroke)
     setStatus('writing')
   }
@@ -73,6 +76,23 @@ export default function BlessingPad({ onSent }: Props) {
     setStrokes((finished) => [...finished, { color, points: [...points, points[points.length - 1]] }])
   }
 
+  const handleUndo = () => {
+    if (strokes.length > 0) {
+      setStrokes((finished) => finished.slice(0, -1))
+    } else if (clearedStrokes !== null) {
+      setStrokes(clearedStrokes)
+      setClearedStrokes(null)
+      setStatus('writing')
+    }
+  }
+
+  const handleClear = () => {
+    if (strokes.length === 0) return
+    setClearedStrokes(strokes)
+    setStrokes([])
+    setStatus('cleared')
+  }
+
   const send = async () => {
     if (!canvasRef.current || isBlank || isSending || currentRef.current) return
     setStatus('sending')
@@ -83,6 +103,7 @@ export default function BlessingPad({ onSent }: Props) {
 
       return
     }
+    setClearedStrokes(null)
     setStrokes([])
     setStatus('sent')
     onSent(result.blessing, jpeg)
@@ -90,7 +111,7 @@ export default function BlessingPad({ onSent }: Props) {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-4">
-      <div className="relative w-full rounded-sm border border-line bg-white p-2 shadow-md">
+      <div className="relative w-full rounded-2xl border border-line bg-white p-2 shadow-md">
         <canvas
           ref={canvasRef}
           width={PAGE_SIZE}
@@ -101,12 +122,21 @@ export default function BlessingPad({ onSent }: Props) {
           onPointerMove={continueStroke}
           onPointerUp={endStroke}
           onPointerCancel={endStroke}
-          className="block aspect-square w-full cursor-crosshair touch-none select-none [-webkit-touch-callout:none]"
+          className="block aspect-square w-full cursor-crosshair touch-none select-none rounded-xl [-webkit-touch-callout:none]"
         />
-        {isBlank && status === 'writing' && (
+        {/* Faint stationery ruled guides — overlay only so saved JPEGs stay clean paper. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-4 rounded-lg"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(to bottom, transparent 0, transparent 47px, rgba(168, 144, 112, 0.16) 47px, rgba(168, 144, 112, 0.16) 48px)',
+          }}
+        />
+        {isBlank && (status === 'writing' || status === 'cleared') && (
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-6 text-center font-cormorant text-lead italic text-muted/70"
+            className="pointer-events-none absolute inset-x-6 top-6 text-center font-cormorant text-lead italic text-muted"
           >
             {t('blessings.padHint')}
           </p>
@@ -122,7 +152,7 @@ export default function BlessingPad({ onSent }: Props) {
               aria-label={t(labelKey)}
               aria-pressed={penColor === color}
               onClick={() => setPenColor(color)}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 penColor === color ? 'border-accent' : 'border-transparent'
               }`}
             >
@@ -131,15 +161,10 @@ export default function BlessingPad({ onSent }: Props) {
           ))}
         </div>
         <div className="flex gap-2">
-          <button
-            type="button"
-            disabled={isBlank || isSending}
-            onClick={() => setStrokes((finished) => finished.slice(0, -1))}
-            className={toolButtonClassName}
-          >
+          <button type="button" disabled={!canUndo} onClick={handleUndo} className={toolButtonClassName}>
             {t('blessings.undo')}
           </button>
-          <button type="button" disabled={isBlank || isSending} onClick={() => setStrokes([])} className={toolButtonClassName}>
+          <button type="button" disabled={isBlank || isSending} onClick={handleClear} className={toolButtonClassName}>
             {t('blessings.clear')}
           </button>
         </div>
@@ -149,11 +174,12 @@ export default function BlessingPad({ onSent }: Props) {
         type="button"
         disabled={isBlank || isSending}
         onClick={send}
-        className="min-h-[52px] rounded-full bg-accent px-8 font-cormorant text-body tracking-wide text-on-accent shadow-md transition-colors hover:bg-accent-hover disabled:opacity-50"
+        className="min-h-[52px] rounded-full bg-accent px-8 font-cormorant text-body tracking-wide text-on-accent shadow-md transition-colors hover:bg-accent-hover disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         {isSending ? t('blessings.sending') : t('blessings.send')}
       </button>
       <p role="status" className="min-h-[1.6em] text-center font-cormorant text-body text-ink-soft">
+        {status === 'cleared' && t('blessings.clearedNotice')}
         {status === 'sent' && t('blessings.sent')}
         {status === 'failed' && t('blessings.failed')}
       </p>

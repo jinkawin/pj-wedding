@@ -10,36 +10,43 @@ const PORTRAITS: Record<Person, { src: string; alt: string }> = {
 
 const FACTS = ['family', 'born', 'education', 'work', 'hobbies'] as const
 
-const headingClass = 'font-semibold text-[#C4714A] text-sm uppercase tracking-wider mb-1'
+const headingClass = 'mb-1 text-sm font-semibold uppercase tracking-wider text-accent'
 
 export default function ProfileCard({ person }: { person: Person }) {
   const { t } = useTranslation()
   const portrait = PORTRAITS[person]
 
   return (
-    <div className="bg-[#FAF4EB] border border-[#E8DFC8] rounded-md p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative">
+    <div className="relative flex flex-col justify-between rounded-2xl border border-line bg-[#FAF4EB] p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8">
       <div className="space-y-6">
-        <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden border-4 border-[#FAF7F1] shadow-md">
-          <Image src={portrait.src} alt={portrait.alt} fill className="object-cover" priority />
+        <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full border-4 border-paper shadow-md sm:h-44 sm:w-44">
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            fill
+            sizes="(max-width: 640px) 144px, 176px"
+            className="object-cover"
+            priority
+          />
         </div>
 
-        <div className="text-center space-y-1">
-          <span className="font-cormorant italic text-[#C4714A] text-sm uppercase tracking-widest">
+        <div className="space-y-1 text-center">
+          <span className="font-cormorant text-sm uppercase italic tracking-widest text-accent">
             {t(`about.${person}.role`)}
           </span>
-          <h2 className="font-vibes text-3xl sm:text-4xl text-[#3B2A22]">{t(`about.${person}.name`)}</h2>
-          <p className="font-cormorant text-xs text-[#A89070] uppercase tracking-wider">
+          <h2 className="font-vibes text-3xl text-ink sm:text-4xl">{t(`about.${person}.name`)}</h2>
+          <p className="font-cormorant text-xs uppercase tracking-wider text-muted">
             {t(`about.${person}.traits`)}
           </p>
         </div>
 
-        <div className="w-12 h-[1px] bg-[#E0D8C8] mx-auto" />
+        <div className="mx-auto h-[1px] w-12 bg-line" />
 
-        <div className="space-y-4 font-cormorant text-base text-[#5C4033] leading-relaxed">
+        <div className="space-y-4 font-cormorant text-base leading-relaxed text-ink-soft">
           {FACTS.map((fact) => (
             <div key={fact}>
               <h3 className={headingClass}>{t(`about.profile.${fact}Title`)}</h3>
-              <ul className="list-disc pl-5 space-y-1 marker:text-[#C4714A]">
+              <ul className="list-disc space-y-1 pl-5 marker:text-accent">
                 {t(`about.${person}.${fact}`)
                   .split('\n')
                   .map((line) => (
@@ -51,7 +58,7 @@ export default function ProfileCard({ person }: { person: Person }) {
 
           <div>
             <h3 className={headingClass}>{t('about.profile.mottoTitle')}</h3>
-            <p className="italic bg-[#F5EDD6]/60 p-3 rounded-sm border-l-2 border-[#C4714A]">
+            <p className="rounded-lg border-l-2 border-accent bg-[#F5EDD6]/60 p-3 italic">
               {t(`about.${person}.motto`)}
             </p>
           </div>

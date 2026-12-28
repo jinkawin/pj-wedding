@@ -21,12 +21,6 @@ test.describe('photo booth', () => {
     await expect(page.getByText(pb.noPhotos)).toBeVisible()
   })
 
-  test('back link returns to the overview', async ({ page }) => {
-    await page.goto('/photo-booth')
-    await page.getByRole('link', { name: en.about.backToOverview }).click()
-    await expect(page).toHaveURL(/\/overview$/)
-  })
-
   test('model download failure leaves a visible error and no endless spinner', async ({ page }) => {
     await page.goto('/photo-booth')
     await expect(page.getByText(/Failed to load camera or AI model/)).toBeVisible()

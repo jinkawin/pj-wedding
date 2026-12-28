@@ -49,6 +49,14 @@ describe.each(Object.entries({ en, ...others } as Record<string, Tree>))('%s ope
   it('marks the large words of the welcome with one pair of asterisks', () => {
     expect(flatten(dict)['invitation.welcome']).toMatch(/^[^*]*\*[^*]+\*[^*]*$/)
   })
+
+  it('has no placeholder "-" answers in our story Q&A', () => {
+    const flat = flatten(dict)
+    const placeholders = Object.entries(flat)
+      .filter(([key, value]) => key.startsWith('about.story.qa.') && value.trim() === '-')
+      .map(([key]) => key)
+    expect(placeholders).toEqual([])
+  })
 })
 
 describe('english translations', () => {

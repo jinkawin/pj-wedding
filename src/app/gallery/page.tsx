@@ -1,13 +1,16 @@
 'use client'
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import Image from 'next/image'
+import Icon from '@/components/Icon'
 import { GALLERY_ITEMS, GalleryItem, TIMELINE_YEARS } from '@/data/galleryData'
 import { GALLERY_DETAILS, GalleryDetails, localize } from '@/data/galleryDetails'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import { formatMonthYear, formatYear } from '@/libs/monthYearText'
 import { useTranslation } from '@/locale/I18nContext'
 import type { Locale } from '@/locale/locales'
+
+const SWIPE_THRESHOLD_PX = 50
 
 export default function GalleryPage() {
   const { t, locale } = useTranslation()
@@ -19,7 +22,6 @@ export default function GalleryPage() {
     [selectedYear],
   )
 
-  // Group photos by year for timeline presentation
   const groupedByYear = useMemo(() => {
     const map = new Map<number, GalleryItem[]>()
     filteredPhotos.forEach((item) => {
@@ -31,42 +33,19 @@ export default function GalleryPage() {
     return Array.from(map.entries()).sort(([yearA], [yearB]) => yearA - yearB)
   }, [filteredPhotos])
 
-  // Keyboard controls for Lightbox
   const handleNext = useCallback(() => {
-    if (selectedPhotoIndex === null) return
-    setSelectedPhotoIndex((prev) => ((prev ?? 0) + 1) % filteredPhotos.length)
-  }, [selectedPhotoIndex, filteredPhotos.length])
+    setSelectedPhotoIndex((prev) => (prev === null ? null : (prev + 1) % filteredPhotos.length))
+  }, [filteredPhotos.length])
 
   const handlePrev = useCallback(() => {
-    if (selectedPhotoIndex === null) return
-    setSelectedPhotoIndex((prev) => ((prev ?? 0) === 0 ? filteredPhotos.length - 1 : (prev ?? 0) - 1))
-  }, [selectedPhotoIndex, filteredPhotos.length])
+    setSelectedPhotoIndex((prev) => (prev === null ? null : prev === 0 ? filteredPhotos.length - 1 : prev - 1))
+  }, [filteredPhotos.length])
 
   const handleClose = useCallback(() => {
     setSelectedPhotoIndex(null)
   }, [])
 
-  useEffect(() => {
-    if (selectedPhotoIndex === null) return
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose()
-      if (e.key === 'ArrowRight') handleNext()
-      if (e.key === 'ArrowLeft') handlePrev()
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'unset'
-    }
-  }, [selectedPhotoIndex, handleClose, handleNext, handlePrev])
-
   const activePhoto = selectedPhotoIndex !== null ? filteredPhotos[selectedPhotoIndex] : null
-  const activeDate = activePhoto ? formatMonthYear(activePhoto.year, activePhoto.month, locale) : ''
-  const activeDetails = activePhoto ? GALLERY_DETAILS[activePhoto.id] : undefined
 
   const openLightboxForItem = (id: string) => {
     const idx = filteredPhotos.findIndex((p) => p.id === id)
@@ -79,36 +58,37 @@ export default function GalleryPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-8 sm:py-14 relative overflow-hidden">
-      {/* Decorative Corner Florals */}
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 sm:w-24 opacity-40" />
-      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 sm:w-24 opacity-40" />
+    <main className="relative min-h-screen overflow-hidden bg-paper px-4 py-8 text-ink sm:px-6 sm:py-14">
+      <CornerFloralDecoration position="top-left" className="absolute left-0 top-0 z-10 w-20 opacity-40 sm:w-24" />
+      <CornerFloralDecoration position="top-right" className="absolute right-0 top-0 z-10 w-20 opacity-40 sm:w-24" />
+      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 opacity-40 sm:w-24" />
+      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 opacity-40 sm:w-24" />
       <FloatingPetals count={4} />
 
-      <div className="max-w-5xl mx-auto z-20 relative space-y-8 sm:space-y-12">
+      <div className="relative z-20 mx-auto max-w-5xl space-y-8 sm:space-y-12">
         {/* Header Section */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C4714A]/10 text-[#C4714A] text-xs font-cormorant uppercase tracking-[0.2em]">
-            <span>✨</span>
+        <div className="space-y-3 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 font-cormorant text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <Icon name="sparkles" className="h-3.5 w-3.5" />
             <span>{t('gallery.subtitle')}</span>
           </div>
-          <h1 className="font-vibes text-5xl sm:text-6xl md:text-7xl text-[#3B2A22]">{t('gallery.title')}</h1>
-          <div className="w-16 h-[1px] bg-[#E0D8C8] mx-auto" />
-          <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-xl mx-auto">
+          <h1 className="font-vibes text-5xl text-ink sm:text-6xl md:text-7xl">{t('gallery.title')}</h1>
+          <div className="mx-auto h-[1px] w-16 bg-line" />
+          <p className="mx-auto max-w-xl font-cormorant text-base text-ink-soft sm:text-lg">
             {t('gallery.description')}
           </p>
         </div>
 
         {/* Year Filter Quick-Jump Bar */}
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap border-b border-[#E0D8C8] pb-4">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 border-b border-line pb-4 sm:gap-2">
           <button
+            type="button"
             onClick={() => selectYear('all')}
-            className={`font-cormorant uppercase text-xs tracking-[0.14em] px-3.5 py-1.5 rounded-full transition-all border ${
+            aria-pressed={selectedYear === 'all'}
+            className={`rounded-full border px-3.5 py-1.5 font-cormorant text-xs uppercase tracking-[0.14em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               selectedYear === 'all'
-                ? 'bg-[#3B2A22] text-[#FAF4EB] border-[#3B2A22] shadow-sm font-semibold'
-                : 'bg-white/80 text-[#8C7662] border-[#E0D8C8] hover:bg-white hover:text-[#3B2A22]'
+                ? 'border-ink bg-ink font-semibold text-on-accent shadow-sm'
+                : 'border-line bg-white/85 text-ink-soft hover:bg-white hover:text-ink'
             }`}
           >
             {t('gallery.allYears')}
@@ -116,11 +96,13 @@ export default function GalleryPage() {
           {TIMELINE_YEARS.map((yr) => (
             <button
               key={yr}
+              type="button"
               onClick={() => selectYear(yr)}
-              className={`font-cormorant text-xs tracking-wider px-3.5 py-1.5 rounded-full transition-all border ${
+              aria-pressed={selectedYear === yr}
+              className={`rounded-full border px-3.5 py-1.5 font-cormorant text-xs tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selectedYear === yr
-                  ? 'bg-[#C4714A] text-[#FAF4EB] border-[#C4714A] shadow-sm font-semibold scale-105'
-                  : 'bg-white/80 text-[#8C7662] border-[#E0D8C8] hover:bg-white hover:text-[#3B2A22]'
+                  ? 'scale-105 border-accent bg-accent font-semibold text-on-accent shadow-sm'
+                  : 'border-line bg-white/85 text-ink-soft hover:bg-white hover:text-ink'
               }`}
             >
               {formatYear(yr, locale)}
@@ -133,38 +115,37 @@ export default function GalleryPage() {
           {groupedByYear.map(([year, photos]) => (
             <section key={year} className="relative">
               {/* Year Milestone Header Pin */}
-              <div className="flex items-center justify-center mb-8">
-                <div className="flex items-center gap-4 w-full">
-                  <div className="h-[1px] bg-gradient-to-r from-transparent via-[#E0D8C8] to-[#C4714A]/40 flex-1" />
-                  <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-[#E0D8C8] shadow-sm text-[#3B2A22] z-10">
-                    <span className="w-2 h-2 rounded-full bg-[#C4714A] animate-pulse" />
-                    <span className="font-cormorant font-bold text-2xl text-[#3B2A22] tracking-wider">
+              <div className="mb-8 flex items-center justify-center">
+                <div className="flex w-full items-center gap-4">
+                  <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-line to-accent/40" />
+                  <div className="z-10 inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2 text-ink shadow-sm">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden="true" />
+                    <span className="font-cormorant text-2xl font-bold tracking-wider text-ink">
                       {formatYear(year, locale)}
                     </span>
                   </div>
-                  <div className="h-[1px] bg-gradient-to-r from-[#C4714A]/40 via-[#E0D8C8] to-transparent flex-1" />
+                  <div className="h-[1px] flex-1 bg-gradient-to-r from-accent/40 via-line to-transparent" />
                 </div>
               </div>
 
               {/* Vertical Timeline Track */}
               <div className="relative">
-                {/* Center line (Desktop) / Left line (Mobile) */}
-                <div className="absolute top-0 bottom-0 left-4 md:left-1/2 md:-ml-[1px] w-[2px] bg-[#E0D8C8]" />
+                <div className="absolute bottom-0 left-4 top-0 w-[2px] bg-line md:left-1/2 md:-ml-[1px]" />
 
-                {/* Timeline Photo Cards */}
                 <div className="space-y-8 md:space-y-12">
                   {photos.map((photo, pIdx) => {
                     const isEven = pIdx % 2 === 0
 
                     return (
-                      <div key={photo.id} className="relative flex flex-col md:flex-row items-center group">
-                        {/* Timeline Node Badge on Center Spine */}
-                        <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 z-20 w-8 h-8 rounded-full bg-white border-2 border-[#C4714A] flex items-center justify-center shadow-md group-hover:scale-110 group-hover:bg-[#C4714A] transition-all">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#C4714A] group-hover:bg-white transition-colors" />
+                      <div key={photo.id} className="group relative flex flex-col items-center md:flex-row">
+                        <div
+                          aria-hidden="true"
+                          className="absolute left-4 top-6 z-20 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-white shadow-md transition-all group-hover:scale-110 group-hover:bg-accent md:left-1/2"
+                        >
+                          <span className="h-2.5 w-2.5 rounded-full bg-accent transition-colors group-hover:bg-white" />
                         </div>
 
-                        {/* Desktop Alternating / Mobile Left-Aligned Card */}
-                        <div className={`w-full md:w-1/2 pl-12 ${isEven ? 'md:pl-0 md:pr-10 md:mr-auto' : 'md:pl-10 md:ml-auto'}`}>
+                        <div className={`w-full pl-12 md:w-1/2 ${isEven ? 'md:mr-auto md:pl-0 md:pr-10' : 'md:ml-auto md:pl-10'}`}>
                           <TimelineCard
                             photo={photo}
                             dateText={formatMonthYear(photo.year, photo.month, locale)}
@@ -185,95 +166,180 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
       {activePhoto && selectedPhotoIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeDate}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={handleClose}
-        >
-          {/* Modal Close Button */}
-          <button
-            onClick={handleClose}
-            className="absolute top-4 right-4 z-50 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors focus:outline-none"
-            aria-label={t('gallery.close')}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          {/* Photo Navigation: Previous */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              handlePrev()
-            }}
-            className="absolute left-3 sm:left-6 z-50 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors focus:outline-none"
-            aria-label={t('gallery.prev')}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          {/* Photo Navigation: Next */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              handleNext()
-            }}
-            className="absolute right-3 sm:right-6 z-50 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors focus:outline-none"
-            aria-label={t('gallery.next')}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          {/* Main Lightbox Card */}
-          <div
-            className="relative max-w-4xl w-full bg-[#FAF7F1] rounded-2xl overflow-hidden shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              className="relative w-full max-h-[75vh] bg-black"
-              style={{ aspectRatio: `${activePhoto.width} / ${activePhoto.height}` }}
-            >
-              <Image
-                src={activePhoto.src}
-                alt={t('gallery.photoAlt', { date: activeDate })}
-                fill
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            <div className="px-5 py-4 border-t border-[#E0D8C8] space-y-1.5">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-cormorant font-bold text-xl sm:text-2xl text-[#3B2A22]">
-                  {activeDetails ? localize(activeDetails.title, locale) : activeDate}
-                </h2>
-                <span className="text-sm font-cormorant text-[#A89070] shrink-0">
-                  {t('gallery.photoCount', { current: selectedPhotoIndex + 1, total: filteredPhotos.length })}
-                </span>
-              </div>
-              {activeDetails && (
-                <>
-                  <p className="font-cormorant text-xs uppercase tracking-[0.14em] text-[#C4714A]">
-                    {activeDate} · {localize(activeDetails.location, locale)}
-                  </p>
-                  <p className="font-cormorant text-base text-[#5C4033]">{localize(activeDetails.story, locale)}</p>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+        <GalleryLightbox
+          photo={activePhoto}
+          index={selectedPhotoIndex}
+          total={filteredPhotos.length}
+          locale={locale}
+          onClose={handleClose}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
       )}
     </main>
+  )
+}
+
+function keepFocusInside(event: KeyboardEvent, container: HTMLElement | null) {
+  const focusable = container?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+  if (!focusable || focusable.length === 0) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+type GalleryLightboxProps = {
+  photo: GalleryItem
+  index: number
+  total: number
+  locale: Locale
+  onClose: () => void
+  onPrev: () => void
+  onNext: () => void
+}
+
+function GalleryLightbox({ photo, index, total, locale, onClose, onPrev, onNext }: GalleryLightboxProps) {
+  const { t } = useTranslation()
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+
+  const dateText = formatMonthYear(photo.year, photo.month, locale)
+  const details = GALLERY_DETAILS[photo.id]
+
+  // Mount once per open: save/restore opener focus and lock background scroll.
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      opener?.focus()
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onNext()
+      if (e.key === 'ArrowLeft') onPrev()
+      if (e.key === 'Tab') keepFocusInside(e, dialogRef.current)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose, onNext, onPrev])
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0]
+    if (touch) touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current
+    const touch = e.changedTouches[0]
+    touchStartRef.current = null
+    if (!start || !touch) return
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) onNext()
+      else onPrev()
+    }
+  }
+
+  return (
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={dateText}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm animate-fadeIn"
+      onClick={onClose}
+    >
+      <button
+        ref={closeButtonRef}
+        type="button"
+        onClick={onClose}
+        className="absolute right-4 top-4 z-50 rounded-full bg-white/10 p-2.5 text-white/90 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        aria-label={t('gallery.close')}
+      >
+        <Icon name="close" className="h-6 w-6" />
+      </button>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation()
+          onPrev()
+        }}
+        className="absolute left-3 z-50 rounded-full bg-white/10 p-3 text-white/90 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-6"
+        aria-label={t('gallery.prev')}
+      >
+        <Icon name="chevron" className="h-6 w-6 rotate-180" />
+      </button>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation()
+          onNext()
+        }}
+        className="absolute right-3 z-50 rounded-full bg-white/10 p-3 text-white/90 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6"
+        aria-label={t('gallery.next')}
+      >
+        <Icon name="chevron" className="h-6 w-6" />
+      </button>
+
+      <div
+        className="relative flex w-full max-w-4xl touch-pan-y flex-col overflow-hidden rounded-2xl bg-paper shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          className="relative max-h-[75vh] w-full bg-black"
+          style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+        >
+          <Image
+            src={photo.src}
+            alt={t('gallery.photoAlt', { date: dateText })}
+            fill
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-contain"
+            priority
+          />
+        </div>
+
+        <div className="space-y-1.5 border-t border-line px-5 py-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-cormorant text-xl font-bold text-ink sm:text-2xl">
+              {details ? localize(details.title, locale) : dateText}
+            </h2>
+            <span className="shrink-0 font-cormorant text-sm text-muted">
+              {t('gallery.photoCount', { current: index + 1, total })}
+            </span>
+          </div>
+          {details && (
+            <>
+              <p className="font-cormorant text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                {dateText} · {localize(details.location, locale)}
+              </p>
+              <p className="font-cormorant text-base text-ink-soft">{localize(details.story, locale)}</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -289,13 +355,11 @@ interface TimelineCardProps {
 
 function TimelineCard({ photo, dateText, details, locale, altText, onSelect, align }: TimelineCardProps) {
   return (
-    <div
-      onClick={onSelect}
-      className={`group bg-white rounded-2xl overflow-hidden border border-[#E0D8C8] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1 ${
+    <article
+      className={`group relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 ${
         align === 'right' ? 'md:ml-auto md:max-w-md' : 'md:mr-auto md:max-w-md'
       }`}
     >
-      {/* Photo at its own shape, so portraits aren't cropped */}
       <div className="relative w-full overflow-hidden bg-[#EAE2D2]" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
         <Image
           src={photo.src}
@@ -306,17 +370,23 @@ function TimelineCard({ photo, dateText, details, locale, altText, onSelect, ali
         />
       </div>
 
-      <div className="px-4 py-3 sm:px-5 text-left space-y-1">
+      <div className="space-y-1 px-4 py-3 text-left sm:px-5">
         {details && (
-          <p className="font-cormorant text-xs uppercase tracking-[0.14em] text-[#C4714A]">
+          <p className="font-cormorant text-xs font-semibold uppercase tracking-[0.14em] text-accent">
             {dateText} · {localize(details.location, locale)}
           </p>
         )}
-        <h3 className="font-cormorant font-bold text-xl text-[#3B2A22] group-hover:text-[#C4714A] transition-colors">
-          {details ? localize(details.title, locale) : dateText}
+        <h3 className="font-cormorant text-xl font-bold text-ink transition-colors group-hover:text-accent">
+          <button
+            type="button"
+            onClick={onSelect}
+            className="text-left focus:outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {details ? localize(details.title, locale) : dateText}
+          </button>
         </h3>
-        {details && <p className="font-cormorant text-sm text-[#5C4033]">{localize(details.story, locale)}</p>}
+        {details && <p className="font-cormorant text-sm text-ink-soft">{localize(details.story, locale)}</p>}
       </div>
-    </div>
+    </article>
   )
 }

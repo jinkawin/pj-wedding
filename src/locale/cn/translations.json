@@ -1,303 +1,371 @@
 {
-    "nav": {
-        "home": "首页",
-        "schedule": "日程",
-        "rsvp": "回复",
-        "seating": "座次表",
-        "gallery": "相册",
-        "story": "我们的故事",
-        "photoBooth": "照相馆 / 拍照亭",
-        "guestPhotos": "宾客照片",
-        "blessings": "祝福",
-        "more": "更多",
-        "close": "关闭"
+  "nav": {
+    "home": "首页",
+    "schedule": "日程",
+    "rsvp": "回复",
+    "seating": "座次表",
+    "gallery": "相册",
+    "story": "我们的故事",
+    "photoBooth": "照相馆 / 拍照亭",
+    "guestPhotos": "宾客照片",
+    "blessings": "祝福",
+    "more": "更多",
+    "close": "关闭",
+    "map": "地图"
+  },
+  "invitation": {
+    "dear": "致 {{name}}",
+    "welcome": "*诚挚邀请* 您参加我们的婚礼",
+    "gettingMarried": "我们要结婚了",
+    "bride": "Parima",
+    "and": "&",
+    "groom": "Jinkawin",
+    "tapToOpen": "轻触火漆印章开启",
+    "tapToSkip": "轻触跳过",
+    "openAria": "打开婚礼请柬"
+  },
+  "countdown": {
+    "title": "倒计时迎接收获幸福的时刻",
+    "ariaLabel": "婚礼倒计时",
+    "days": "天",
+    "hours": "小时",
+    "minutes": "分钟",
+    "seconds": "秒",
+    "addToCalendar": "添加到日历",
+    "googleCalendar": "Google Calendar",
+    "appleCalendar": "iCal / Apple Calendar",
+    "outlookCalendar": "Outlook / Office 365"
+  },
+  "overview": {
+    "subtitle": "婚礼概览",
+    "title": "Parima & Jinkawin",
+    "description": "超开心你能来见证我们的大日子！日程安排、场地地图和出席回复都在这里啦。空着肚子、穿得舒服一点，一起来和我们开心庆祝吧！",
+    "backToInvitation": "← 返回请柬",
+    "registerNow": "出席回复 & 提交登记",
+    "dressCodeTitle": "着装要求",
+    "dressCode": "没有着装要求！如果可以，我们（新娘和新郎）希望您不要穿西装或礼裙。非常欢迎恐龙、天线宝宝或迪士尼装扮！",
+    "noAlcohol": "温馨提示：本次婚礼不提供含酒精饮品。如有需要，欢迎自带。",
+    "map": "地图"
+  },
+  "location": {
+    "category": "婚礼地点与交通",
+    "title": "婚礼举办地点",
+    "openMaps": "在谷歌地图中打开 ↗",
+    "tapToOpenMap": "点击地图在 Google Maps 中打开",
+    "copyAddress": "复制地址",
+    "copied": "地址已复制！",
+    "arrivalTitle": "交通指南",
+    "parkingTitle": "停车信息",
+    "parkingDetails": "场地内提供免费停车位。",
+    "taxiTitle": "Grab 与出租车",
+    "taxiDetails": "在 Grab 或 Bolt 搜索 “Vanessa Magic Love House”，从曼谷市中心出发约需 45–60 分钟。"
+  },
+  "about": {
+    "subtitle": "认识新人",
+    "title": "关于 Parima & Jinkawin",
+    "welcome": "欢迎！无论您是新郎还是新娘的亲朋好友，这里是关于我们和我们共同旅程的简短介绍。",
+    "tabs": {
+      "all": "概览",
+      "bride": "认识新娘 (Parima)",
+      "groom": "认识新郎 (Jinkawin)",
+      "story": "我们的故事 & 问答"
     },
-    "invitation": {
-        "dear": "致 {{name}}",
-        "welcome": "*诚挚邀请* 您参加我们的婚礼",
-        "gettingMarried": "我们要结婚了",
-        "bride": "Parima",
-        "and": "&",
-        "groom": "Jinkawin",
-        "tapToOpen": "轻触火漆印章开启",
-        "tapToSkip": "轻触跳过",
-        "openAria": "打开婚礼请柬"
+    "profile": {
+      "familyTitle": "家庭",
+      "bornTitle": "出生",
+      "educationTitle": "教育背景",
+      "workTitle": "工作",
+      "hobbiesTitle": "爱好",
+      "mottoTitle": "人生格言"
     },
-    "countdown": {
-        "title": "倒计时迎接收获幸福的时刻",
-        "ariaLabel": "婚礼倒计时",
-        "days": "天",
-        "hours": "小时",
-        "minutes": "分钟",
-        "seconds": "秒",
-        "addToCalendar": "添加到日历",
-        "googleCalendar": "Google Calendar",
-        "appleCalendar": "iCal / Apple Calendar"
+    "bride": {
+      "role": "新娘",
+      "name": "Parima S. (Priw)",
+      "traits": "ISTJ • 项目经理 • 书虫",
+      "family": "家中两个孩子中的长女\n父亲：Itsara（Ra）S. 先生\n母亲：Siriporn（Nid）S. 女士",
+      "born": "1990年7月28日，生于曼谷",
+      "education": "泰国农业大学理学院计算机科学学士（二等荣誉）",
+      "work": "TrueMoney 项目经理",
+      "hobbies": "阅读 #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
+      "motto": "“Set your own future by yourself”"
     },
-    "overview": {
-        "subtitle": "婚礼概览",
-        "title": "Parima & Jinkawin",
-        "description": "欢迎来到我们的婚礼概览。在这里您可以了解婚礼日程、地点及出席回复等详细信息。",
-        "backToInvitation": "← 返回请柬",
-        "registerNow": "出席回复 & 提交登记",
-        "dressCodeTitle": "着装要求",
-        "dressCode": "没有着装要求！如果可以，我们（新娘和新郎）希望您不要穿西装或礼裙。非常欢迎恐龙、天线宝宝或迪士尼装扮！",
-        "noAlcohol": "温馨提示：本次婚礼不提供含酒精饮品。如有需要，欢迎自带。",
-        "map": "地图"
+    "groom": {
+      "role": "新郎",
+      "name": "Jinkawin P. (Win)",
+      "traits": "INTJ • 技术主管 • 健身爱好者",
+      "family": "家中两个孩子中的长子\n父亲：Thanatpong（Tong）P. 先生\n母亲：Kanchisa（Oy）P. 女士",
+      "born": "1993年11月21日，生于曼谷",
+      "education": "玛希隆大学信息与通信技术学院（ICT）计算机科学学士\n英国苏格兰格拉斯哥大学计算机科学硕士（二等荣誉）",
+      "work": "KBTG（开泰商业科技集团）技术主管",
+      "hobbies": "健身",
+      "motto": "“ช่างแม่x”"
     },
-    "location": {
-        "category": "婚礼地点与交通",
-        "title": "婚礼举办地点",
-        "openMaps": "在谷歌地图中打开 ↗"
-    },
-    "about": {
-        "subtitle": "认识新人",
-        "title": "关于 Parima & Jinkawin",
-        "welcome": "欢迎！无论您是新郎还是新娘的亲朋好友，这里是关于我们和我们共同旅程的简短介绍。",
-        "tabs": {
-            "all": "概览",
-            "bride": "认识新娘 (Parima)",
-            "groom": "认识新郎 (Jinkawin)",
-            "story": "我们的故事 & 问答"
+    "story": {
+      "category": "爱情之旅",
+      "title": "问答：认识我们",
+      "brideLabel": "Priw",
+      "groomLabel": "Win",
+      "qa": {
+        "firstMet": {
+          "question": "第一次在哪里见面？当时是什么感觉？",
+          "bride": "REDLAB。“代码能不能写好一点？整天就会制造 bug！”",
+          "groom": "这个 PM 是谁？为什么总追着要进度，好烦。还喜欢拿着美工刀威胁人，踢一脚再问什么时候做完。"
         },
-        "profile": {
-            "familyTitle": "家庭",
-            "bornTitle": "出生",
-            "educationTitle": "教育背景",
-            "workTitle": "工作",
-            "hobbiesTitle": "爱好",
-            "mottoTitle": "人生格言"
+        "gotCloser": {
+          "question": "感情是怎么发展起来的？",
+          "bride": "爬山、进林子、漂流，被拖去健身，还有风雨无阻的接送（Uber）。",
+          "groom": "捉弄她、故意惹她、偷拍她的丑照。"
         },
-        "bride": {
-            "role": "新娘",
-            "name": "Parima S. (Priw)",
-            "traits": "ISTJ • 项目经理 • 书虫",
-            "family": "家中两个孩子中的长女\n父亲：Itsara（Ra）S. 先生\n母亲：Siriporn（Nid）S. 女士",
-            "born": "1990年7月28日，生于曼谷",
-            "education": "泰国农业大学理学院计算机科学学士（二等荣誉）",
-            "work": "TrueMoney 项目经理",
-            "hobbies": "阅读 #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
-            "motto": "“Set your own future by yourself”"
+        "animal": {
+          "question": "如果把对方比作一种动物，会是什么？为什么？",
+          "bride": "公牛，肌肉结实，一旦脱线就会冲向红布。",
+          "groom": "哥斯拉，随时准备喷火。"
         },
-        "groom": {
-            "role": "新郎",
-            "name": "Jinkawin P. (Win)",
-            "traits": "INTJ • 技术主管 • 健身爱好者",
-            "family": "家中两个孩子中的长子\n父亲：Thanatpong（Tong）P. 先生\n母亲：Kanchisa（Oy）P. 女士",
-            "born": "1993年11月21日，生于曼谷",
-            "education": "玛希隆大学信息与通信技术学院（ICT）计算机科学学士\n英国苏格兰格拉斯哥大学计算机科学硕士（二等荣誉）",
-            "work": "KBTG（开泰商业科技集团）技术主管",
-            "hobbies": "健身",
-            "motto": "“ช่างแม่x”"
+        "theOne": {
+          "question": "什么时候确定对方就是要结婚的人？",
+          "bride": "没有什么电影里的戏剧瞬间，只是突然发现，不管这一天好还是糟，我第一个想分享的人总是他。",
+          "groom": "她不仅一直忍受着我的捉弄，还愿意陪我一起去每一次冒险。"
         },
-        "story": {
-            "category": "爱情之旅",
-            "title": "问答：认识我们",
-            "brideLabel": "Priw",
-            "groomLabel": "Win",
-            "qa": {
-                "firstMet": {
-                    "question": "第一次在哪里见面？当时是什么感觉？",
-                    "bride": "REDLAB。“代码能不能写好一点？整天就会制造 bug！”",
-                    "groom": "这个 PM 是谁？为什么总追着要进度，好烦。还喜欢拿着美工刀威胁人，踢一脚再问什么时候做完。"
-                },
-                "gotCloser": {
-                    "question": "感情是怎么发展起来的？",
-                    "bride": "爬山、进林子、漂流，被拖去健身，还有风雨无阻的接送（Uber）。",
-                    "groom": "捉弄她、故意惹她、偷拍她的丑照。"
-                },
-                "animal": {
-                    "question": "如果把对方比作一种动物，会是什么？为什么？",
-                    "bride": "公牛，肌肉结实，一旦脱线就会冲向红布。",
-                    "groom": "哥斯拉，随时准备喷火。"
-                },
-                "theOne": {
-                    "question": "什么时候确定对方就是要结婚的人？",
-                    "bride": "-",
-                    "groom": "-"
-                },
-                "future": {
-                    "question": "未来想一起做什么？",
-                    "bride": "环游世界",
-                    "groom": "爬遍所有著名的山"
-                },
-                "fear": {
-                    "question": "最害怕的动物是什么？",
-                    "bride": "马蜂 / 壁虎",
-                    "groom": "蜘蛛"
-                },
-                "island": {
-                    "question": "如果流落荒岛只能带一样东西，你觉得对方会带什么？",
-                    "bride": "哑铃",
-                    "groom": "一大堆书"
-                },
-                "otherJob": {
-                    "question": "如果不做现在的工作，你觉得对方会做什么？",
-                    "bride": "健身教练",
-                    "groom": "图书管理员"
-                },
-                "tools": {
-                    "question": "筹备这场婚礼的主要工具",
-                    "bride": "Google Sheets / Photos / Calendar / Drive",
-                    "groom": "Claude Code, GitHub, GitKraken, Google API"
-                },
-                "outfit": {
-                    "question": "希望对方在婚礼当天穿什么？",
-                    "bride": "新娘婚纱",
-                    "groom": "充气恐龙服"
-                },
-                "message": {
-                    "question": "给正在阅读的宾客的一句话",
-                    "bride": "感谢每一段让我们相识的友谊时光。",
-                    "groom": "能读到这里真厉害，换我大概读不到这儿。"
-                }
-            }
+        "future": {
+          "question": "未来想一起做什么？",
+          "bride": "环游世界",
+          "groom": "爬遍所有著名的山"
         },
-        "backToOverview": "← 返回概览"
-    },
-    "register": {
-        "category": "RSVP & 嘉宾登记",
-        "title": "与我们共同庆祝",
-        "subtitle": "我们期待与您共享这一美好时光。请在下方确认您的出席信息。",
-        "thankYou": "谢谢您，{{name}}！",
-        "submittedMessage": "我们已收到您的回复，感谢您告知我们。",
-        "editResponse": "修改回复",
-        "nameLabel": "姓名",
-        "namePlaceholder": "例如：张三",
-        "nicknameLabel": "昵称",
-        "nicknamePlaceholder": "例如：小张",
-        "followersLabel": "随行人数",
-        "childrenLabel": "儿童人数",
-        "partyLabel": "宾客阵营",
-        "groomPartyOption": "新郎亲友 / Groom Mate",
-        "bridePartyOption": "新娘亲友 / Bride Mate",
-        "attendanceLabel": "出席情况",
-        "acceptOption": "欣然出席",
-        "declineOption": "遗憾无法出席",
-        "submitButton": "提交回复",
-        "sending": "正在提交…",
-        "submitError": "抱歉，未能保存您的回复。请检查网络连接后重试。"
-    },
-    "seating": {
-        "subtitle": "交互式宴会平面图",
-        "title": "宾客座次分布表",
-        "description": "在大宴会厅中查找您的桌号与座位。支持按姓名、昵称或桌号实时搜索。",
-        "searchPlaceholder": "输入宾客姓名或桌号（如：Win、Priw、Table 4）...",
-        "clearSearch": "清除搜索",
-        "resultsCount": "找到 {{count}} 条匹配结果",
-        "noResults": "未找到匹配宾客。请检查拼写，或向迎宾签到处工作人员咨询。",
-        "stage": "主舞台 & 花艺拱门",
-        "entrance": "宴会厅主入口",
-        "walkway": "新人入场通道",
-        "viewMap": "平面图视图",
-        "viewList": "宾客名单列表",
-        "tableGuests": "本桌就座宾客",
-        "seatLabel": "座位 {{number}}",
-        "capacity": "座位 {{current}}/{{max}}",
-        "yourSeat": "您的专属座位",
-        "allCategories": "所有桌次",
-        "closeDetails": "关闭详情"
-    },
-    "agenda": {
-        "subtitle": "婚礼流程 & 仪式安排",
-        "title": "婚礼日程表",
-        "description": "诚邀您全天与我们共同见证每一个重要而幸福的时刻。",
-        "addToCalendar": "添加到日历"
-    },
-    "gallery": {
-        "subtitle": "美好回忆 • 始于2017",
-        "title": "十年爱恋时光印记",
-        "description": "重温我们自2017年以来的点滴足迹——从曼谷街头的初见到旅途山海，再到执手一生的求婚与婚礼。",
-        "allYears": "全部年份",
-        "yearLabel": "{{year}}年",
-        "photoCount": "第 {{current}} 张 / 共 {{total}} 张",
-        "photoAlt": "{{date}}的照片",
-        "close": "关闭预览 (Esc)",
-        "prev": "上一张 (←)",
-        "next": "下一张 (→)"
-    },
-    "photoBooth": {
-        "subtitle": "定格幸福瞬间",
-        "title": "婚礼拍照亭",
-        "description": "实时拍照，搭配 Parima & Jinkawin 的专属婚礼相框，一键保存美好记忆！",
-        "startCamera": "开启相机",
-        "stopCamera": "关闭相机",
-        "switchCamera": "切换摄像头",
-        "takePhoto": "拍照",
-        "countdownSnap": "即将在 {{count}} 秒后拍照...",
-        "permissionDenied": "无法访问相机或设备不支持。",
-        "selectFrame": "选择婚礼相框",
-        "modeStandard": "常规拍照",
-        "modeHeartAi": "AI 比心检测",
-        "galleryTitle": "您的本次拍照作品",
-        "download": "下载照片",
-        "delete": "删除照片",
-        "noPhotos": "暂无照片，点击上方按钮开始拍照吧！",
-        "retake": "重拍",
-        "frames": {
-            "none": "无相框",
-            "floralGold": "鎏金花卉 (Floral Gold)",
-            "romanticRose": "浪漫玫瑰 (Romantic Rose)",
-            "classicMonogram": "经典印记 (Classic Monogram)",
-            "modernWarm": "现代暖意 (Modern Warm)"
+        "fear": {
+          "question": "最害怕的动物是什么？",
+          "bride": "马蜂 / 壁虎",
+          "groom": "蜘蛛"
         },
-        "polaroidStyles": {
-            "tripleShots": "Triple Shots (3张)",
-            "doubleShots": "Double Shots (2张)",
-            "singleShot": "Single Shot (1张)"
+        "island": {
+          "question": "如果流落荒岛只能带一样东西，你觉得对方会带什么？",
+          "bride": "哑铃",
+          "groom": "一大堆书"
+        },
+        "otherJob": {
+          "question": "如果不做现在的工作，你觉得对方会做什么？",
+          "bride": "健身教练",
+          "groom": "图书管理员"
+        },
+        "tools": {
+          "question": "筹备这场婚礼的主要工具",
+          "bride": "Google Sheets / Photos / Calendar / Drive",
+          "groom": "Claude Code, GitHub, GitKraken, Google API"
+        },
+        "outfit": {
+          "question": "希望对方在婚礼当天穿什么？",
+          "bride": "新娘婚纱",
+          "groom": "充气恐龙服"
+        },
+        "message": {
+          "question": "给正在阅读的宾客的一句话",
+          "bride": "感谢每一段让我们相识的友谊时光。",
+          "groom": "能读到这里真厉害，换我大概读不到这儿。"
         }
-    },
-    "guestPhotos": {
-        "subtitle": "由您分享",
-        "title": "宾客照片",
-        "description": "拍下今天的美好瞬间。照片会直接发送给我们，我们会把它放上照片墙，与大家分享。",
-        "nicknameLabel": "你的昵称",
-        "nicknameHint": "你的照片会以这个名字保存。",
-        "openCamera": "打开相机",
-        "snappingAs": "以 {{name}} 的名义拍摄。",
-        "changeName": "更改名字",
-        "cameraPreview": "相机预览",
-        "yourPhoto": "你刚拍的照片",
-        "snap": "拍照",
-        "flip": "切换镜头",
-        "sending": "正在发送…",
-        "sent": "已发送！我们看过后就会出现在照片墙上。",
-        "failed": "发送失败，请重试。",
-        "retry": "重试",
-        "retake": "重拍",
-        "another": "再拍一张",
-        "snapsLeft": "还可以拍 {{count}} 张",
-        "limitReached": "你已分享了 {{count}} 张照片，谢谢！",
-        "cameraBlocked": "无法打开相机。请允许本网站使用相机，然后重试。",
-        "viewWall": "照片墙",
-        "viewSlideshow": "幻灯片",
-        "empty": "照片墙上还没有照片。快来拍第一张吧！",
-        "fullscreen": "全屏",
-        "photoAlt": "宾客分享的照片"
-    },
-    "blessings": {
-        "subtitle": "由您书写",
-        "title": "祝福与心愿",
-        "description": "亲手为我们写下祝福或心愿，并签上您的名字。它会显示在下方，与大家分享。",
-        "padLabel": "书写祝福的纸张",
-        "padHint": "用手指或鼠标在这里书写",
-        "pens": "笔的颜色",
-        "penBrown": "棕色笔",
-        "penRose": "玫瑰色笔",
-        "penGreen": "绿色笔",
-        "penBlue": "蓝色笔",
-        "undo": "撤销",
-        "clear": "清空",
-        "send": "送出祝福",
-        "sending": "正在发送…",
-        "sent": "谢谢！您的祝福已显示在下方。",
-        "failed": "发送失败。您写的内容还在，请再试一次。",
-        "wallTitle": "来自宾客的祝福",
-        "empty": "还没有祝福，来写下第一份吧！",
-        "imageAlt": "宾客手写的祝福"
-    },
-    "music": {
-        "mute": "关闭音乐",
-        "unmute": "播放音乐"
+      }
     }
+  },
+  "register": {
+    "category": "RSVP & 嘉宾登记",
+    "title": "与我们共同庆祝",
+    "subtitle": "我们期待与您共享这一美好时光。请在下方确认您的出席信息。",
+    "thankYou": "谢谢您，{{name}}！",
+    "submittedMessage": "我们已收到您的回复，感谢您告知我们。",
+    "editResponse": "修改回复",
+    "nameLabel": "姓名",
+    "namePlaceholder": "例如：张三",
+    "nicknameLabel": "昵称",
+    "nicknamePlaceholder": "例如：小张",
+    "followersLabel": "随行人数",
+    "childrenLabel": "儿童人数",
+    "partyLabel": "宾客阵营",
+    "groomPartyOption": "新郎亲友 / Groom Mate",
+    "bridePartyOption": "新娘亲友 / Bride Mate",
+    "attendanceLabel": "出席情况",
+    "acceptOption": "欣然出席",
+    "declineOption": "遗憾无法出席",
+    "submitButton": "提交回复",
+    "sending": "正在提交…",
+    "submitError": "抱歉，未能保存您的回复。请检查网络连接后重试。",
+    "decreaseCount": "减少 {{label}}",
+    "increaseCount": "增加 {{label}}",
+    "venueMap": "场地地图",
+    "writeBlessing": "写下祝福"
+  },
+  "seating": {
+    "subtitle": "交互式宴会平面图",
+    "title": "宾客座次分布表",
+    "description": "在大宴会厅中查找您的桌号与座位。支持按姓名、昵称或桌号实时搜索。",
+    "searchPlaceholder": "输入宾客姓名或桌号（如：Win、Priw、Table 4）...",
+    "clearSearch": "清除搜索",
+    "resultsCount": "找到 {{count}} 条匹配结果",
+    "noResults": "未找到匹配宾客。请检查拼写，或向迎宾签到处工作人员咨询。",
+    "stage": "主舞台 & 花艺拱门",
+    "entrance": "宴会厅主入口",
+    "walkway": "新人入场通道",
+    "viewMap": "平面图视图",
+    "viewList": "宾客名单列表",
+    "tableGuests": "本桌就座宾客",
+    "seatLabel": "座位 {{number}}",
+    "capacity": "座位 {{current}}/{{max}}",
+    "yourSeat": "您的专属座位",
+    "allCategories": "所有桌次",
+    "closeDetails": "关闭详情",
+    "searchAria": "搜索宾客或桌号",
+    "tapToHighlight": "点击高亮所在餐桌",
+    "floorPlanLabel": "大宴会厅 • 座位平面图",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "zoomReset": "重置",
+    "foundBadge": "已找到",
+    "pax": "{{count}} 位",
+    "tipLabel": "小贴士：",
+    "usherTip": "抵达后如需协助查找座位，主入口处的迎宾团队会为您指引！",
+    "facilityPhotoBooth": "拍照亭",
+    "facilityDrinks": "迎宾饮品",
+    "facilityRestrooms": "洗手间",
+    "facilityGift": "签到与礼金台",
+    "categories": {
+      "vip": "贵宾与父母",
+      "bride_family": "新娘家眷",
+      "groom_family": "新郎家眷",
+      "friends": "朋友",
+      "colleagues": "同事"
+    }
+  },
+  "agenda": {
+    "subtitle": "婚礼流程 & 仪式安排",
+    "title": "婚礼日程表",
+    "description": "诚邀您全天与我们共同见证每一个重要而幸福的时刻。",
+    "addToCalendar": "添加到日历",
+    "highlight": "亮点环节",
+    "timingNote": "以上时间为预计安排，实际流程可能会略有调整以确保衔接顺畅。",
+    "events": {
+      "arrival": {
+        "title": "宾客签到与迎宾饮品",
+        "desc": "抵达场地、签名留念，并在仪式前享用迎宾饮品。"
+      },
+      "ceremony": {
+        "title": "婚礼仪式与交换誓言",
+        "desc": "Parima 与 Jinkawin 在家人和朋友的见证下交换誓言与戒指。"
+      },
+      "photos": {
+        "title": "家庭与合影留念",
+        "desc": "与新人、家人及朋友们一起拍摄珍贵合影。"
+      },
+      "dinner": {
+        "title": "婚宴晚宴",
+        "desc": "大家欢聚一堂，共同举杯庆祝新人。"
+      },
+      "speeches": {
+        "title": "致辞与切蛋糕",
+        "desc": "聆听家人和朋友的祝福致辞，随后进行切蛋糕仪式。"
+      },
+      "party": {
+        "title": "派对与舞会",
+        "desc": "音乐、舞蹈与欢乐相伴，一起狂欢至夜晚。"
+      }
+    }
+  },
+  "gallery": {
+    "subtitle": "美好回忆 • 始于2017",
+    "title": "十年爱恋时光印记",
+    "description": "重温我们自2017年以来的点滴足迹——从曼谷街头的初见到旅途山海，再到执手一生的求婚与婚礼。",
+    "allYears": "全部年份",
+    "yearLabel": "{{year}}年",
+    "photoCount": "第 {{current}} 张 / 共 {{total}} 张",
+    "photoAlt": "{{date}}的照片",
+    "close": "关闭预览 (Esc)",
+    "prev": "上一张 (←)",
+    "next": "下一张 (→)"
+  },
+  "photoBooth": {
+    "subtitle": "定格幸福瞬间",
+    "title": "婚礼拍照亭",
+    "description": "实时拍照，搭配 Parima & Jinkawin 的专属婚礼相框，一键保存美好记忆！",
+    "startCamera": "开启相机",
+    "stopCamera": "关闭相机",
+    "switchCamera": "切换摄像头",
+    "takePhoto": "拍照",
+    "countdownSnap": "即将在 {{count}} 秒后拍照...",
+    "permissionDenied": "无法访问相机或设备不支持。",
+    "selectFrame": "选择婚礼相框",
+    "modeStandard": "常规拍照",
+    "modeHeartAi": "AI 比心检测",
+    "galleryTitle": "您的本次拍照作品",
+    "download": "下载照片",
+    "delete": "删除照片",
+    "noPhotos": "暂无照片，点击上方按钮开始拍照吧！",
+    "retake": "重拍",
+    "frames": {
+      "none": "无相框",
+      "floralGold": "鎏金花卉 (Floral Gold)",
+      "romanticRose": "浪漫玫瑰 (Romantic Rose)",
+      "classicMonogram": "经典印记 (Classic Monogram)",
+      "modernWarm": "现代暖意 (Modern Warm)"
+    },
+    "polaroidStyles": {
+      "tripleShots": "Triple Shots (3张)",
+      "doubleShots": "Double Shots (2张)",
+      "singleShot": "Single Shot (1张)"
+    }
+  },
+  "guestPhotos": {
+    "subtitle": "由您分享",
+    "title": "宾客照片",
+    "description": "拍下今天的美好瞬间。照片会直接发送给我们，我们会把它放上照片墙，与大家分享。",
+    "nicknameLabel": "你的昵称",
+    "nicknameHint": "你的照片会以这个名字保存。",
+    "openCamera": "打开相机",
+    "snappingAs": "以 {{name}} 的名义拍摄。",
+    "changeName": "更改名字",
+    "cameraPreview": "相机预览",
+    "yourPhoto": "你刚拍的照片",
+    "snap": "拍照",
+    "flip": "切换镜头",
+    "sending": "正在发送…",
+    "sent": "已发送！我们看过后就会出现在照片墙上。",
+    "failed": "发送失败，请重试。",
+    "retry": "重试",
+    "retake": "重拍",
+    "another": "再拍一张",
+    "snapsLeft": "还可以拍 {{count}} 张",
+    "limitReached": "你已分享了 {{count}} 张照片，谢谢！",
+    "cameraBlocked": "无法打开相机。请允许本网站使用相机，然后重试。",
+    "viewWall": "照片墙",
+    "viewSlideshow": "幻灯片",
+    "empty": "照片墙上还没有照片。快来拍第一张吧！",
+    "fullscreen": "全屏",
+    "photoAlt": "宾客分享的照片"
+  },
+  "blessings": {
+    "subtitle": "由您书写",
+    "title": "祝福与心愿",
+    "description": "亲手为我们写下祝福或心愿，并签上您的名字。它会显示在下方，与大家分享。",
+    "padLabel": "书写祝福的纸张",
+    "padHint": "用手指或鼠标在这里书写",
+    "pens": "笔的颜色",
+    "penBrown": "棕色笔",
+    "penRose": "玫瑰色笔",
+    "penGreen": "绿色笔",
+    "penBlue": "蓝色笔",
+    "undo": "撤销",
+    "clear": "清空",
+    "send": "送出祝福",
+    "sending": "正在发送…",
+    "sent": "谢谢！您的祝福已显示在下方。",
+    "failed": "发送失败。您写的内容还在，请再试一次。",
+    "wallTitle": "来自宾客的祝福",
+    "empty": "还没有祝福，来写下第一份吧！",
+    "imageAlt": "宾客手写的祝福",
+    "clearedNotice": "已清空画板。点击撤销可恢复。"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "description": "这个页面不在我们的宾客名单上。链接可能有误，或页面已不存在。",
+    "backHome": "返回首页"
+  },
+  "music": {
+    "mute": "关闭音乐",
+    "unmute": "播放音乐"
+  }
 }

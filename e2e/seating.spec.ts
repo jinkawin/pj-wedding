@@ -32,10 +32,10 @@ test.describe('seating', () => {
   })
 
   test('selecting a result opens the table details with the guest highlighted', async ({ page }) => {
-    await page.getByLabel('Search guest or table').fill(firstSeat.guestName)
+    await page.getByLabel(en.seating.searchAria).fill(firstSeat.guestName)
     await page.getByRole('button', { name: new RegExp(firstSeat.guestName) }).first().click()
     await expect(page.getByRole('heading', { level: 2, name: firstTable.name })).toBeVisible()
-    await expect(page.getByText('★ Found')).toBeVisible()
+    await expect(page.getByText(en.seating.foundBadge, { exact: true })).toBeVisible()
     await expect(page.getByText(en.seating.yourSeat, { exact: false }).first()).toBeVisible()
   })
 
@@ -72,12 +72,19 @@ test.describe('seating', () => {
     await expect(page.getByText(`T-${firstTable.id}`, { exact: true })).toBeVisible()
   })
 
+  test('shows Welcome Drinks instead of Welcome Bar', async ({ page }) => {
+    await expect(page.getByText(en.seating.facilityDrinks)).toBeVisible()
+    await expect(page.getByText('Welcome Bar')).toHaveCount(0)
+  })
+
   test('category filter dims tables outside the category', async ({ page }) => {
-    await page.getByRole('button', { name: 'VIP & Parents', exact: true }).first().click()
+    await page.getByRole('button', { name: en.seating.categories.vip, exact: true }).first().click()
     const vip = SEATING_TABLES.find((t) => t.category === 'vip')!
     const other = SEATING_TABLES.find((t) => t.category !== 'vip')!
-    const nodeOf = (id: number) => page.getByText(`T-${id}`, { exact: true }).locator('xpath=ancestor::div[contains(@class,"absolute")][1]')
+    const nodeOf = (id: number) =>
+      page.getByRole('button', { name: new RegExp(`^Table ${id} \\(`) })
     await expect(nodeOf(vip.id)).toHaveClass(/opacity-100/)
+    await expect(nodeOf(vip.id)).toHaveAttribute('aria-pressed', 'true')
     await expect(nodeOf(other.id)).toHaveClass(/opacity-35/)
   })
 })

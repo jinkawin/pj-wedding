@@ -4,7 +4,7 @@ import { weddingConfig } from '../src/configs/app'
 import { getCalendarEventTimes } from '../src/libs/calendarEvent'
 
 const EVENT = getCalendarEventTimes(new Date(weddingConfig.weddingDate))
-const VENUE_ADDRESS = 'Vanessa Magic love house, Krathum Baen, Samut Sakhon, Thailand'
+const VENUE_ADDRESS = `${weddingConfig.location.venueName}, ${weddingConfig.location.area}`
 
 test.describe('overview', () => {
   test('shows the heading, venue, countdown and calendar menu', async ({ page }) => {
@@ -31,9 +31,13 @@ test.describe('overview', () => {
     await expect(page).toHaveURL(/\/register$/)
   })
 
-  test('the map button is the only way to the map page', async ({ page }) => {
+  test('the map page is reachable from both the overview button and main navigation', async ({ page, isMobile }) => {
     await page.goto('/overview')
-    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: en.overview.map })).toHaveCount(0)
+    if (isMobile) {
+      await page.mouse.wheel(0, 200)
+      await expect(page.locator('nav[aria-label="Main"].fixed')).not.toHaveAttribute('data-held')
+    }
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: en.nav.map, exact: true })).toBeVisible()
     await page.getByRole('main').getByRole('link', { name: en.overview.map }).click()
     await expect(page).toHaveURL(/\/location$/)
   })

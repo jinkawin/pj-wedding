@@ -24,6 +24,15 @@ test.describe('landing', () => {
     expect(errors).toEqual([])
   })
 
+  test('shows a floating mute toggle during the envelope without opening it', async ({ page }) => {
+    await page.goto('/')
+    const muteBtn = page.getByRole('button', { name: en.music.mute })
+    await expect(muteBtn).toBeVisible()
+    await muteBtn.click()
+    await expect(page.getByRole('button', { name: en.music.unmute })).toBeVisible()
+    await expect(stage(page)).toHaveAttribute('data-phase', 'sealed')
+  })
+
   test('on a phone the envelope fills the screen', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'Wider screens set the envelope on a table instead.')
     await page.goto('/')
@@ -134,7 +143,7 @@ test.describe('landing', () => {
       await expect(page.getByTestId('confetti')).toHaveCount(1)
     })
 
-    test('the top bar and the bottom menu wait for the guest to scroll down, then stay', async ({ page }) => {
+    test('the top bar hides the brand and bottom menu while keeping mute and language visible until scroll', async ({ page }) => {
       const brand = page.getByRole('banner').getByRole('link', { name: 'P & J' })
       await page.goto('/')
       await seal(page).click()
@@ -143,6 +152,8 @@ test.describe('landing', () => {
 
       await expect(page.getByRole('banner')).toHaveAttribute('data-held', '')
       await expect(brand).not.toBeInViewport()
+      await expect(page.getByRole('banner').getByRole('button', { name: en.music.mute })).toBeInViewport()
+      await expect(page.getByRole('banner').getByRole('button', { name: /EN/ })).toBeInViewport()
       await expect(bottomMenu(page)).toHaveAttribute('data-held', '')
       await expect(bottomMenu(page)).not.toBeInViewport()
       await page.mouse.wheel(0, 300)

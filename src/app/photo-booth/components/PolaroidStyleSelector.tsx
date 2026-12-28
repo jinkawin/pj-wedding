@@ -32,8 +32,8 @@ export default function PolaroidStyleSelector({
               onClick={() => onSelectStyle(style)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border transition-all ${
                 isSelected
-                  ? 'border-[#C4714A] bg-[#C4714A]/10 text-[#C4714A] font-semibold scale-105 shadow-sm'
-                  : 'border-[#E0D8C8] text-[#5C4033] hover:border-[#C4714A]/50 bg-white/70'
+                  ? 'border-accent bg-accent/10 text-accent font-semibold scale-105 shadow-sm'
+                  : 'border-line text-ink-soft hover:border-accent/50 bg-white/70'
               }`}
             >
               <span>{t(style.nameKey)}</span>

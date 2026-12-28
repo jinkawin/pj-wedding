@@ -24,22 +24,18 @@ function calculateTimeLeft(targetDate: Date): TimeLeft {
   }
 }
 
-function CountdownUnit({ value, label }: { value: number; label: string }) {
+function CountdownUnit({ value, label }: { value: number | null; label: string }) {
   return (
     <div className="flex flex-col items-center gap-1">
       <div
-        className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center text-xl sm:text-2xl font-cormorant font-semibold shadow-sm"
-        style={{
-          background: 'linear-gradient(135deg, #C4714A 0%, #A85E38 100%)',
-          color: '#FAF4EB',
-          borderRadius: '4px',
-        }}
+        className="flex h-12 w-12 items-center justify-center rounded font-cormorant text-xl font-semibold lining-nums tabular-nums text-on-accent shadow-sm sm:h-14 sm:w-14 sm:text-2xl"
+        style={{ background: 'linear-gradient(135deg, #9A5230 0%, #7D4022 100%)' }}
         aria-hidden="true"
       >
-        {String(value).padStart(2, '0')}
+        {value === null ? '--' : String(value).padStart(2, '0')}
       </div>
       <span
-        className="font-cormorant uppercase text-[#A89070]"
+        className="font-cormorant uppercase text-muted"
         style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}
       >
         {label}
@@ -51,11 +47,9 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 export default function Countdown() {
   const { t } = useTranslation()
   const { dateText, timeText } = useWeddingDateText()
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-  const [isMounted, setIsMounted] = useState(false)
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null)
 
   useEffect(() => {
-    setIsMounted(true)
     const targetDate = new Date(weddingConfig.weddingDate)
     setTimeLeft(calculateTimeLeft(targetDate))
 
@@ -66,26 +60,24 @@ export default function Countdown() {
     return () => clearInterval(timer)
   }, [])
 
-  if (!isMounted) return null
-
   return (
     <div className="flex flex-col items-center">
-      <p className="font-cormorant font-semibold tracking-wide text-[#5C4033] text-lg sm:text-xl mb-1">
+      <p className="mb-1 font-cormorant text-lg font-semibold tracking-wide text-ink-soft sm:text-xl">
         <span className="block">{dateText}</span>
         <span className="block">{timeText}</span>
         <span className="block">{weddingConfig.location.venueName}</span>
       </p>
-      <p className="font-cormorant italic text-[#A89070] text-sm mb-3">
+      <p className="mb-3 font-cormorant text-sm italic text-muted">
         {t('countdown.title')}
       </p>
-      <div className="flex gap-2 sm:gap-3 justify-center items-end" aria-live="polite" aria-label={t('countdown.ariaLabel')}>
-        <CountdownUnit value={timeLeft.days} label={t('countdown.days')} />
-        <span className="font-cormorant text-xl sm:text-2xl pb-4 text-[#C4714A] font-semibold">:</span>
-        <CountdownUnit value={timeLeft.hours} label={t('countdown.hours')} />
-        <span className="font-cormorant text-xl sm:text-2xl pb-4 text-[#C4714A] font-semibold">:</span>
-        <CountdownUnit value={timeLeft.minutes} label={t('countdown.minutes')} />
-        <span className="font-cormorant text-xl sm:text-2xl pb-4 text-[#C4714A] font-semibold">:</span>
-        <CountdownUnit value={timeLeft.seconds} label={t('countdown.seconds')} />
+      <div className="flex items-end justify-center gap-2 sm:gap-3" aria-live="polite" aria-label={t('countdown.ariaLabel')}>
+        <CountdownUnit value={timeLeft?.days ?? null} label={t('countdown.days')} />
+        <span className="pb-4 font-cormorant text-xl font-semibold text-accent sm:text-2xl" aria-hidden="true">:</span>
+        <CountdownUnit value={timeLeft?.hours ?? null} label={t('countdown.hours')} />
+        <span className="pb-4 font-cormorant text-xl font-semibold text-accent sm:text-2xl" aria-hidden="true">:</span>
+        <CountdownUnit value={timeLeft?.minutes ?? null} label={t('countdown.minutes')} />
+        <span className="pb-4 font-cormorant text-xl font-semibold text-accent sm:text-2xl" aria-hidden="true">:</span>
+        <CountdownUnit value={timeLeft?.seconds ?? null} label={t('countdown.seconds')} />
       </div>
     </div>
   )

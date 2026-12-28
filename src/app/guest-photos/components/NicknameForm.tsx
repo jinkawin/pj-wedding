@@ -37,7 +37,7 @@ export default function NicknameForm({ initial, onSubmit }: Props) {
       <button
         type="submit"
         disabled={!nickname}
-        className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#C4714A] px-7 font-cormorant text-lg tracking-wide text-[#FAF4EB] shadow-md transition-colors hover:bg-[#A85E38] disabled:opacity-50"
+        className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-accent px-7 font-cormorant text-lg tracking-wide text-on-accent shadow-md transition-colors hover:bg-accent-hover disabled:opacity-50"
       >
         <Icon name="camera" className="h-5 w-5" />
         {t('guestPhotos.openCamera')}

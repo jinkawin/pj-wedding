@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import { palette } from './palette'
 
 const WCAG_AA_NORMAL_TEXT = 4.5
@@ -49,5 +51,27 @@ describe('contrast', () => {
 describe('palette text colours', () => {
   it.each(textPairs)('%s meets WCAG AA for normal text', (_name, foreground, background) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(WCAG_AA_NORMAL_TEXT)
+  })
+})
+
+const collectTsxFiles = (dir: string): string[] =>
+  readdirSync(dir).flatMap((entry) => {
+    const full = join(dir, entry)
+    if (statSync(full).isDirectory()) return collectTsxFiles(full)
+
+    return full.endsWith('.tsx') && !full.endsWith('.test.tsx') ? [full] : []
+  })
+
+describe('UI files avoid legacy inaccessible palette and uninstalled animation classes', () => {
+  const files = [...collectTsxFiles(join(process.cwd(), 'src/app')), ...collectTsxFiles(join(process.cwd(), 'src/components'))]
+  const forbidden = ['text-[#A89070]', 'text-[#C4714A]', 'bg-[#C4714A]', 'animate-in']
+
+  it('has no legacy taupe/terracotta text or button fills or animate-in classes', () => {
+    const hits = files.flatMap((file) => {
+      const content = readFileSync(file, 'utf8')
+
+      return forbidden.filter((token) => content.includes(token)).map((token) => `${file}: ${token}`)
+    })
+    expect(hits).toEqual([])
   })
 })

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { MuteButton } from '@/components/BackgroundMusic'
 import LanguageSwitcher from '@/components/navigation/LanguageSwitcher'
 import { releaseMenus, useReleaseHeldMenus } from '@/components/navigation/menuHold'
-import { showsNavigation, visibleNavItems } from '@/components/navigation/navItems'
+import { OVERVIEW_PATH, showsNavigation, visibleNavItems } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
 
 /** Below Tailwind's lg, where a held bar leaves the page; desktops always keep theirs. */
@@ -41,28 +41,30 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
   if (!showsNavigation(pathname)) return null
 
   return (
-    // Held back on a phone or tablet, the bar floats out of sight and out of the page, so nothing sits above the
-    // overview card. Screen readers still find it, and tabbing into it brings it back.
+    // Held back on a phone or tablet, the header chrome and brand hide so the overview card starts at the top,
+    // while mute and language stay reachable in the corner. Tabbing into the brand or nav brings the bar back.
     <header
       ref={headerRef}
       data-held={isHeld ? '' : undefined}
-      onFocus={releaseMenus}
       className={`sticky top-0 z-50 border-b border-line bg-paper/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out motion-reduce:duration-200 sm:px-6 ${
         isHeld
-          ? 'max-lg:pointer-events-none max-lg:fixed max-lg:inset-x-0 max-lg:-translate-y-full max-lg:opacity-0 motion-reduce:max-lg:translate-y-0'
+          ? 'max-lg:pointer-events-none max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:border-transparent max-lg:bg-transparent max-lg:backdrop-blur-none'
           : ''
       }`}
     >
       <div className="mx-auto flex min-h-[64px] max-w-6xl items-center justify-between gap-4">
         <Link
-          href="/"
-          className="inline-flex min-h-[48px] items-center whitespace-nowrap font-vibes text-title leading-none text-ink transition-opacity hover:opacity-80"
+          href={OVERVIEW_PATH}
+          onFocus={releaseMenus}
+          className={`inline-flex min-h-[48px] items-center whitespace-nowrap font-vibes text-title leading-none text-ink transition-[transform,opacity] duration-500 ease-out hover:opacity-80 motion-reduce:duration-200 ${
+            isHeld ? 'max-lg:-translate-y-[200%] max-lg:opacity-0 motion-reduce:max-lg:translate-y-0' : ''
+          }`}
         >
           P &amp; J
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-5">
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" onFocus={releaseMenus} className="hidden lg:block">
             <ul className="flex items-center gap-3 xl:gap-5">
               {visibleNavItems(hiddenPages).all.map((item) => {
                 const isActive = pathname === item.href
@@ -74,8 +76,8 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
                       aria-current={isActive ? 'page' : undefined}
                       className={`whitespace-nowrap font-cormorant text-xs uppercase tracking-[0.14em] transition-colors ${
                         isActive
-                          ? 'border-b border-[#C4714A] pb-0.5 font-semibold text-[#C4714A]'
-                          : 'text-[#5C4033]/70 hover:text-[#3B2A22]'
+                          ? 'border-b border-accent pb-0.5 font-semibold text-accent'
+                          : 'text-ink-soft hover:text-ink'
                       }`}
                     >
                       {t(item.key)}
@@ -86,7 +88,7 @@ export default function Navbar({ hiddenPages }: { hiddenPages: readonly string[]
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-lg:pointer-events-auto">
             <MuteButton />
             <LanguageSwitcher />
           </div>

@@ -91,6 +91,22 @@ test.describe('blessings', () => {
     await expect(sendButton(page)).toBeDisabled()
   })
 
+  test('can restore a cleared pad with Undo', async ({ page }) => {
+    await showBlessings(page, [])
+    await page.goto('/blessings')
+    await expect.poll(() => isMiddleInked(page)).toBe(false)
+    await write(page)
+    expect(await isMiddleInked(page)).toBe(true)
+
+    await page.getByRole('button', { name: text.clear }).click()
+    await expect.poll(() => isMiddleInked(page)).toBe(false)
+    await expect(page.getByRole('status')).toHaveText(text.clearedNotice)
+
+    await page.getByRole('button', { name: text.undo }).click()
+    await expect.poll(() => isMiddleInked(page)).toBe(true)
+    await expect(sendButton(page)).toBeEnabled()
+  })
+
   test('puts a sent blessing on the page at once, before the older ones', async ({ page }) => {
     await showBlessings(page, ['blessingNumber1'])
     await answerUploads(page, SAVED)

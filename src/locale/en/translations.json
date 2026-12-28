@@ -10,7 +10,8 @@
     "guestPhotos": "Guest Photos",
     "blessings": "Blessings",
     "more": "More",
-    "close": "Close"
+    "close": "Close",
+    "map": "Map"
   },
   "invitation": {
     "dear": "Dear {{name}}",
@@ -32,12 +33,13 @@
     "seconds": "Sec",
     "addToCalendar": "Add to Calendar",
     "googleCalendar": "Google Calendar",
-    "appleCalendar": "iCal / Apple Calendar"
+    "appleCalendar": "iCal / Apple Calendar",
+    "outlookCalendar": "Outlook / Office 365"
   },
   "overview": {
     "subtitle": "Wedding Overview",
     "title": "Parima & Jinkawin",
-    "description": "Welcome to our wedding celebration overview. Here you will find all the details regarding our schedule, venue, and registry.",
+    "description": "We’re so happy you’re here! Everything you need for our big day — the schedule, venue map, and RSVP — is right here. Come hungry, come comfy, and come ready to celebrate with us.",
     "backToInvitation": "← Back to Invitation",
     "registerNow": "RSVP & Register Attendance",
     "dressCodeTitle": "Dress Code",
@@ -48,7 +50,15 @@
   "location": {
     "category": "Venue & Getting There",
     "title": "Wedding Location",
-    "openMaps": "Open in Google Maps ↗"
+    "openMaps": "Open in Google Maps ↗",
+    "tapToOpenMap": "Tap map to open in Google Maps",
+    "copyAddress": "Copy Address",
+    "copied": "Address copied!",
+    "arrivalTitle": "Getting There",
+    "parkingTitle": "Parking",
+    "parkingDetails": "Free on-site parking is available at the venue.",
+    "taxiTitle": "Grab & Taxi",
+    "taxiDetails": "Search for “Vanessa Magic Love House” on Grab or Bolt. Allow 45–60 minutes from central Bangkok."
   },
   "about": {
     "subtitle": "Meet the Bride & Groom",
@@ -113,8 +123,8 @@
         },
         "theOne": {
           "question": "When did you know this was the person you would marry?",
-          "bride": "-",
-          "groom": "-"
+          "bride": "There wasn’t a single dramatic movie moment — it was realizing he was the one I always wanted to tell first, whether the day was great or terrible.",
+          "groom": "When she kept putting up with my teasing and still chose to go on every adventure with me."
         },
         "future": {
           "question": "What do you want to do together in the future?",
@@ -152,8 +162,7 @@
           "groom": "Well done for reading this far, because I probably would not have."
         }
       }
-    },
-    "backToOverview": "← Back to Overview"
+    }
   },
   "register": {
     "category": "RSVP & Guest Registration",
@@ -166,7 +175,7 @@
     "namePlaceholder": "e.g. John Doe",
     "nicknameLabel": "Nickname",
     "nicknamePlaceholder": "e.g. Johnny",
-    "followersLabel": "Number of Followers",
+    "followersLabel": "Additional Guests",
     "childrenLabel": "Number of Children",
     "partyLabel": "Guest Side",
     "groomPartyOption": "Groom's Guest",
@@ -176,7 +185,11 @@
     "declineOption": "Regretfully Declines",
     "submitButton": "Submit Response",
     "sending": "Sending…",
-    "submitError": "Sorry, we couldn't save your response. Please check your internet connection and try again."
+    "submitError": "Sorry, we couldn't save your response. Please check your internet connection and try again.",
+    "decreaseCount": "Decrease {{label}}",
+    "increaseCount": "Increase {{label}}",
+    "venueMap": "Venue Map",
+    "writeBlessing": "Write a Blessing"
   },
   "seating": {
     "subtitle": "Interactive Floor Plan",
@@ -196,13 +209,62 @@
     "capacity": "Seats {{current}}/{{max}}",
     "yourSeat": "Your Assigned Seat",
     "allCategories": "All Tables",
-    "closeDetails": "Close details"
+    "closeDetails": "Close details",
+    "searchAria": "Search guest or table",
+    "tapToHighlight": "Tap to highlight table",
+    "floorPlanLabel": "The Grand Ballroom • Floor Plan",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset",
+    "foundBadge": "Found",
+    "pax": "{{count}} pax",
+    "tipLabel": "Tip:",
+    "usherTip": "Need help locating your seat upon arrival? Our usher team at the main ballroom entrance is ready with place cards!",
+    "facilityPhotoBooth": "Photo Booth",
+    "facilityDrinks": "Welcome Drinks",
+    "facilityRestrooms": "Restrooms",
+    "facilityGift": "Gift & Reception",
+    "categories": {
+      "vip": "VIP & Parents",
+      "bride_family": "Bride's Family",
+      "groom_family": "Groom's Family",
+      "friends": "Friends",
+      "colleagues": "Colleagues"
+    }
   },
   "agenda": {
     "subtitle": "Order of Events",
     "title": "Wedding Day Agenda",
     "description": "We cordially invite you to celebrate each special milestone with us throughout the day.",
-    "addToCalendar": "Add to Calendar"
+    "addToCalendar": "Add to Calendar",
+    "highlight": "Highlight",
+    "timingNote": "Schedule timings are approximate to allow for smooth transitions between ceremonies.",
+    "events": {
+      "arrival": {
+        "title": "Guest Arrival & Welcome Drinks",
+        "desc": "Arrive, sign the guestbook, and enjoy a welcome drink before the ceremony."
+      },
+      "ceremony": {
+        "title": "Wedding Ceremony & Vows",
+        "desc": "Parima & Jinkawin exchange vows and rings with family and friends."
+      },
+      "photos": {
+        "title": "Family & Group Photos",
+        "desc": "Photos with the couple, family, and friends."
+      },
+      "dinner": {
+        "title": "Dinner Reception",
+        "desc": "Dinner together to celebrate the newlyweds."
+      },
+      "speeches": {
+        "title": "Speeches & Cake Cutting",
+        "desc": "Words from family and friends, followed by the cake cutting."
+      },
+      "party": {
+        "title": "Party & Dancing",
+        "desc": "Music, dancing, and celebrating into the evening."
+      }
+    }
   },
   "gallery": {
     "subtitle": "Our Love Story • Since 2017",
@@ -294,7 +356,13 @@
     "failed": "Could not send. Your writing is still here, so please try again.",
     "wallTitle": "From our guests",
     "empty": "No blessings yet. Be the first to write one!",
-    "imageAlt": "A handwritten blessing from a guest"
+    "imageAlt": "A handwritten blessing from a guest",
+    "clearedNotice": "Pad cleared. Tap Undo to restore."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "This page isn’t on our guest list. The link may be mistyped, or the page may no longer be here.",
+    "backHome": "Back to Home"
   },
   "music": {
     "mute": "Mute music",

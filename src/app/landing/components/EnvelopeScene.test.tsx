@@ -12,6 +12,7 @@ import {
   REDUCED_MOTION_REVEAL_MS,
   REVEAL_MS,
 } from '@/app/landing/openingTimeline'
+import { BackgroundMusicProvider } from '@/components/BackgroundMusic'
 import { releaseMenus, useMenusHeld } from '@/components/navigation/menuHold'
 import { CONFETTI_RUN_MS } from './Confetti'
 
@@ -213,6 +214,24 @@ describe('EnvelopeScene', () => {
     expect(stage()).toBeNull()
     expect(page().hasAttribute('inert')).toBe(false)
     expect(menuHeld()).toBe('false')
+  })
+
+  it('shows a floating mute button during the envelope that toggles mute without opening the seal', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.reject(new DOMException('blocked')))
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    sessionStorage.clear()
+    await render(
+      <BackgroundMusicProvider>
+        <EnvelopeScene>{OVERVIEW}</EnvelopeScene>
+      </BackgroundMusicProvider>,
+    )
+
+    const muteBtn = $(`button[aria-label="${en.music.mute}"]`) as HTMLButtonElement | null
+    expect(muteBtn).not.toBeNull()
+    tap(muteBtn!)
+
+    expect(stage()!.dataset.phase).toBe('sealed')
+    expect($(`button[aria-label="${en.music.unmute}"]`)).not.toBeNull()
   })
 
   it("speaks the invite's language on the envelope before it is opened", async () => {
