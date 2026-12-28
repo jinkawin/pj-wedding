@@ -246,13 +246,25 @@
   padding: 0 1.25rem;
   white-space: nowrap;
   transform: translateX(-50%);
-  color: #7d5a5f;
+  color: #5c2432;
+  background: rgba(250, 244, 235, 0.88);
+  border: 1px solid rgba(92, 36, 50, 0.25);
+  border-radius: 9999px;
+  font-weight: 600;
   font-size: max(1rem, calc(var(--u) * 4));
   animation: wordsIn 500ms ease-out both;
 }
 
 .skipButton:focus-visible {
-  outline: 2px solid #7d5a5f;
+  outline: 2px solid #5c2432;
+  outline-offset: 2px;
+}
+
+.muteButton {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  z-index: 8;
 }
 
 @keyframes wordsIn {

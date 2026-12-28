@@ -38,7 +38,7 @@ export default function GuestSnap() {
     <div className="flex w-full flex-col items-center gap-4 text-center">
       <p className="font-cormorant text-base text-[#5C4033]">
         {t('guestPhotos.snappingAs', { name: nickname })}{' '}
-        <button type="button" onClick={() => setIsRenaming(true)} className="underline underline-offset-4 hover:text-[#C4714A]">
+        <button type="button" onClick={() => setIsRenaming(true)} className="underline underline-offset-4 hover:text-accent">
           {t('guestPhotos.changeName')}
         </button>
       </p>
@@ -48,7 +48,7 @@ export default function GuestSnap() {
         <button
           type="button"
           onClick={() => setIsCameraOpen(true)}
-          className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#C4714A] px-7 font-cormorant text-lg tracking-wide text-[#FAF4EB] shadow-md transition-colors hover:bg-[#A85E38]"
+          className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-accent px-7 font-cormorant text-lg tracking-wide text-on-accent shadow-md transition-colors hover:bg-accent-hover"
         >
           <Icon name="camera" className="h-5 w-5" />
           {t('guestPhotos.openCamera')}

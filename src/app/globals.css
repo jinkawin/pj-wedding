@@ -19,7 +19,7 @@
   html,
   body {
     font-family: var(--font-cormorant), var(--font-local-scripts), serif;
-    background-color: #F5EDD6;
+    background-color: #FAF7F1;
     color: #5C4033;
     -webkit-font-smoothing: antialiased;
   }
@@ -49,6 +49,7 @@
   html[data-elder] .font-light {
     font-weight: 400;
   }
+  html[data-elder] .text-muted,
   html[data-elder] .text-\[\#A89070\],
   html[data-elder] .text-\[\#8C7662\],
   html[data-elder] .text-\[\#8C6D58\],

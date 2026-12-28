@@ -76,17 +76,31 @@ export function BackgroundMusicProvider({ children }: { children: React.ReactNod
   )
 }
 
-export function MuteButton() {
+type MuteButtonProps = {
+  variant?: 'default' | 'envelope'
+  className?: string
+}
+
+export function MuteButton({ variant = 'default', className = '' }: MuteButtonProps) {
   const music = useContext(BackgroundMusicContext)
   const { t } = useTranslation()
   if (!music) return null
 
+  const styleClass =
+    variant === 'envelope'
+      ? 'h-11 w-11 border-[#ecd3a0]/40 bg-[#240c12]/75 text-[#ecd3a0] hover:bg-[#240c12]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecd3a0]'
+      : 'h-10 w-10 border-line bg-white/85 text-ink hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+
   return (
     <button
       type="button"
-      onClick={music.toggleMuted}
+      onClick={(event) => {
+        event.stopPropagation()
+        music.toggleMuted()
+      }}
       aria-label={t(music.muted ? 'music.unmute' : 'music.mute')}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E0D8C8] bg-white/80 text-[#3B2A22] shadow-xs backdrop-blur-sm transition-all hover:bg-white"
+      aria-pressed={music.muted}
+      className={`inline-flex items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition-colors ${styleClass} ${className}`}
     >
       <Icon name={music.muted ? 'soundOff' : 'sound'} className="h-[18px] w-[18px]" />
     </button>

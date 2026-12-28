@@ -7,6 +7,7 @@ export type IconName =
   | 'rsvp'
   | 'seating'
   | 'gallery'
+  | 'guestPhotos'
   | 'story'
   | 'camera'
   | 'pen'
@@ -20,6 +21,19 @@ export type IconName =
   | 'external'
   | 'sound'
   | 'soundOff'
+  | 'sparkles'
+  | 'star'
+  | 'list'
+  | 'crown'
+  | 'door'
+  | 'info'
+  | 'copy'
+  | 'check'
+  | 'search'
+  | 'refreshment'
+  | 'gift'
+  | 'car'
+  | 'compass'
 
 const GLYPHS: Record<IconName, ReactNode> = {
   home: <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5" />,
@@ -89,6 +103,84 @@ const GLYPHS: Record<IconName, ReactNode> = {
   external: <path d="M8 16 16 8M9.5 8H16v6.5" />,
   sound: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />,
   soundOff: <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5ZM16 9.5l5 5M21 9.5l-5 5" />,
+  guestPhotos: (
+    <>
+      <rect x="7" y="4" width="14" height="12" rx="2" />
+      <path d="M17 16v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2" />
+      <circle cx="15.5" cy="8.5" r="1.3" />
+      <path d="m7.5 13.5 3.5-3.5 3 3 2-2 4.5 4.5" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" />
+      <path d="M19 16v3M17.5 17.5h3" />
+    </>
+  ),
+  star: <path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.7 6.8 19.5l1-5.8-4.3-4.1 5.9-.8L12 3.5Z" />,
+  list: (
+    <>
+      <path d="M9 6h11M9 12h11M9 18h11" />
+      <circle cx="5" cy="6" r="1" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="18" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  crown: <path d="M3.5 18 5 7l4.5 4.5L12 5l2.5 6.5L19 7l1.5 11H3.5Z" />,
+  door: (
+    <>
+      <path d="M6 20V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v15" />
+      <path d="M3 20h18" />
+      <circle cx="14.5" cy="12" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5" />
+      <circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </>
+  ),
+  refreshment: (
+    <>
+      <path d="M5 8h11v6a5.5 5.5 0 0 1-11 0V8Z" />
+      <path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+      <path d="M8.5 3.5v2M12.5 3.5v2" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="4" y="10" width="16" height="10" rx="1.5" />
+      <path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3.5 1 5 1Zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1Z" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M4 13.5 6 8a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 8l2 5.5v4.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.5Z" />
+      <path d="M4.5 12.5h15" />
+      <circle cx="7.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m15.5 8.5-2.2 5.2-5.2 2.2 2.2-5.2 5.2-2.2Z" />
+    </>
+  ),
 }
 
 type IconProps = { name: IconName; className?: string }

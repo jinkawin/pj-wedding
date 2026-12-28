@@ -8,21 +8,21 @@ export default function NotFound() {
   const { t } = useTranslation()
 
   return (
-    <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-6 py-12 flex flex-col items-center justify-center relative overflow-hidden">
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10" />
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-paper px-6 py-12 text-ink">
+      <CornerFloralDecoration position="top-left" className="absolute left-0 top-0 z-10" />
+      <CornerFloralDecoration position="top-right" className="absolute right-0 top-0 z-10" />
       <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10" />
       <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10" />
       <FloatingPetals count={6} />
 
-      <div className="max-w-2xl w-full text-center space-y-6 z-20 relative">
-        <p className="font-cormorant italic tracking-[0.25em] text-[#A89070] text-sm">404</p>
-        <h1 className="font-vibes text-5xl sm:text-6xl text-[#3B2A22]">{t('notFound.title')}</h1>
-        <div className="w-16 h-[1px] bg-[#E0D8C8] mx-auto" />
-        <p className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto">{t('notFound.description')}</p>
+      <div className="relative z-20 w-full max-w-2xl space-y-6 text-center">
+        <p className="font-cormorant text-sm italic tracking-[0.25em] text-muted">404</p>
+        <h1 className="font-vibes text-5xl text-ink sm:text-6xl">{t('notFound.title')}</h1>
+        <div className="mx-auto h-[1px] w-16 bg-line" />
+        <p className="mx-auto max-w-md font-cormorant text-lg text-ink-soft">{t('notFound.description')}</p>
         <Link
           href="/overview"
-          className="inline-block font-cormorant uppercase text-xs tracking-[0.18em] px-8 py-3.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-all shadow-md font-semibold hover:shadow-lg active:scale-98"
+          className="inline-block rounded-full bg-accent px-8 py-3.5 font-cormorant text-xs font-semibold uppercase tracking-[0.18em] text-on-accent shadow-md transition-all hover:bg-accent-hover hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {t('notFound.backHome')}
         </Link>

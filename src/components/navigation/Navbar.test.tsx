@@ -51,20 +51,30 @@ describe('Navbar held back after the envelope opens', () => {
     expect(isHeld()).toBe(false)
   })
 
-  it('floats out of sight and out of the page, still there for screen readers, until the guest scrolls down', async () => {
+  it('links the brand mark to /overview', async () => {
+    await render()
+
+    expect(header().querySelector('a')?.getAttribute('href')).toBe('/overview')
+  })
+
+  it('hides the brand and header chrome on mobile while keeping utility controls interactive until scroll', async () => {
     holdMenusUntilScroll()
     await render()
 
+    const brand = header().querySelector('a') as HTMLElement
+    const controls = header().querySelector('.max-lg\\:pointer-events-auto') as HTMLElement
     expect(isHeld()).toBe(true)
     expect(header().getAttribute('aria-hidden')).toBeNull()
     expect(header().className).toContain('max-lg:fixed')
-    expect(header().className).toContain('max-lg:opacity-0')
+    expect(header().className).toContain('max-lg:bg-transparent')
+    expect(brand.className).toContain('max-lg:opacity-0')
+    expect(controls).not.toBeNull()
 
     await scrollTo(40)
 
     expect(isHeld()).toBe(false)
     expect(header().className).not.toContain('max-lg:fixed')
-    expect(header().className).not.toContain('opacity-0')
+    expect(brand.className).not.toContain('max-lg:opacity-0')
   })
 
   it('coming back above the page, scrolls on by its height so the page stays still', async () => {

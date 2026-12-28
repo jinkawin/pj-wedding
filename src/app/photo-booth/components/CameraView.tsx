@@ -281,7 +281,7 @@ export default function CameraView({ selectedFrame, onPhotoCaptured }: CameraVie
             <button
               type="button"
               onClick={startCamera}
-              className="mt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C4714A] hover:bg-[#A85834] text-white font-medium text-xs tracking-wider uppercase transition-colors shadow-md"
+              className="mt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent hover:bg-accent-hover text-on-accent font-medium text-xs tracking-wider uppercase transition-colors shadow-md"
             >
               {t('photoBooth.startCamera')}
             </button>
@@ -314,7 +314,7 @@ export default function CameraView({ selectedFrame, onPhotoCaptured }: CameraVie
             type="button"
             onClick={startCountdownCapture}
             disabled={countdown !== null}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#C4714A] hover:bg-[#A85834] text-white font-semibold text-sm tracking-wider uppercase transition-all shadow-md active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-accent hover:bg-accent-hover text-on-accent font-semibold text-sm tracking-wider uppercase transition-all shadow-md active:scale-95 disabled:opacity-50"
           >
             <div className="w-3 h-3 rounded-full bg-white animate-pulse" />
             {t('photoBooth.takePhoto')}

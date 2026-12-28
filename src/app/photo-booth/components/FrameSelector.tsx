@@ -63,8 +63,8 @@ export default function FrameSelector({ selectedFrame, onSelectFrame }: FrameSel
               onClick={() => onSelectFrame(frame.id)}
               className={`flex flex-col items-center p-2.5 rounded-xl transition-all border ${
                 isSelected
-                  ? 'border-[#C4714A] bg-[#C4714A]/10 shadow-sm scale-[1.02]'
-                  : 'border-[#E0D8C8] hover:border-[#C4714A]/50 bg-white/70'
+                  ? 'border-accent bg-accent/10 shadow-sm scale-[1.02]'
+                  : 'border-line hover:border-accent/50 bg-white/70'
               }`}
             >
               {/* Miniature frame preview */}
@@ -78,7 +78,7 @@ export default function FrameSelector({ selectedFrame, onSelectFrame }: FrameSel
 
               <span
                 className={`text-xs font-medium text-center truncate max-w-full ${
-                  isSelected ? 'text-[#C4714A] font-semibold' : 'text-[#5C4033]'
+                  isSelected ? 'text-accent font-semibold' : 'text-ink-soft'
                 }`}
               >
                 {t(frame.labelKey)}

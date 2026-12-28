@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { renderToStaticMarkup } from 'react-dom/server'
 import Countdown from './Countdown'
 import { I18nProvider } from '@/locale/I18nContext'
 import { weddingConfig } from '@/configs/app'
@@ -89,5 +90,18 @@ describe('Countdown', () => {
     const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en')
     expect(container.textContent).toContain(dateText)
     expect(container.textContent).toContain(timeText)
+  })
+
+  it('renders date, venue, and placeholder tiles during SSR to prevent layout shift', () => {
+    const html = renderToStaticMarkup(
+      <I18nProvider>
+        <Countdown />
+      </I18nProvider>,
+    )
+    const { dateText, timeText } = formatWeddingDateText(new Date(weddingConfig.weddingDate), 'en')
+    expect(html).toContain(dateText)
+    expect(html).toContain(timeText)
+    expect(html).toContain(weddingConfig.location.venueName)
+    expect(html.match(/--/g)).toHaveLength(4)
   })
 })

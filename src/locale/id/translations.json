@@ -1,308 +1,371 @@
 {
-    "nav": {
-        "home": "Beranda",
-        "schedule": "Acara",
-        "rsvp": "RSVP",
-        "seating": "Denah Tempat Duduk",
-        "gallery": "Galeri",
-        "story": "Kisah Kami",
-        "photoBooth": "Photo Booth",
-        "guestPhotos": "Foto Tamu",
-        "blessings": "Ucapan",
-        "more": "Lainnya",
-        "close": "Tutup"
+  "nav": {
+    "home": "Beranda",
+    "schedule": "Acara",
+    "rsvp": "RSVP",
+    "seating": "Denah Tempat Duduk",
+    "gallery": "Galeri",
+    "story": "Kisah Kami",
+    "photoBooth": "Photo Booth",
+    "guestPhotos": "Foto Tamu",
+    "blessings": "Ucapan",
+    "more": "Lainnya",
+    "close": "Tutup",
+    "map": "Peta"
+  },
+  "invitation": {
+    "dear": "Kepada Yth. {{name}}",
+    "welcome": "Dengan hormat *mengundang* Anda",
+    "gettingMarried": "Kami akan menikah",
+    "bride": "Parima",
+    "and": "&",
+    "groom": "Jinkawin",
+    "tapToOpen": "Ketuk segel untuk membuka",
+    "tapToSkip": "Ketuk untuk melewati",
+    "openAria": "Buka undangan pernikahan"
+  },
+  "countdown": {
+    "title": "Menghitung hari menuju hari bahagia kami",
+    "ariaLabel": "Waktu tersisa menuju hari pernikahan",
+    "days": "Hari",
+    "hours": "Jam",
+    "minutes": "Menit",
+    "seconds": "Detik",
+    "addToCalendar": "Tambahkan ke Kalender",
+    "googleCalendar": "Google Calendar",
+    "appleCalendar": "iCal / Apple Calendar",
+    "outlookCalendar": "Outlook / Office 365"
+  },
+  "overview": {
+    "subtitle": "Informasi Pernikahan",
+    "title": "Parima & Jinkawin",
+    "description": "Senang sekali kamu ada di sini! Semua yang kamu butuhkan untuk hari besar kami — jadwal acara, peta lokasi, dan RSVP — ada di sini. Datang dengan nyaman, perut kosong, dan siap merayakan bersama kami.",
+    "backToInvitation": "← Kembali ke Undangan",
+    "registerNow": "Konfirmasi Kehadiran (RSVP)",
+    "dressCodeTitle": "Aturan Berpakaian",
+    "dressCode": "Tidak ada aturan berpakaian! Jika memungkinkan, kami (kedua mempelai) lebih suka Anda tidak mengenakan jas atau gaun. Kostum dinosaurus, Teletubbies, atau Disney sangat kami sambut.",
+    "noAlcohol": "Mohon diperhatikan: kami tidak menyajikan minuman beralkohol. Jika Anda menginginkannya, silakan membawa sendiri.",
+    "map": "Peta"
+  },
+  "location": {
+    "category": "Lokasi & Petunjuk Arah",
+    "title": "Lokasi Pernikahan",
+    "openMaps": "Buka di Google Maps ↗",
+    "tapToOpenMap": "Ketuk peta untuk membuka di Google Maps",
+    "copyAddress": "Salin Alamat",
+    "copied": "Alamat disalin!",
+    "arrivalTitle": "Menuju Lokasi",
+    "parkingTitle": "Parkir",
+    "parkingDetails": "Parkir gratis tersedia di area lokasi acara.",
+    "taxiTitle": "Grab & Taksi",
+    "taxiDetails": "Cari “Vanessa Magic Love House” di Grab atau Bolt. Sisihkan waktu sekitar 45–60 menit dari pusat Bangkok."
+  },
+  "about": {
+    "subtitle": "Mengenal Kedua Mempelai",
+    "title": "Tentang Parima & Jinkawin",
+    "welcome": "Selamat datang! Baik Anda keluarga maupun sahabat dari pihak mempelai pria atau wanita, berikut sekilas tentang kami dan perjalanan kami bersama.",
+    "tabs": {
+      "all": "Ringkasan",
+      "bride": "Mengenal Parima (Mempelai Wanita)",
+      "groom": "Mengenal Jinkawin (Mempelai Pria)",
+      "story": "Kisah Kami & Tanya Jawab"
     },
-    "invitation": {
-        "dear": "Kepada Yth. {{name}}",
-        "welcome": "Dengan hormat *mengundang* Anda",
-        "gettingMarried": "Kami akan menikah",
-        "bride": "Parima",
-        "and": "&",
-        "groom": "Jinkawin",
-        "tapToOpen": "Ketuk segel untuk membuka",
-        "tapToSkip": "Ketuk untuk melewati",
-        "openAria": "Buka undangan pernikahan"
+    "profile": {
+      "familyTitle": "Keluarga",
+      "bornTitle": "Lahir",
+      "educationTitle": "Pendidikan",
+      "workTitle": "Pekerjaan",
+      "hobbiesTitle": "Kegemaran",
+      "mottoTitle": "Moto Hidup"
     },
-    "countdown": {
-        "title": "Menghitung hari menuju hari bahagia kami",
-        "ariaLabel": "Waktu tersisa menuju hari pernikahan",
-        "days": "Hari",
-        "hours": "Jam",
-        "minutes": "Menit",
-        "seconds": "Detik",
-        "addToCalendar": "Tambahkan ke Kalender",
-        "googleCalendar": "Google Calendar",
-        "appleCalendar": "iCal / Apple Calendar"
+    "bride": {
+      "role": "Mempelai Wanita",
+      "name": "Parima S. (Priw)",
+      "traits": "ISTJ • Program Manager • Kutu Buku",
+      "family": "Putri sulung dari dua bersaudara\nAyah: Bapak Itsara (Ra) S.\nIbu: Ibu Siriporn (Nid) S.",
+      "born": "28 Juli 1990, Bangkok",
+      "education": "Sarjana Ilmu Komputer, Fakultas Sains, Universitas Kasetsart (predikat Second-Class Honours)",
+      "work": "Program Manager di TrueMoney",
+      "hobbies": "Membaca buku #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
+      "motto": "“Set your own future by yourself”"
     },
-    "overview": {
-        "subtitle": "Informasi Pernikahan",
-        "title": "Parima & Jinkawin",
-        "description": "Selamat datang di halaman informasi pernikahan kami. Di sini Anda dapat menemukan seluruh detail mengenai susunan acara, lokasi, dan konfirmasi kehadiran.",
-        "backToInvitation": "← Kembali ke Undangan",
-        "registerNow": "Konfirmasi Kehadiran (RSVP)",
-        "dressCodeTitle": "Aturan Berpakaian",
-        "dressCode": "Tidak ada aturan berpakaian! Jika memungkinkan, kami (kedua mempelai) lebih suka Anda tidak mengenakan jas atau gaun. Kostum dinosaurus, Teletubbies, atau Disney sangat kami sambut.",
-        "noAlcohol": "Mohon diperhatikan: kami tidak menyajikan minuman beralkohol. Jika Anda menginginkannya, silakan membawa sendiri.",
-        "map": "Peta"
+    "groom": {
+      "role": "Mempelai Pria",
+      "name": "Jinkawin P. (Win)",
+      "traits": "INTJ • Tech Lead • Pencinta Olahraga",
+      "family": "Putra sulung dari dua bersaudara\nAyah: Bapak Thanatpong (Tong) P.\nIbu: Ibu Kanchisa (Oy) P.",
+      "born": "21 November 1993, Bangkok",
+      "education": "Sarjana Ilmu Komputer, Fakultas ICT, Universitas Mahidol\nMagister Ilmu Komputer, University of Glasgow, Skotlandia, Inggris (predikat Second-Class Honours)",
+      "work": "Tech Lead di KBTG (Kasikorn Business-Technology Group)",
+      "hobbies": "Berolahraga",
+      "motto": "“ช่างแม่x”"
     },
-    "location": {
-        "category": "Lokasi & Petunjuk Arah",
-        "title": "Lokasi Pernikahan",
-        "openMaps": "Buka di Google Maps ↗"
-    },
-    "about": {
-        "subtitle": "Mengenal Kedua Mempelai",
-        "title": "Tentang Parima & Jinkawin",
-        "welcome": "Selamat datang! Baik Anda keluarga maupun sahabat dari pihak mempelai pria atau wanita, berikut sekilas tentang kami dan perjalanan kami bersama.",
-        "tabs": {
-            "all": "Ringkasan",
-            "bride": "Mengenal Parima (Mempelai Wanita)",
-            "groom": "Mengenal Jinkawin (Mempelai Pria)",
-            "story": "Kisah Kami & Tanya Jawab"
+    "story": {
+      "category": "Perjalanan Kami",
+      "title": "Tanya Jawab: Kenali Kami",
+      "brideLabel": "Priw",
+      "groomLabel": "Win",
+      "qa": {
+        "firstMet": {
+          "question": "Di mana pertama kali bertemu, dan bagaimana perasaannya saat itu?",
+          "bride": "REDLAB. “Tolong tulis kodenya yang benar! Bisanya bikin bug terus!”",
+          "groom": "PM ini siapa sih? Kenapa suka mengejar-ngejar kerjaan, ribet banget. Suka bawa cutter untuk mengancam, menendang, lalu tanya kapan selesai."
         },
-        "profile": {
-            "familyTitle": "Keluarga",
-            "bornTitle": "Lahir",
-            "educationTitle": "Pendidikan",
-            "workTitle": "Pekerjaan",
-            "hobbiesTitle": "Kegemaran",
-            "mottoTitle": "Moto Hidup"
+        "gotCloser": {
+          "question": "Bagaimana hubungan kalian berkembang?",
+          "bride": "Mendaki gunung, masuk hutan, arung jeram, diseret untuk olahraga, dan antar-jemput tanpa henti (Uber).",
+          "groom": "Menjahili, bikin kesal, dan memotret foto candid yang konyol."
         },
-        "bride": {
-            "role": "Mempelai Wanita",
-            "name": "Parima S. (Priw)",
-            "traits": "ISTJ • Program Manager • Kutu Buku",
-            "family": "Putri sulung dari dua bersaudara\nAyah: Bapak Itsara (Ra) S.\nIbu: Ibu Siriporn (Nid) S.",
-            "born": "28 Juli 1990, Bangkok",
-            "education": "Sarjana Ilmu Komputer, Fakultas Sains, Universitas Kasetsart (predikat Second-Class Honours)",
-            "work": "Program Manager di TrueMoney",
-            "hobbies": "Membaca buku #priwreadbooks #คนไทยอ่านปีละ50เล่ม",
-            "motto": "“Set your own future by yourself”"
+        "animal": {
+          "question": "Jika pasangan diibaratkan hewan, hewan apa dan mengapa?",
+          "bride": "Banteng: kekar dan berotot, siap menyeruduk kain merah kalau sedang kumat.",
+          "groom": "Godzilla, siap menyemburkan api kapan saja."
         },
-        "groom": {
-            "role": "Mempelai Pria",
-            "name": "Jinkawin P. (Win)",
-            "traits": "INTJ • Tech Lead • Pencinta Olahraga",
-            "family": "Putra sulung dari dua bersaudara\nAyah: Bapak Thanatpong (Tong) P.\nIbu: Ibu Kanchisa (Oy) P.",
-            "born": "21 November 1993, Bangkok",
-            "education": "Sarjana Ilmu Komputer, Fakultas ICT, Universitas Mahidol\nMagister Ilmu Komputer, University of Glasgow, Skotlandia, Inggris (predikat Second-Class Honours)",
-            "work": "Tech Lead di KBTG (Kasikorn Business-Technology Group)",
-            "hobbies": "Berolahraga",
-            "motto": "“ช่างแม่x”"
+        "theOne": {
+          "question": "Kapan sadar bahwa dialah orang yang akan dinikahi?",
+          "bride": "Tidak ada momen dramatis seperti di film — hanya sadar bahwa dialah orang pertama yang selalu ingin aku ceritakan, baik di hari yang indah maupun yang berat.",
+          "groom": "Saat dia tetap sabar menghadapi keisenganku dan tetap memilih ikut di setiap petualanganku."
         },
-        "story": {
-            "category": "Perjalanan Kami",
-            "title": "Tanya Jawab: Kenali Kami",
-            "brideLabel": "Priw",
-            "groomLabel": "Win",
-            "qa": {
-                "firstMet": {
-                    "question": "Di mana pertama kali bertemu, dan bagaimana perasaannya saat itu?",
-                    "bride": "REDLAB. “Tolong tulis kodenya yang benar! Bisanya bikin bug terus!”",
-                    "groom": "PM ini siapa sih? Kenapa suka mengejar-ngejar kerjaan, ribet banget. Suka bawa cutter untuk mengancam, menendang, lalu tanya kapan selesai."
-                },
-                "gotCloser": {
-                    "question": "Bagaimana hubungan kalian berkembang?",
-                    "bride": "Mendaki gunung, masuk hutan, arung jeram, diseret untuk olahraga, dan antar-jemput tanpa henti (Uber).",
-                    "groom": "Menjahili, bikin kesal, dan memotret foto candid yang konyol."
-                },
-                "animal": {
-                    "question": "Jika pasangan diibaratkan hewan, hewan apa dan mengapa?",
-                    "bride": "Banteng: kekar dan berotot, siap menyeruduk kain merah kalau sedang kumat.",
-                    "groom": "Godzilla, siap menyemburkan api kapan saja."
-                },
-                "theOne": {
-                    "question": "Kapan sadar bahwa dialah orang yang akan dinikahi?",
-                    "bride": "-",
-                    "groom": "-"
-                },
-                "future": {
-                    "question": "Ingin melakukan apa bersama di masa depan?",
-                    "bride": "Keliling dunia",
-                    "groom": "Mendaki semua gunung terkenal"
-                },
-                "fear": {
-                    "question": "Hewan yang paling ditakuti",
-                    "bride": "Tawon / tokek",
-                    "groom": "Laba-laba"
-                },
-                "island": {
-                    "question": "Jika terdampar di pulau dan hanya boleh membawa 1 barang, apa yang akan dibawa pasangan?",
-                    "bride": "Dumbel",
-                    "groom": "Banyak sekali buku"
-                },
-                "otherJob": {
-                    "question": "Jika tidak di pekerjaan sekarang, pasangan akan bekerja sebagai apa?",
-                    "bride": "Pelatih kebugaran",
-                    "groom": "Pustakawan"
-                },
-                "tools": {
-                    "question": "Alat utama untuk menyiapkan pernikahan ini",
-                    "bride": "Google Sheets / Photos / Calendar / Drive",
-                    "groom": "Claude Code, GitHub, GitKraken, Google API"
-                },
-                "outfit": {
-                    "question": "Ingin pasangan memakai baju apa di hari pernikahan?",
-                    "bride": "Gaun pengantin",
-                    "groom": "Kostum dinosaurus tiup"
-                },
-                "message": {
-                    "question": "Pesan singkat untuk tamu yang membaca",
-                    "bride": "Terima kasih atas persahabatan di setiap momen yang mempertemukan kita semua.",
-                    "groom": "Hebat sudah membaca sampai sini, karena saya sendiri mungkin tidak akan sampai."
-                }
-            }
+        "future": {
+          "question": "Ingin melakukan apa bersama di masa depan?",
+          "bride": "Keliling dunia",
+          "groom": "Mendaki semua gunung terkenal"
         },
-        "backToOverview": "← Kembali ke Informasi Pernikahan"
-    },
-    "register": {
-        "category": "RSVP & Pendaftaran Tamu",
-        "title": "Rayakan Bersama Kami",
-        "subtitle": "Kami tak sabar berbagi hari istimewa ini bersama Anda. Mohon konfirmasi data Anda di bawah ini.",
-        "thankYou": "Terima kasih, {{name}}!",
-        "submittedMessage": "Tanggapan Anda telah tersimpan. Terima kasih telah memberi tahu kami.",
-        "editResponse": "Ubah Tanggapan",
-        "nameLabel": "Nama",
-        "namePlaceholder": "mis. Budi Santoso",
-        "nicknameLabel": "Nama Panggilan",
-        "nicknamePlaceholder": "mis. Budi",
-        "followersLabel": "Jumlah Pendamping",
-        "childrenLabel": "Jumlah Anak",
-        "partyLabel": "Tamu dari Pihak",
-        "groomPartyOption": "Mempelai Pria",
-        "bridePartyOption": "Mempelai Wanita",
-        "attendanceLabel": "Kehadiran",
-        "acceptOption": "Dengan Senang Hati Hadir",
-        "declineOption": "Mohon Maaf, Tidak Dapat Hadir",
-        "submitButton": "Kirim Tanggapan",
-        "sending": "Mengirim…",
-        "submitError": "Maaf, tanggapan Anda belum dapat disimpan. Silakan periksa koneksi internet Anda dan coba lagi."
-    },
-    "seating": {
-        "subtitle": "Denah Interaktif",
-        "title": "Denah Tempat Duduk Tamu",
-        "description": "Temukan meja dan kursi Anda di The Grand Ballroom. Cari berdasarkan nama, nama panggilan, atau nomor meja.",
-        "searchPlaceholder": "Cari nama tamu atau meja (mis. Win, Priw, Table 4)...",
-        "clearSearch": "Hapus pencarian",
-        "resultsCount": "{{count}} hasil ditemukan",
-        "noResults": "Tamu tidak ditemukan. Mohon periksa ejaan atau tanyakan kepada meja penerima tamu.",
-        "stage": "Panggung Utama & Gapura Bunga",
-        "entrance": "Pintu Masuk Grand Ballroom",
-        "walkway": "Jalur Masuk Pengantin",
-        "viewMap": "Denah",
-        "viewList": "Daftar Tamu",
-        "tableGuests": "Tamu di meja ini",
-        "seatLabel": "Kursi {{number}}",
-        "capacity": "Kursi {{current}}/{{max}}",
-        "yourSeat": "Kursi Anda",
-        "allCategories": "Semua Meja",
-        "closeDetails": "Tutup detail"
-    },
-    "agenda": {
-        "subtitle": "Susunan Acara",
-        "title": "Rangkaian Acara Hari Pernikahan",
-        "description": "Dengan hormat, kami mengundang Anda untuk merayakan setiap momen istimewa bersama kami sepanjang hari.",
-        "addToCalendar": "Tambahkan ke Kalender"
-    },
-    "gallery": {
-        "subtitle": "Kisah Cinta Kami • Sejak 2017",
-        "title": "Satu Dekade Perjalanan",
-        "description": "Telusuri kenangan kami sejak 2017 — dari pertemuan pertama di Bangkok, petualangan ke luar negeri, lamaran di pegunungan, hingga hari pernikahan kami.",
-        "allYears": "Semua Tahun",
-        "yearLabel": "Tahun {{year}}",
-        "photoCount": "{{current}} dari {{total}}",
-        "photoAlt": "Foto bulan {{date}}",
-        "close": "Tutup Pratinjau (Esc)",
-        "prev": "Foto Sebelumnya (←)",
-        "next": "Foto Berikutnya (→)"
-    },
-    "photoBooth": {
-        "subtitle": "Abadikan Momen",
-        "title": "Photo Booth Pernikahan",
-        "description": "Ambil foto instan, hias dengan bingkai pernikahan khusus, dan simpan kenangan dari pernikahan Parima & Jinkawin!",
-        "startCamera": "Nyalakan Kamera",
-        "stopCamera": "Matikan Kamera",
-        "switchCamera": "Balik Kamera",
-        "takePhoto": "Ambil Foto",
-        "countdownSnap": "Memotret dalam {{count}}...",
-        "permissionDenied": "Akses kamera ditolak atau tidak didukung di perangkat ini.",
-        "selectFrame": "Pilih Bingkai Pernikahan",
-        "modeStandard": "Kamera Biasa",
-        "modeHeartAi": "AI Heart Hands",
-        "galleryTitle": "Foto Sesi Anda",
-        "download": "Unduh Foto",
-        "delete": "Hapus",
-        "noPhotos": "Belum ada foto. Yuk, ambil foto di atas!",
-        "retake": "Foto Ulang",
-        "frames": {
-            "none": "Tanpa Bingkai",
-            "floralGold": "Bunga Emas (Floral Gold)",
-            "romanticRose": "Mawar Romantis (Romantic Rose)",
-            "classicMonogram": "Monogram Klasik (Classic Monogram)",
-            "modernWarm": "Modern Hangat (Modern Warm)"
+        "fear": {
+          "question": "Hewan yang paling ditakuti",
+          "bride": "Tawon / tokek",
+          "groom": "Laba-laba"
         },
-        "polaroidStyles": {
-            "tripleShots": "Triple Shots (3 foto)",
-            "doubleShots": "Double Shots (2 foto)",
-            "singleShot": "Single Shot (1 foto)"
+        "island": {
+          "question": "Jika terdampar di pulau dan hanya boleh membawa 1 barang, apa yang akan dibawa pasangan?",
+          "bride": "Dumbel",
+          "groom": "Banyak sekali buku"
+        },
+        "otherJob": {
+          "question": "Jika tidak di pekerjaan sekarang, pasangan akan bekerja sebagai apa?",
+          "bride": "Pelatih kebugaran",
+          "groom": "Pustakawan"
+        },
+        "tools": {
+          "question": "Alat utama untuk menyiapkan pernikahan ini",
+          "bride": "Google Sheets / Photos / Calendar / Drive",
+          "groom": "Claude Code, GitHub, GitKraken, Google API"
+        },
+        "outfit": {
+          "question": "Ingin pasangan memakai baju apa di hari pernikahan?",
+          "bride": "Gaun pengantin",
+          "groom": "Kostum dinosaurus tiup"
+        },
+        "message": {
+          "question": "Pesan singkat untuk tamu yang membaca",
+          "bride": "Terima kasih atas persahabatan di setiap momen yang mempertemukan kita semua.",
+          "groom": "Hebat sudah membaca sampai sini, karena saya sendiri mungkin tidak akan sampai."
         }
-    },
-    "guestPhotos": {
-        "subtitle": "Dibagikan oleh Anda",
-        "title": "Foto Tamu",
-        "description": "Abadikan momen hari ini. Fotonya langsung terkirim ke kami, dan akan kami pasang di dinding foto untuk dinikmati semua.",
-        "nicknameLabel": "Nama panggilan Anda",
-        "nicknameHint": "Foto Anda disimpan dengan nama ini.",
-        "openCamera": "Buka kamera",
-        "snappingAs": "Memotret sebagai {{name}}.",
-        "changeName": "Ganti nama",
-        "cameraPreview": "Pratinjau kamera",
-        "yourPhoto": "Foto yang baru Anda ambil",
-        "snap": "Ambil foto",
-        "flip": "Ganti kamera",
-        "sending": "Mengirim…",
-        "sent": "Terkirim! Foto akan muncul di dinding setelah kami melihatnya.",
-        "failed": "Gagal mengirim. Silakan coba lagi.",
-        "retry": "Coba lagi",
-        "retake": "Foto ulang",
-        "another": "Ambil lagi",
-        "snapsLeft": "Sisa {{count}} foto",
-        "limitReached": "Anda sudah membagikan {{count}} foto. Terima kasih!",
-        "cameraBlocked": "Kamera tidak bisa dibuka. Izinkan situs ini memakai kamera, lalu coba lagi.",
-        "viewWall": "Dinding",
-        "viewSlideshow": "Tayangan slide",
-        "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
-        "fullscreen": "Layar penuh",
-        "photoAlt": "Foto yang dibagikan oleh tamu"
-    },
-    "blessings": {
-        "subtitle": "Ditulis oleh Anda",
-        "title": "Doa & Ucapan",
-        "description": "Tulis doa atau ucapan untuk kami dengan tulisan tangan Anda, lalu bubuhkan nama Anda. Ucapan akan tampil di bawah untuk dibaca semua orang.",
-        "padLabel": "Kertas untuk menulis ucapan",
-        "padHint": "Tulis di sini dengan jari atau mouse",
-        "pens": "Warna pena",
-        "penBrown": "Pena cokelat",
-        "penRose": "Pena merah mawar",
-        "penGreen": "Pena hijau",
-        "penBlue": "Pena biru",
-        "undo": "Urungkan",
-        "clear": "Hapus semua",
-        "send": "Kirim ucapan",
-        "sending": "Mengirim…",
-        "sent": "Terima kasih! Ucapan Anda sudah tampil di bawah.",
-        "failed": "Gagal mengirim. Tulisan Anda masih ada, silakan coba lagi.",
-        "wallTitle": "Dari para tamu",
-        "empty": "Belum ada ucapan. Jadilah yang pertama menulis!",
-        "imageAlt": "Ucapan tulisan tangan dari tamu"
-    },
-    "notFound": {
-        "title": "Halaman Tidak Ditemukan",
-        "description": "Halaman ini tidak ada dalam daftar tamu kami. Tautannya mungkin salah ketik, atau halamannya sudah tidak ada.",
-        "backHome": "Kembali ke Beranda"
-    },
-    "music": {
-        "mute": "Matikan musik",
-        "unmute": "Putar musik"
+      }
     }
+  },
+  "register": {
+    "category": "RSVP & Pendaftaran Tamu",
+    "title": "Rayakan Bersama Kami",
+    "subtitle": "Kami tak sabar berbagi hari istimewa ini bersama Anda. Mohon konfirmasi data Anda di bawah ini.",
+    "thankYou": "Terima kasih, {{name}}!",
+    "submittedMessage": "Tanggapan Anda telah tersimpan. Terima kasih telah memberi tahu kami.",
+    "editResponse": "Ubah Tanggapan",
+    "nameLabel": "Nama",
+    "namePlaceholder": "mis. Budi Santoso",
+    "nicknameLabel": "Nama Panggilan",
+    "nicknamePlaceholder": "mis. Budi",
+    "followersLabel": "Jumlah Pendamping",
+    "childrenLabel": "Jumlah Anak",
+    "partyLabel": "Tamu dari Pihak",
+    "groomPartyOption": "Mempelai Pria",
+    "bridePartyOption": "Mempelai Wanita",
+    "attendanceLabel": "Kehadiran",
+    "acceptOption": "Dengan Senang Hati Hadir",
+    "declineOption": "Mohon Maaf, Tidak Dapat Hadir",
+    "submitButton": "Kirim Tanggapan",
+    "sending": "Mengirim…",
+    "submitError": "Maaf, tanggapan Anda belum dapat disimpan. Silakan periksa koneksi internet Anda dan coba lagi.",
+    "decreaseCount": "Kurangi {{label}}",
+    "increaseCount": "Tambah {{label}}",
+    "venueMap": "Peta Lokasi",
+    "writeBlessing": "Tulis Doa & Ucapan"
+  },
+  "seating": {
+    "subtitle": "Denah Interaktif",
+    "title": "Denah Tempat Duduk Tamu",
+    "description": "Temukan meja dan kursi Anda di The Grand Ballroom. Cari berdasarkan nama, nama panggilan, atau nomor meja.",
+    "searchPlaceholder": "Cari nama tamu atau meja (mis. Win, Priw, Table 4)...",
+    "clearSearch": "Hapus pencarian",
+    "resultsCount": "{{count}} hasil ditemukan",
+    "noResults": "Tamu tidak ditemukan. Mohon periksa ejaan atau tanyakan kepada meja penerima tamu.",
+    "stage": "Panggung Utama & Gapura Bunga",
+    "entrance": "Pintu Masuk Grand Ballroom",
+    "walkway": "Jalur Masuk Pengantin",
+    "viewMap": "Denah",
+    "viewList": "Daftar Tamu",
+    "tableGuests": "Tamu di meja ini",
+    "seatLabel": "Kursi {{number}}",
+    "capacity": "Kursi {{current}}/{{max}}",
+    "yourSeat": "Kursi Anda",
+    "allCategories": "Semua Meja",
+    "closeDetails": "Tutup detail",
+    "searchAria": "Cari tamu atau meja",
+    "tapToHighlight": "Ketuk untuk menyoroti meja",
+    "floorPlanLabel": "The Grand Ballroom • Denah Meja",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "zoomReset": "Atur Ulang",
+    "foundBadge": "Ditemukan",
+    "pax": "{{count}} orang",
+    "tipLabel": "Tips:",
+    "usherTip": "Butuh bantuan menemukan kursi saat tiba? Tim penyambut di pintu utama siap membantu Anda!",
+    "facilityPhotoBooth": "Photo Booth",
+    "facilityDrinks": "Minuman Selamat Datang",
+    "facilityRestrooms": "Toilet",
+    "facilityGift": "Hadiah & Resepsi",
+    "categories": {
+      "vip": "VIP & Orang Tua",
+      "bride_family": "Keluarga Pengantin Wanita",
+      "groom_family": "Keluarga Pengantin Pria",
+      "friends": "Teman",
+      "colleagues": "Rekan Kerja"
+    }
+  },
+  "agenda": {
+    "subtitle": "Susunan Acara",
+    "title": "Rangkaian Acara Hari Pernikahan",
+    "description": "Dengan hormat, kami mengundang Anda untuk merayakan setiap momen istimewa bersama kami sepanjang hari.",
+    "addToCalendar": "Tambahkan ke Kalender",
+    "highlight": "Sorotan",
+    "timingNote": "Jadwal acara bersifat perkiraan agar setiap sesi dapat berjalan dengan lancar.",
+    "events": {
+      "arrival": {
+        "title": "Kedatangan Tamu & Minuman Selamat Datang",
+        "desc": "Tiba di lokasi, mengisi buku tamu, dan menikmati minuman selamat datang sebelum upacara."
+      },
+      "ceremony": {
+        "title": "Upacara Pernikahan & Janji Suci",
+        "desc": "Parima & Jinkawin bertukar janji dan cincin bersama keluarga dan sahabat."
+      },
+      "photos": {
+        "title": "Foto Keluarga & Bersama",
+        "desc": "Berfoto bersama pengantin, keluarga, dan teman-teman."
+      },
+      "dinner": {
+        "title": "Makan Malam Resepsi",
+        "desc": "Menikmati makan malam bersama untuk merayakan kedua mempelai."
+      },
+      "speeches": {
+        "title": "Sambutan & Pemotongan Kue",
+        "desc": "Ucapan hangat dari keluarga dan sahabat, dilanjutkan dengan pemotongan kue."
+      },
+      "party": {
+        "title": "Pesta & Menari",
+        "desc": "Musik, tarian, dan perayaan hingga malam hari."
+      }
+    }
+  },
+  "gallery": {
+    "subtitle": "Kisah Cinta Kami • Sejak 2017",
+    "title": "Satu Dekade Perjalanan",
+    "description": "Telusuri kenangan kami sejak 2017 — dari pertemuan pertama di Bangkok, petualangan ke luar negeri, lamaran di pegunungan, hingga hari pernikahan kami.",
+    "allYears": "Semua Tahun",
+    "yearLabel": "Tahun {{year}}",
+    "photoCount": "{{current}} dari {{total}}",
+    "photoAlt": "Foto bulan {{date}}",
+    "close": "Tutup Pratinjau (Esc)",
+    "prev": "Foto Sebelumnya (←)",
+    "next": "Foto Berikutnya (→)"
+  },
+  "photoBooth": {
+    "subtitle": "Abadikan Momen",
+    "title": "Photo Booth Pernikahan",
+    "description": "Ambil foto instan, hias dengan bingkai pernikahan khusus, dan simpan kenangan dari pernikahan Parima & Jinkawin!",
+    "startCamera": "Nyalakan Kamera",
+    "stopCamera": "Matikan Kamera",
+    "switchCamera": "Balik Kamera",
+    "takePhoto": "Ambil Foto",
+    "countdownSnap": "Memotret dalam {{count}}...",
+    "permissionDenied": "Akses kamera ditolak atau tidak didukung di perangkat ini.",
+    "selectFrame": "Pilih Bingkai Pernikahan",
+    "modeStandard": "Kamera Biasa",
+    "modeHeartAi": "AI Heart Hands",
+    "galleryTitle": "Foto Sesi Anda",
+    "download": "Unduh Foto",
+    "delete": "Hapus",
+    "noPhotos": "Belum ada foto. Yuk, ambil foto di atas!",
+    "retake": "Foto Ulang",
+    "frames": {
+      "none": "Tanpa Bingkai",
+      "floralGold": "Bunga Emas (Floral Gold)",
+      "romanticRose": "Mawar Romantis (Romantic Rose)",
+      "classicMonogram": "Monogram Klasik (Classic Monogram)",
+      "modernWarm": "Modern Hangat (Modern Warm)"
+    },
+    "polaroidStyles": {
+      "tripleShots": "Triple Shots (3 foto)",
+      "doubleShots": "Double Shots (2 foto)",
+      "singleShot": "Single Shot (1 foto)"
+    }
+  },
+  "guestPhotos": {
+    "subtitle": "Dibagikan oleh Anda",
+    "title": "Foto Tamu",
+    "description": "Abadikan momen hari ini. Fotonya langsung terkirim ke kami, dan akan kami pasang di dinding foto untuk dinikmati semua.",
+    "nicknameLabel": "Nama panggilan Anda",
+    "nicknameHint": "Foto Anda disimpan dengan nama ini.",
+    "openCamera": "Buka kamera",
+    "snappingAs": "Memotret sebagai {{name}}.",
+    "changeName": "Ganti nama",
+    "cameraPreview": "Pratinjau kamera",
+    "yourPhoto": "Foto yang baru Anda ambil",
+    "snap": "Ambil foto",
+    "flip": "Ganti kamera",
+    "sending": "Mengirim…",
+    "sent": "Terkirim! Foto akan muncul di dinding setelah kami melihatnya.",
+    "failed": "Gagal mengirim. Silakan coba lagi.",
+    "retry": "Coba lagi",
+    "retake": "Foto ulang",
+    "another": "Ambil lagi",
+    "snapsLeft": "Sisa {{count}} foto",
+    "limitReached": "Anda sudah membagikan {{count}} foto. Terima kasih!",
+    "cameraBlocked": "Kamera tidak bisa dibuka. Izinkan situs ini memakai kamera, lalu coba lagi.",
+    "viewWall": "Dinding",
+    "viewSlideshow": "Tayangan slide",
+    "empty": "Belum ada foto di dinding. Jadilah yang pertama!",
+    "fullscreen": "Layar penuh",
+    "photoAlt": "Foto yang dibagikan oleh tamu"
+  },
+  "blessings": {
+    "subtitle": "Ditulis oleh Anda",
+    "title": "Doa & Ucapan",
+    "description": "Tulis doa atau ucapan untuk kami dengan tulisan tangan Anda, lalu bubuhkan nama Anda. Ucapan akan tampil di bawah untuk dibaca semua orang.",
+    "padLabel": "Kertas untuk menulis ucapan",
+    "padHint": "Tulis di sini dengan jari atau mouse",
+    "pens": "Warna pena",
+    "penBrown": "Pena cokelat",
+    "penRose": "Pena merah mawar",
+    "penGreen": "Pena hijau",
+    "penBlue": "Pena biru",
+    "undo": "Urungkan",
+    "clear": "Hapus semua",
+    "send": "Kirim ucapan",
+    "sending": "Mengirim…",
+    "sent": "Terima kasih! Ucapan Anda sudah tampil di bawah.",
+    "failed": "Gagal mengirim. Tulisan Anda masih ada, silakan coba lagi.",
+    "wallTitle": "Dari para tamu",
+    "empty": "Belum ada ucapan. Jadilah yang pertama menulis!",
+    "imageAlt": "Ucapan tulisan tangan dari tamu",
+    "clearedNotice": "Kanvas dikosongkan. Ketuk Urungkan untuk mengembalikan."
+  },
+  "notFound": {
+    "title": "Halaman Tidak Ditemukan",
+    "description": "Halaman ini tidak ada dalam daftar tamu kami. Tautannya mungkin salah ketik, atau halamannya sudah tidak ada.",
+    "backHome": "Kembali ke Beranda"
+  },
+  "music": {
+    "mute": "Matikan musik",
+    "unmute": "Putar musik"
+  }
 }

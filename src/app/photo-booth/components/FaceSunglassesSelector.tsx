@@ -52,7 +52,7 @@ export default function FaceSunglassesSelector({
         >
           <div
             className={`relative w-10 h-5 rounded-full transition-colors duration-200 ease-in-out ${
-              isGlassesEnabled ? 'bg-[#C4714A]' : 'bg-gray-300'
+              isGlassesEnabled ? 'bg-accent' : 'bg-gray-300'
             }`}
           >
             <div
@@ -99,7 +99,7 @@ return (
         >
           <div
             className={`relative w-10 h-5 rounded-full transition-colors duration-200 ease-in-out ${
-              isHatEnabled ? 'bg-[#C4714A]' : 'bg-gray-300'
+              isHatEnabled ? 'bg-accent' : 'bg-gray-300'
             }`}
           >
             <div

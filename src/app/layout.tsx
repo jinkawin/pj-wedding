@@ -30,7 +30,7 @@ const googleSans = Google_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Parima & Jinkawin  — Wedding Invitation',
+  title: 'Parima & Jinkawin — Wedding Invitation',
   description: 'You are cordially invited to celebrate the wedding of Parima S and Jinkawin P',
 }
 

@@ -1,18 +1,17 @@
+import path from 'node:path'
+import { loadEnvConfig } from '@next/env'
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
 import en from '../src/locale/en/translations.json'
 import { MAX_CHILDREN, MAX_FOLLOWERS } from '../src/app/register/usecase'
+import { readInviteSecret, signInviteToken } from '../src/libs/inviteToken'
+
+loadEnvConfig(path.resolve(__dirname, '..'), true)
 
 const r = en.register
 
 type Outcome = 'saved' | 'refused' | 'network-error' | 'slow-saved'
 
-/**
- * Answers the RSVP server action from the test, so no test can ever write to a real sheet.
- * The request is forwarded with an invalid RSVP, which the server rejects before contacting any
- * sheet; its real answer is then rewritten to the outcome we want. Returns what the form sent,
- * and for 'slow-saved' a function that lets the answer through.
- */
 async function answerRsvp(page: Page, outcomes: Outcome[]) {
   const sent: unknown[] = []
   let release: () => void = () => {}
@@ -41,6 +40,10 @@ async function answerRsvp(page: Page, outcomes: Outcome[]) {
 }
 
 const field = (page: Page, label: string) => page.getByLabel(new RegExp(`^${label}`))
+const incBtn = (page: Page, label: string) =>
+  page.getByRole('button', { name: r.increaseCount.replace('{{label}}', label) })
+const decBtn = (page: Page, label: string) =>
+  page.getByRole('button', { name: r.decreaseCount.replace('{{label}}', label) })
 
 async function fillNames(page: Page, name: string, nickname: string) {
   await field(page, r.nameLabel).fill(name)
@@ -52,10 +55,12 @@ test.describe('register', () => {
     await page.goto('/register')
   })
 
-  test('shows the form with defaults', async ({ page }) => {
+  test('shows the form with Attendance first and stepper defaults at 0', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name: r.title })).toBeVisible()
-    await expect(field(page, r.followersLabel)).toHaveValue('0')
-    await expect(field(page, r.childrenLabel)).toHaveValue('0')
+    await expect(page.getByRole('button', { name: r.acceptOption })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: r.declineOption })).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#followersCount')).toHaveText('0')
+    await expect(page.locator('#childrenCount')).toHaveText('0')
     await expect(page.getByRole('button', { name: r.submitButton })).toBeVisible()
   })
 
@@ -81,27 +86,40 @@ test.describe('register', () => {
     await expect(field(page, r.nicknameLabel)).toBeFocused()
   })
 
-  test('a saved response shows the thank-you and sends every answer', async ({ page }) => {
+  test('a saved attending response shows next actions and sends every answer', async ({ page }) => {
     const { sent } = await answerRsvp(page, ['saved'])
     await fillNames(page, 'John Doe', 'Johnny')
     await page.getByRole('button', { name: r.submitButton }).click()
 
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
     await expect(page.getByText(r.submittedMessage)).toBeVisible()
+    await expect(page.getByRole('button', { name: en.countdown.addToCalendar })).toBeVisible()
+    await expect(page.getByRole('link', { name: r.venueMap })).toHaveAttribute('href', '/location')
+    await expect(page.getByRole('link', { name: r.writeBlessing })).toHaveAttribute('href', '/blessings')
     expect(sent).toEqual([
       [{ name: 'John Doe', nickname: 'Johnny', followersCount: 0, childrenCount: 0, party: 'groom', attendance: 'attending', locale: 'en' }],
     ])
   })
 
-  test('a declining bride-side guest is sent as such', async ({ page }) => {
+  test('declining hides party and guest steppers and sends zero counts', async ({ page }) => {
     const { sent } = await answerRsvp(page, ['saved'])
     await fillNames(page, 'Jane', 'J')
-    await page.getByRole('button', { name: r.declineOption }).click()
+    await incBtn(page, r.followersLabel).click()
+    await incBtn(page, r.childrenLabel).click()
     await page.getByRole('button', { name: r.bridePartyOption }).click()
+    await page.getByRole('button', { name: r.declineOption }).click()
+
+    await expect(page.locator('#followersCount')).toHaveCount(0)
+    await expect(page.locator('#childrenCount')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: r.bridePartyOption })).toHaveCount(0)
+
     await page.getByRole('button', { name: r.submitButton }).click()
 
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, J!' })).toBeVisible()
-    expect(sent).toEqual([[expect.objectContaining({ party: 'bride', attendance: 'declined' })]])
+    await expect(page.getByRole('button', { name: en.countdown.addToCalendar })).toHaveCount(0)
+    expect(sent).toEqual([
+      [expect.objectContaining({ party: 'bride', attendance: 'declined', followersCount: 0, childrenCount: 0 })],
+    ])
   })
 
   test('the guest language is sent along', async ({ page }) => {
@@ -153,50 +171,33 @@ test.describe('register', () => {
     await expect(page.getByRole('button', { name: r.submitButton })).toBeEnabled()
   })
 
-  test(`followers count stays between 0 and ${MAX_FOLLOWERS}`, async ({ page }) => {
-    const followers = field(page, r.followersLabel)
-    await followers.fill('-3')
-    await expect(followers).toHaveValue('0')
-    await followers.fill('5')
-    await expect(followers).toHaveValue('5')
-    await followers.fill(String(MAX_FOLLOWERS + 5))
-    await expect(followers).toHaveValue(String(MAX_FOLLOWERS))
+  test(`additional guests stepper stays between 0 and ${MAX_FOLLOWERS}`, async ({ page }) => {
+    const dec = decBtn(page, r.followersLabel)
+    const inc = incBtn(page, r.followersLabel)
+    await expect(dec).toBeDisabled()
+    await inc.click()
+    await expect(page.locator('#followersCount')).toHaveText('1')
+    await dec.click()
+    await expect(page.locator('#followersCount')).toHaveText('0')
+    for (let i = 0; i < MAX_FOLLOWERS; i++) await inc.click()
+    await expect(page.locator('#followersCount')).toHaveText(String(MAX_FOLLOWERS))
+    await expect(inc).toBeDisabled()
   })
 
-  test(`children count stays between 0 and ${MAX_CHILDREN}`, async ({ page }) => {
-    const children = field(page, r.childrenLabel)
-    await children.fill('-3')
-    await expect(children).toHaveValue('0')
-    await children.fill('2')
-    await expect(children).toHaveValue('2')
-    await children.fill(String(MAX_CHILDREN + 5))
-    await expect(children).toHaveValue(String(MAX_CHILDREN))
+  test(`children stepper stays between 0 and ${MAX_CHILDREN}`, async ({ page }) => {
+    const dec = decBtn(page, r.childrenLabel)
+    const inc = incBtn(page, r.childrenLabel)
+    await expect(dec).toBeDisabled()
+    for (let i = 0; i < MAX_CHILDREN; i++) await inc.click()
+    await expect(page.locator('#childrenCount')).toHaveText(String(MAX_CHILDREN))
+    await expect(inc).toBeDisabled()
   })
-
-  for (const label of [r.followersLabel, r.childrenLabel]) {
-    test(`typing after the 0 in "${label}" shows no leading zero`, async ({ page }) => {
-      const count = field(page, label)
-      await count.click()
-      await count.pressSequentially('5')
-      await expect(count).toHaveValue('5')
-      await count.press('Backspace')
-      await expect(count).toHaveValue('0')
-      await count.pressSequentially('10')
-      await expect(count).toHaveValue('10')
-    })
-
-    test(`tapping before the number in "${label}" and typing replaces it`, async ({ page }) => {
-      const count = field(page, label)
-      await count.click({ position: { x: 5, y: 25 } })
-      await page.keyboard.type('5')
-      await expect(count).toHaveValue('5')
-    })
-  }
 
   test('the number of children is sent along', async ({ page }) => {
     const { sent } = await answerRsvp(page, ['saved'])
     await fillNames(page, 'John Doe', 'Johnny')
-    await field(page, r.childrenLabel).fill('2')
+    await incBtn(page, r.childrenLabel).click()
+    await incBtn(page, r.childrenLabel).click()
     await page.getByRole('button', { name: r.submitButton }).click()
 
     await expect(page.getByRole('heading', { level: 2, name: 'Thank You, Johnny!' })).toBeVisible()
@@ -206,12 +207,24 @@ test.describe('register', () => {
   test('edit response returns to the form with values kept', async ({ page }) => {
     await answerRsvp(page, ['saved'])
     await fillNames(page, 'John Doe', 'Johnny')
-    await field(page, r.followersLabel).fill('3')
-    await field(page, r.childrenLabel).fill('2')
+    await incBtn(page, r.followersLabel).click()
+    await incBtn(page, r.followersLabel).click()
+    await incBtn(page, r.followersLabel).click()
+    await incBtn(page, r.childrenLabel).click()
+    await incBtn(page, r.childrenLabel).click()
     await page.getByRole('button', { name: r.submitButton }).click()
     await page.getByRole('button', { name: r.editResponse }).click()
     await expect(field(page, r.nameLabel)).toHaveValue('John Doe')
-    await expect(field(page, r.followersLabel)).toHaveValue('3')
-    await expect(field(page, r.childrenLabel)).toHaveValue('2')
+    await expect(page.locator('#followersCount')).toHaveText('3')
+    await expect(page.locator('#childrenCount')).toHaveText('2')
+  })
+
+  test('prefills guest name from invite cookie', async ({ page }) => {
+    const secret = readInviteSecret()
+    test.skip(!secret, 'INVITE_TOKEN_SECRET is not set')
+    const token = await signInviteToken({ guestName: 'Khun Somchai', locale: 'en', elder: false }, secret!)
+    await page.goto(`/?invite=${encodeURIComponent(token)}`)
+    await page.goto('/register')
+    await expect(field(page, r.nameLabel)).toHaveValue('Khun Somchai')
   })
 })

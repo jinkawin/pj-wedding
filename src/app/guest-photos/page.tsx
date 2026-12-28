@@ -22,7 +22,7 @@ export default function GuestPhotosPage() {
   return (
     <main className="relative flex min-h-screen flex-col items-center bg-[#FAF7F1] px-4 py-10 text-[#3B2A22] sm:px-6">
       <div className="mb-8 w-full max-w-3xl space-y-4 text-center">
-        <p className="font-cormorant text-sm uppercase italic tracking-[0.25em] text-[#A89070]">
+        <p className="font-cormorant text-sm uppercase italic tracking-[0.25em] text-muted">
           {t('guestPhotos.subtitle')}
         </p>
         <h1 className="font-vibes text-5xl text-[#3B2A22] sm:text-6xl">{t('guestPhotos.title')}</h1>

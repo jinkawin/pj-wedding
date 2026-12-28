@@ -49,11 +49,11 @@ test.describe('navigation', () => {
     await expect(page.getByRole('button', { name: en.nav.more })).toHaveCount(0)
   })
 
-  test('brand link returns to the landing page', async ({ page }) => {
+  test('brand link returns to the overview page', async ({ page }) => {
     await page.goto('/location')
     await page.getByRole('link', { name: /P\s*&\s*J/ }).click()
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('banner')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/overview$/)
+    await expect(page.getByRole('banner')).toBeVisible()
   })
 
   test('bottom tab bar shows the primary pages and navigates', async ({ page, isMobile }) => {
@@ -102,7 +102,7 @@ test.describe('navigation', () => {
     await expect(sheet).toHaveCount(0)
   })
 
-  test('a phone that lands on the overview shows only the card, with confetti, until the guest scrolls', async ({
+  test('a phone that lands on the overview hides the brand and bottom menu, keeping mute and language visible, until scroll', async ({
     page,
     isMobile,
   }) => {
@@ -112,6 +112,8 @@ test.describe('navigation', () => {
 
     await expect(page.getByRole('banner')).toHaveAttribute('data-held', '')
     await expect(page.getByRole('banner').getByRole('link', { name: 'P & J' })).not.toBeInViewport()
+    await expect(page.getByRole('banner').getByRole('button', { name: en.music.mute })).toBeInViewport()
+    await expect(page.getByRole('banner').getByRole('button', { name: /EN/ })).toBeInViewport()
     await expect(bottomMenu).not.toBeInViewport()
     await expect(page.getByTestId('confetti')).toHaveCount(1)
     // Nothing sits above the card: the page starts at the very top.

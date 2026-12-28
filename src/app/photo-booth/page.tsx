@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
 import { useTranslation } from '@/locale/I18nContext'
 import HeartPhotoBooth from './components/HeartPhotoBooth'
 import CapturedGallery, { CapturedPhoto } from './components/CapturedGallery'
@@ -24,42 +23,31 @@ export default function PhotoBoothPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-8 sm:py-12">
-      <div className="max-w-4xl mx-auto space-y-8">
-        {/* Back Link */}
-        <div>
-          <Link
-            href="/overview"
-            className="inline-flex items-center gap-1 text-xs uppercase tracking-widest text-[#5C4033]/70 hover:text-[#C4714A] transition-colors"
-          >
-            {t('about.backToOverview')}
-          </Link>
-        </div>
-
+    <main className="min-h-screen bg-paper px-4 py-8 text-ink sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl space-y-8">
         {/* Page Header */}
-        <div className="text-center space-y-2">
-          <p className="font-cormorant text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C4714A] font-semibold">
+        <div className="space-y-2 text-center">
+          <p className="font-cormorant text-xs font-semibold uppercase tracking-[0.2em] text-accent sm:text-sm">
             {t('photoBooth.subtitle')}
           </p>
-          <h1 className="font-vibes text-4xl sm:text-6xl text-[#3B2A22]">
+          <h1 className="font-vibes text-4xl text-ink sm:text-6xl">
             {t('photoBooth.title')}
           </h1>
-          <p className="font-cormorant text-xs sm:text-sm text-[#5C4033]/80 max-w-xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-xl font-cormorant text-xs leading-relaxed text-ink-soft sm:text-sm">
             {t('photoBooth.description')}
           </p>
         </div>
 
         {/* Active Camera Viewport */}
-        <div className="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-[#E0D8C8] shadow-sm flex flex-col items-center">
+        <div className="flex flex-col items-center rounded-2xl border border-line bg-white/85 p-4 shadow-sm backdrop-blur-sm sm:p-6">
           <HeartPhotoBooth onPhotoCaptured={handlePhotoCaptured} />
         </div>
 
         {/* Captured Gallery */}
-        <div className="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-[#E0D8C8] shadow-sm">
+        <div className="rounded-2xl border border-line bg-white/85 p-4 shadow-sm backdrop-blur-sm sm:p-6">
           <CapturedGallery photos={photos} onDeletePhoto={handleDeletePhoto} />
         </div>
       </div>
     </main>
   )
 }
-

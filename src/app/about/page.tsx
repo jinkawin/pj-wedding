@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
 import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
 import { useTranslation } from '@/locale/I18nContext'
 import ProfileCard from './ProfileCard'
@@ -14,31 +13,30 @@ export default function AboutUsPage() {
   const [activeTab, setActiveTab] = useState<TabType>('all')
 
   return (
-    <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-4 sm:px-6 py-10 sm:py-16 relative overflow-hidden">
-      {/* Minimal Decorative Florals for About page */}
-      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
-      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 sm:w-24 md:w-28 opacity-40" />
+    <main className="relative min-h-screen overflow-hidden bg-paper px-4 py-10 text-ink sm:px-6 sm:py-16">
+      <CornerFloralDecoration position="top-left" className="absolute left-0 top-0 z-10 w-20 opacity-40 sm:w-24 md:w-28" />
+      <CornerFloralDecoration position="top-right" className="absolute right-0 top-0 z-10 w-20 opacity-40 sm:w-24 md:w-28" />
+      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10 w-20 opacity-40 sm:w-24 md:w-28" />
+      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10 w-20 opacity-40 sm:w-24 md:w-28" />
       <FloatingPetals count={3} />
 
-      <div className="max-w-4xl mx-auto z-20 relative space-y-10 sm:space-y-14">
+      <div className="relative z-20 mx-auto max-w-4xl space-y-10 sm:space-y-14">
         {/* Header Title */}
-        <div className="text-center space-y-3">
-          <p className="font-cormorant italic tracking-[0.25em] uppercase text-[#A89070] text-xs sm:text-sm">
+        <div className="space-y-3 text-center">
+          <p className="font-cormorant text-xs uppercase italic tracking-[0.25em] text-muted sm:text-sm">
             {t('about.subtitle')}
           </p>
-          <h1 className="font-vibes text-5xl sm:text-6xl text-[#3B2A22]">
+          <h1 className="font-vibes text-5xl text-ink sm:text-6xl">
             {t('about.title')}
           </h1>
-          <div className="w-16 h-[1px] bg-[#E0D8C8] mx-auto" />
-          <p className="font-cormorant text-base sm:text-lg text-[#5C4033] max-w-lg mx-auto leading-relaxed">
+          <div className="mx-auto h-[1px] w-16 bg-line" />
+          <p className="mx-auto max-w-lg font-cormorant text-base leading-relaxed text-ink-soft sm:text-lg">
             {t('about.welcome')}
           </p>
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex justify-center gap-2 sm:gap-4 border-b border-[#E0D8C8] pb-3 flex-wrap">
+        <div className="flex flex-wrap justify-center gap-2 border-b border-line pb-3 sm:gap-4">
           {[
             { id: 'all', label: t('about.tabs.all') },
             { id: 'bride', label: t('about.tabs.bride') },
@@ -47,11 +45,13 @@ export default function AboutUsPage() {
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`font-cormorant uppercase text-xs tracking-[0.14em] px-3 sm:px-4 py-2 transition-colors rounded-sm ${
+              className={`rounded-full px-3 py-2 font-cormorant text-xs uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-4 ${
                 activeTab === tab.id
-                  ? 'bg-[#C4714A] text-[#FAF4EB] font-medium shadow-sm'
-                  : 'text-[#A89070] hover:text-[#3B2A22] hover:bg-[#EAE2D2]/50'
+                  ? 'bg-accent font-semibold text-on-accent shadow-sm'
+                  : 'text-muted hover:bg-[#EAE2D2]/50 hover:text-ink'
               }`}
             >
               {tab.label}
@@ -59,25 +59,15 @@ export default function AboutUsPage() {
           ))}
         </div>
 
-        {/* ── PROFILE CARDS SECTION ── */}
+        {/* Profile Cards */}
         {(activeTab === 'all' || activeTab === 'bride' || activeTab === 'groom') && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2">
             {(activeTab === 'all' || activeTab === 'bride') && <ProfileCard person="bride" />}
             {(activeTab === 'all' || activeTab === 'groom') && <ProfileCard person="groom" />}
           </div>
         )}
 
         {(activeTab === 'all' || activeTab === 'story') && <QASection />}
-
-        {/* Footer Navigation Back Button */}
-        <div className="text-center pt-4">
-          <Link
-            href="/overview"
-            className="inline-block font-cormorant uppercase text-xs tracking-[0.18em] px-6 py-3 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-colors shadow-sm"
-          >
-            {t('about.backToOverview')}
-          </Link>
-        </div>
       </div>
     </main>
   )

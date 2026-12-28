@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import { MuteButton } from '@/components/BackgroundMusic'
 import { holdMenusUntilScroll } from '@/components/navigation/menuHold'
 import { OVERVIEW_PATH } from '@/components/navigation/navItems'
 import { useTranslation } from '@/locale/I18nContext'
@@ -119,6 +120,7 @@ export default function EnvelopeScene({ guestName = null, inviteLocale = null, c
           data-phase={phase}
           style={{ ...timelineCssVariables(), '--cover': cover } as CSSProperties}
         >
+          <MuteButton variant="envelope" className={styles.muteButton} />
           <div ref={stageRef} className={styles.stage} data-phase={phase} data-testid="envelope-stage" onClick={handleTap}>
             <OpeningCard guestName={guestName} isTelling={phase !== 'sealed' && !reducedMotion} />
             {isFlapped && <EnvelopeFlaps wordsReady={wordsReady} onTap={handleTap} />}

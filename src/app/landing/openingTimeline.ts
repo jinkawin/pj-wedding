@@ -12,21 +12,21 @@ const DESKTOP_QUERY = '(min-width: 1024px)'
 
 /** When each beat starts after the tap, and how long it runs, in milliseconds. */
 export const OPENING_TIMELINE = {
-  sealCrackMs: 520,
-  sideFlapsAt: 380,
-  sideFlapsMs: 1700,
-  endFlapsAt: 1000,
-  endFlapsMs: 1600,
-  welcomeAt: 1900,
+  sealCrackMs: 420,
+  sideFlapsAt: 300,
+  sideFlapsMs: 1200,
+  endFlapsAt: 750,
+  endFlapsMs: 1150,
+  welcomeAt: 1350,
   /** The flaps have folded out of sight, so the card tells the rest and a tap may skip it. */
-  tellingAt: 2750,
-  /** A line takes about 1.6s to come into focus; the welcome and the date then each stay 2s or more to be read. */
-  welcomeLeavesAt: 5600,
-  wreathAt: 6000,
-  wreathMs: 2600,
-  namesAt: 6300,
-  dateAt: 7700,
-  openAt: 11500,
+  tellingAt: 1950,
+  /** A line takes about 1.6s to come into focus; the welcome and the date stay long enough to read comfortably. */
+  welcomeLeavesAt: 3900,
+  wreathAt: 4200,
+  wreathMs: 1900,
+  namesAt: 4400,
+  dateAt: 5400,
+  openAt: 8000,
 } as const
 
 /** With reduced motion the envelope just fades away, so the page is ready almost at once. */

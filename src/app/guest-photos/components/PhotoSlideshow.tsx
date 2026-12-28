@@ -46,7 +46,7 @@ export default function PhotoSlideshow({ photos }: { photos: GuestPhoto[] }) {
       <button
         type="button"
         onClick={() => void frameRef.current?.requestFullscreen()}
-        className="font-cormorant text-sm uppercase tracking-[0.15em] text-[#A89070] hover:text-[#C4714A]"
+        className="font-cormorant text-sm uppercase tracking-[0.15em] text-muted hover:text-accent"
       >
         {t('guestPhotos.fullscreen')}
       </button>

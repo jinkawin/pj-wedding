@@ -258,11 +258,11 @@ export default function HeartPhotoBooth({ onPhotoCaptured }: HeartPhotoBoothProp
 
       {/* Action Controls */}
       {finalPolaroidUrl && (
-        <div className="flex items-center gap-4 animate-in slide-in-from-bottom-3 duration-200">
+        <div className="flex items-center gap-4 animate-fadeInUp">
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C4714A] hover:bg-[#A85834] text-white font-semibold text-xs tracking-wider uppercase transition-colors shadow-md"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-on-accent font-semibold text-xs tracking-wider uppercase transition-colors shadow-md"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path

@@ -61,7 +61,7 @@ export default function CapturedGallery({ photos, onDeletePhoto }: CapturedGalle
               <button
                 type="button"
                 onClick={() => handleDownload(photo)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C4714A] hover:bg-[#A85834] text-white text-xs font-medium transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-medium transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
