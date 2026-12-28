@@ -7,7 +7,6 @@ export type AgendaEvent = {
   descDefault: string
   location: string
   icon: string
-  attire?: string
   highlight?: boolean
 }
 
@@ -22,7 +21,6 @@ export const AGENDA_EVENTS: AgendaEvent[] = [
     descDefault: 'Arrive, sign the guestbook, and enjoy a welcome drink before the ceremony.',
     location: VENUE,
     icon: '🥂',
-    attire: 'Semi-formal (Terracotta & Earth Tones)',
   },
   {
     id: 'ceremony',

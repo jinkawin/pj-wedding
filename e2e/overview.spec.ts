@@ -20,6 +20,11 @@ test.describe('overview', () => {
     await expect(page.getByRole('note')).toHaveText(en.overview.noAlcohol)
   })
 
+  test('tells guests there is no dress code and costumes are welcome', async ({ page }) => {
+    await page.goto('/overview')
+    await expect(page.getByRole('region', { name: en.overview.dressCodeTitle })).toContainText(en.overview.dressCode)
+  })
+
   test('the register call-to-action goes to /register', async ({ page }) => {
     await page.goto('/overview')
     await page.getByRole('link', { name: en.overview.registerNow }).click()
