@@ -20,7 +20,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['build/**', 'dist/**', '**/*.d.ts'],
+    ignores: ['build/**', 'dist/**', '.next-e2e/**', '**/*.d.ts'],
   },
   {
     rules: {
