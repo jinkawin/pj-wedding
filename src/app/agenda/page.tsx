@@ -83,16 +83,9 @@ export default function AgendaPage() {
                     {event.titleDefault}
                   </h3>
 
-                  <p className="font-cormorant text-base text-[#5C4033] leading-relaxed mb-3">
+                  <p className="font-cormorant text-base text-[#5C4033] leading-relaxed">
                     {event.descDefault}
                   </p>
-
-                  {event.attire && (
-                    <div className="pt-2 border-t border-dashed border-[#EAE2D2] flex items-center gap-2 text-xs font-cormorant text-[#A89070]">
-                      <span className="font-semibold text-[#5C4033]">Dress Suggestion:</span>
-                      <span>{event.attire}</span>
-                    </div>
-                  )}
                 </div>
               </div>
             )

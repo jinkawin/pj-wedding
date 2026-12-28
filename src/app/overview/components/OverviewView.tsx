@@ -70,6 +70,16 @@ export default function OverviewView({ guestName }: OverviewViewProps) {
           </Link>
         </div>
 
+        <section
+          aria-labelledby="dress-code-title"
+          className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto rounded-xl border border-[#E0D8C8] bg-white/60 px-5 py-4 space-y-1"
+        >
+          <h2 id="dress-code-title" className="font-semibold text-2xl text-[#3B2A22]">
+            {t('overview.dressCodeTitle')}
+          </h2>
+          <p>{t('overview.dressCode')}</p>
+        </section>
+
         <p
           role="note"
           className="font-cormorant italic text-lg text-[#5C4033] max-w-md mx-auto rounded-xl border border-[#E0D8C8] bg-white/60 px-5 py-3"
