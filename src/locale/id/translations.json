@@ -296,6 +296,11 @@
         "empty": "Belum ada ucapan. Jadilah yang pertama menulis!",
         "imageAlt": "Ucapan tulisan tangan dari tamu"
     },
+    "notFound": {
+        "title": "Halaman Tidak Ditemukan",
+        "description": "Halaman ini tidak ada dalam daftar tamu kami. Tautannya mungkin salah ketik, atau halamannya sudah tidak ada.",
+        "backHome": "Kembali ke Beranda"
+    },
     "music": {
         "mute": "Matikan musik",
         "unmute": "Putar musik"

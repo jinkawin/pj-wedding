@@ -1,0 +1,32 @@
+'use client'
+
+import Link from 'next/link'
+import { CornerFloralDecoration, FloatingPetals } from '@/components/FloralDecorations'
+import { useTranslation } from '@/locale/I18nContext'
+
+export default function NotFound() {
+  const { t } = useTranslation()
+
+  return (
+    <main className="min-h-screen bg-[#FAF7F1] text-[#3B2A22] px-6 py-12 flex flex-col items-center justify-center relative overflow-hidden">
+      <CornerFloralDecoration position="top-left" className="absolute top-0 left-0 z-10" />
+      <CornerFloralDecoration position="top-right" className="absolute top-0 right-0 z-10" />
+      <CornerFloralDecoration position="bottom-left" className="absolute bottom-0 left-0 z-10" />
+      <CornerFloralDecoration position="bottom-right" className="absolute bottom-0 right-0 z-10" />
+      <FloatingPetals count={6} />
+
+      <div className="max-w-2xl w-full text-center space-y-6 z-20 relative">
+        <p className="font-cormorant italic tracking-[0.25em] text-[#A89070] text-sm">404</p>
+        <h1 className="font-vibes text-5xl sm:text-6xl text-[#3B2A22]">{t('notFound.title')}</h1>
+        <div className="w-16 h-[1px] bg-[#E0D8C8] mx-auto" />
+        <p className="font-cormorant text-lg text-[#5C4033] max-w-md mx-auto">{t('notFound.description')}</p>
+        <Link
+          href="/overview"
+          className="inline-block font-cormorant uppercase text-xs tracking-[0.18em] px-8 py-3.5 rounded bg-[#C4714A] text-[#FAF4EB] hover:bg-[#A85E38] transition-all shadow-md font-semibold hover:shadow-lg active:scale-98"
+        >
+          {t('notFound.backHome')}
+        </Link>
+      </div>
+    </main>
+  )
+}

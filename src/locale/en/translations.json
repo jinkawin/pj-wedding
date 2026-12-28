@@ -296,6 +296,11 @@
     "empty": "No blessings yet. Be the first to write one!",
     "imageAlt": "A handwritten blessing from a guest"
   },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "This page isn’t on our guest list. The link may be mistyped, or the page may no longer be here.",
+    "backHome": "Back to Home"
+  },
   "music": {
     "mute": "Mute music",
     "unmute": "Play music"
