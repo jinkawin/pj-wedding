@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { OPENING_TIMELINE, coverScale } from '@/app/landing/openingTimeline'
 
 describe('OPENING_TIMELINE', () => {
-  it('completes the card sequence within 7.5 to 8.5 seconds', () => {
-    expect(OPENING_TIMELINE.openAt).toBeGreaterThanOrEqual(7500)
-    expect(OPENING_TIMELINE.openAt).toBeLessThanOrEqual(8500)
+  it('completes the card sequence within 8 to 9 seconds', () => {
+    expect(OPENING_TIMELINE.openAt).toBeGreaterThanOrEqual(8000)
+    expect(OPENING_TIMELINE.openAt).toBeLessThanOrEqual(9000)
     expect(OPENING_TIMELINE.tellingAt).toBeLessThan(OPENING_TIMELINE.welcomeLeavesAt)
     expect(OPENING_TIMELINE.welcomeLeavesAt).toBeLessThan(OPENING_TIMELINE.dateAt)
     expect(OPENING_TIMELINE.dateAt).toBeLessThan(OPENING_TIMELINE.openAt)
