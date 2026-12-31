@@ -333,7 +333,7 @@
 }
 
 .stage[data-phase='opening'] .glint {
-  animation: glint 650ms ease-out 140ms both;
+  animation: glint 900ms ease-out 200ms both;
 }
 
 @keyframes glint {

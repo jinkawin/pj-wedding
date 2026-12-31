@@ -49,7 +49,7 @@ Priority: P0 blocks release, P1 should pass, P2 nice to have.
 ### 4.1 Landing and invitation (`/`) P0
 - Navbar is hidden at `/` and visible elsewhere.
 - Click "Open the wedding invitation" cracks the seal, folds the flaps away and tells the story on the card (welcome, then the couple and the date in a wreath).
-- After about 13 seconds, or at once from "Tap to skip", the card fades into the overview page and the address reads `/overview`. Phones and desktops do the same.
+- After about 10 seconds, or at once from "Tap to skip", the card fades into the overview page and the address reads `/overview`. Phones and desktops do the same.
 - Countdown values at frozen times (see section 3), no negative values after the date.
 
 ### 4.2 Navigation P0
